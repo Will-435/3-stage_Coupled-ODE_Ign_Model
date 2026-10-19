@@ -4,4 +4,5 @@ PROJECT_CONTEXT.md
 *.DS_Store
 INSANEDOC.pdf
 Work data and outlines /
-analysis/extracted/Work data and outlines __*
+# analysis/: early exploration scripts and outputs, kept locally only.
+analysis/
