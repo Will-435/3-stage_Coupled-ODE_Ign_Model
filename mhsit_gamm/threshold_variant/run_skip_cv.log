@@ -1,0 +1,33 @@
+16:47:40 INFO mhsit.run_all: Bayesian models on the threshold effect scale
+16:47:40 INFO mhsit.io: Dropped 10 flagged row(s) from injections_synthetic.csv: {'synthetic outlier': 10}
+16:47:40 INFO mhsit.io: Loaded 1958 injections in 363 runs over 52 days from injections_synthetic.csv
+16:47:40 INFO mhsit.run_all: Synthetic truth loaded, recovery checks enabled
+16:47:59 INFO mhsit.models: mixed_glm logit (threshold scale): 16 s, max R-hat 1.0029 (sigma_run), min bulk ESS 1558, 0 divergences
+16:48:18 INFO mhsit.models: mixed_glm probit (threshold scale): 16 s, max R-hat 1.0019 (u_run), min bulk ESS 1728, 0 divergences
+16:48:41 INFO mhsit.models: gamm logit (threshold scale): 21 s, max R-hat 1.0023 (t_base), min bulk ESS 2123, 9 divergences
+16:49:08 INFO mhsit.models: gamm probit (threshold scale): 24 s, max R-hat 1.0024 (delta_v), min bulk ESS 2382, 20 divergences
+/Users/williambarry/Bristol/Year 3/Mathematical and Data Modelling/.venv/lib/python3.13/site-packages/arviz/stats/stats.py:782: UserWarning: Estimated shape parameter of Pareto distribution is greater than 0.70 for one or more samples. You should consider using a more robust model, this is because importance sampling is less likely to work well if the marginal posterior and LOO posterior are very different. This is more likely to happen with a non-robust model and highly influential observations.
+  warnings.warn(
+/Users/williambarry/Bristol/Year 3/Mathematical and Data Modelling/.venv/lib/python3.13/site-packages/arviz/stats/stats.py:782: UserWarning: Estimated shape parameter of Pareto distribution is greater than 0.70 for one or more samples. You should consider using a more robust model, this is because importance sampling is less likely to work well if the marginal posterior and LOO posterior are very different. This is more likely to happen with a non-robust model and highly influential observations.
+  warnings.warn(
+16:49:17 INFO mhsit.run_all: mixed_glm stacking weights: {'probit': 0.991, 'logit': 0.009}
+16:49:17 INFO mhsit.run_all: gamm stacking weights: {'probit': 1.0, 'logit': 0.0}
+16:49:17 WARNING mhsit.run_all: report_model is auto but cross-validation was skipped, reporting the GAMM
+16:49:17 INFO mhsit.run_all: Reported model: gamm
+16:50:02 INFO mhsit.run_all: Recovery: true s inside 90% interval for 5 of 5 fluids, sigma_day inside: True
+16:50:02 INFO mhsit.run_all: gamm marginal T01 median 1011 F, lower bound 990 F, status interpolation
+16:50:02 INFO mhsit.run_all: gamm conditional T01 median 1053 F, lower bound 1030 F, status interpolation
+16:50:02 INFO mhsit.run_all: pooled_glm no random effects T01 median 989 F, lower bound 960 F, status interpolation
+16:50:02 INFO mhsit.figures: Saved figure fig1_staircase
+16:50:03 INFO mhsit.figures: Saved figure fig2_coverage
+16:50:03 INFO mhsit.figures: Saved figure fig3_hist
+16:50:03 INFO mhsit.figures: Saved figure fig4_aligned
+16:50:03 INFO mhsit.figures: Saved figure fig5_corr
+16:50:03 INFO mhsit.figures: Saved figure fig6_velocity_effect
+16:50:04 INFO mhsit.figures: Saved figure fig7_partial_effects
+16:50:04 INFO mhsit.figures: Saved figure fig8_operating_point
+16:50:04 INFO mhsit.figures: Saved figure fig10_random_effects
+16:50:04 WARNING mhsit.figures: Cross-validation skipped, figures 9 and 11 not drawn
+16:50:04 INFO mhsit.figures: Saved figure fig12_recovery
+16:50:04 INFO mhsit.run_all: Finished in 2.4 min
+exit 0

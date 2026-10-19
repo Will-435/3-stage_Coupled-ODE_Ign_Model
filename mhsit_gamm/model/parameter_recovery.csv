@@ -1,0 +1,19 @@
+model,parameter,unit,truth,posterior_median,lower_90,upper_90,inside_90,note
+mixed_glm_logit,s[5606],F,24.0,25.81646272708283,23.151749067229062,28.727814226167077,True,expected about 24.9 F after thermocouple noise
+mixed_glm_logit,s[7808],F,18.0,24.0698570430948,20.701157374152334,28.003575015256324,False,expected about 19.2 F after thermocouple noise
+mixed_glm_logit,s[83282],F,20.0,25.761255925979167,22.862360305716706,28.963871804588134,False,expected about 21.1 F after thermocouple noise
+mixed_glm_logit,s[JP-4],F,26.0,24.7287215889599,22.210497360502497,27.51395210633635,True,expected about 26.8 F after thermocouple noise
+mixed_glm_logit,s[JP-8],F,22.0,25.27957252124944,22.5058358246616,28.435645637807603,False,expected about 23.0 F after thermocouple noise
+mixed_glm_logit,sigma_run,F,20.0,23.951477730930957,17.966961084942795,29.412440481186476,True,
+mixed_glm_logit,sigma_day,F,30.0,35.049290497107584,28.43713607239422,43.73466399162548,True,
+mixed_glm_logit,velocity_shift_1_to_11_fts,F,215.0111363073666,209.943626139083,199.26742403924064,220.9287302841603,True,
+mixed_glm_logit,air_temp_effect_per_100F,F,-80.0,-82.26359493372752,-85.93196504779638,-78.69192474410784,True,
+mixed_glm_logit,pressure_effect_per_psia,F,-12.0,-9.331424902130278,-11.153979633776483,-7.498979390959049,False,
+mixed_glm_logit,mode_shift[drip],F,-120.0,-136.3476555664131,-158.99196123057376,-113.79096802569782,True,
+mixed_glm_logit,mode_shift[stream],F,-60.0,-53.566240533692955,-62.672240646638535,-44.22684164763375,True,
+mixed_glm_logit,article_shift[simple duct],F,80.0,92.8087372357334,77.55209610328464,108.37132492591972,True,
+mixed_glm_logit,T50_baseline[5606],F,1150.0,1156.9806533963742,1147.059386052461,1167.3529006733936,True,"spray, high realism, 1 ft/s, 14.4 psia, 120 F, random effects zero"
+mixed_glm_logit,T50_baseline[7808],F,1180.0,1189.9439951879808,1174.3504660779975,1205.871489856467,True,"spray, high realism, 1 ft/s, 14.4 psia, 120 F, random effects zero"
+mixed_glm_logit,T50_baseline[83282],F,1000.0,1002.3380502091024,990.4853369814693,1013.8648783954995,True,"spray, high realism, 1 ft/s, 14.4 psia, 120 F, random effects zero"
+mixed_glm_logit,T50_baseline[JP-4],F,1200.0,1201.9372617338095,1191.0592386027495,1212.3494576062617,True,"spray, high realism, 1 ft/s, 14.4 psia, 120 F, random effects zero"
+mixed_glm_logit,T50_baseline[JP-8],F,1150.0,1158.8311440559432,1148.26962277679,1169.4933634231213,True,"spray, high realism, 1 ft/s, 14.4 psia, 120 F, random effects zero"

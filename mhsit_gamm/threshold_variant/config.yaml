@@ -1,0 +1,122 @@
+# Latent-threshold variant of config.yaml: identical except effect_scale: threshold, the input paths and the
+# output folders, which all sit in this folder so the agreed model's outputs are untouched.
+# Configuration for the MHSIT semi-linear GAMM pipeline.
+# Relative paths resolve against the folder holding this file.
+# To use the real data, set input_csv: "../../Input data/appendixA_clean.csv". Nothing else needs to change.
+
+input_csv: ../inputs/injections_synthetic.csv
+truth_json: ../inputs/synthetic_truth.json   # used only when its recorded data hash matches input_csv
+seed: 20261019
+exclude_flagged: true
+
+links: [logit, probit]
+spline_knots_fts: [0, 1, 4, 11]
+sign_constraints: false
+quantiles: [0.5, 0.1, 0.01, 0.001]
+
+# Scales for the data-support distance. These are an engineering judgement and the report must state them.
+support_scales: {V_fts: 2.0, P_psia: 3.0, Ta_F: 100.0}
+refusal_width_F: 100
+
+# Safe Design Temperature per fluid, used as a floor for the T_q lower bound.
+sdt_F:  # TODO fill from Clodfelter Fig. 17
+  "5606": null
+  "83282": null
+  "7808": null
+  "JP-4": null
+  "JP-8": null
+
+cv_folds: 10
+cv_workers: 5           # folds fitted in parallel processes. 1 runs them one after another
+# The brief's 1,000 tune and 1,000 draws left the largest R-hat at 1.01 to 1.03 on synthetic data,
+# so the pipeline failed its own R-hat check. 2,000 tune and 3,000 draws give R-hat below 1.008 for all
+# four Bayesian fits at about 30 s each. Bulk ESS of the slowest parameter is then 650 or more.
+sampler: {chains: 4, tune: 2000, draws: 3000, target_accept: 0.9}
+cv_sampler: {chains: 2, tune: 500, draws: 500}
+max_rhat: 1.01
+
+# Model used for per-run tables, thresholds and figures 7, 8 and 10.
+# auto follows the cross-validation decision rule. gamm or mixed_glm force a choice.
+report_model: auto
+random_forest: true
+
+staircase_day: null     # e.g. "8/26/87". null picks the day and fluid with the most runs
+staircase_fluid: null   # e.g. "JP-8"
+operating_point: {fluid: JP-8, mode: spray, P_psia: 14.4, Ta_F: 120, V_fts: 3.0, Ts_F: 900}
+
+# Prior scales for the PyMC models, in logit units unless stated.
+# Every fixed effect is on the logit scale, so its size in logit units is (shift in F) x beta / 100. With
+# beta about 4.5 per 100 F, one logit unit is only about 22 F. The brief's scales (gamma 1, kappa 1,
+# deltas 2) put a 60 to 120 F mode or article shift 3 to 5 prior SDs out. The posterior then shrinks
+# beta, because a smaller beta shrinks every effect at once, and the ignition band s comes out about
+# 15 to 30% too wide on synthetic data. The scales below are weakly informative on the F scale.
+# alpha is sampled as alpha = -beta * t_base, with t_base the fluid's Ts where alpha + beta * Ts = 0.
+# t_base_sd = 3 is 300 F around 1000 F. The brief put alpha ~ Normal(0, 2.5) directly.
+priors:
+  t_base_sd: 3.0          # brief: alpha ~ Normal(0, 2.5) on alpha itself
+  log_beta_mean: 1.3862943611198906   # log(4)
+  log_beta_sd: 0.7
+  gamma_sd: 5.0           # brief: 1.0
+  kappa_sd: 5.0           # brief: 1.0
+  delta_v_sd: 5.0         # brief: 2.0
+  tau_sd: 1.0
+  delta_ta_sd: 5.0        # brief: 2.0
+  delta_p_sd: 2.0
+  sigma_run_sd: 2.0
+  sigma_day_sd: 2.0
+
+# Scale of the mixed GLM and GAMM effects. logit is the agreed model above. threshold is the latent-threshold
+# form eta = beta[fluid] * (Ts - T*(x) - u[run] - w[day]), with every condition, run and day effect a shift of
+# the threshold in Ts units (100 F) shared across fluids, so the band width s = 100 / beta no longer scales them.
+# It uses threshold_priors instead of priors. The pooled GLM stays on the logit scale.
+effect_scale: threshold
+
+# Prior scales for effect_scale: threshold, in Ts units (1 = 100 F). Each is about the logit-scale value above
+# divided by the prior median beta of 4, so the two forms are about equally informative in F.
+threshold_priors:
+  t_base_sd: 3.0          # same as priors, already in Ts units
+  log_beta_mean: 1.3862943611198906   # log(4)
+  log_beta_sd: 0.7
+  gamma_sd: 1.5           # 150 F mode shift
+  kappa_sd: 1.5           # 150 F article shift
+  delta_v_sd: 1.5         # 150 F per unit of log1p(V)
+  tau_sd: 0.25
+  delta_ta_sd: 1.5        # 150 F per 100 F of air temperature
+  delta_p_sd: 0.5         # 50 F per psia
+  sigma_run_sd: 0.5       # 50 F
+  sigma_day_sd: 0.5
+
+output_dirs:
+  per_run: data/per_run
+  per_day: data/per_day
+  model: model
+  figures: figures
+
+# Synthetic generator. Only read by mhsit.synth.
+synthetic:
+  output_csv: ../inputs/injections_synthetic.csv
+  n_days: 52
+  runs_per_day_mean: 6.4
+  first_day: "1987-08-26"
+  last_day: "1988-04-29"
+  # The brief's literal search (start offset [60, 200], no start error, no abandoning) gives median
+  # run length 7, about 1% one-sided runs and 2,450 rows, outside its own targets. These three settings
+  # bring the synthetic data inside the targets. Set them to [60, 200], 0 and 0 for the literal rule.
+  realism:
+    start_reference: conditions # "conditions": operator aims at the threshold implied by the test conditions.
+                                # "true" (brief) also includes the unknowable run and day effects, which leaks
+                                # the latent run effect into the design and biases the run SD low.
+    start_offset_F: [20, 140]   # uniform offset of the first injection above the run threshold
+    start_error_sd_F: 90        # operator does not know the run's own threshold when choosing the start
+    abandon_prob: 0.05          # chance the run is ended after any injection for reasons outside the protocol
+  truth:
+    base_F: {"5606": 1150, "83282": 1000, "7808": 1180, "JP-4": 1200, "JP-8": 1150}
+    mode_shift_F: {spray: 0, stream: -60, drip: -120}
+    article_shift_F: {"high realism": 0, "simple duct": 80}
+    scale_F: {"5606": 24, "83282": 20, "7808": 18, "JP-4": 26, "JP-8": 22}
+    velocity_coef_F: 120          # multiplies log1p(V) - log1p(1)
+    air_temp_coef_F_per_F: -0.8   # multiplies Ta - 120
+    pressure_coef_F_per_psia: -12 # multiplies P - 14.4
+    sigma_run_F: 20
+    sigma_day_F: 30
+    thermocouple_sd_F: 12

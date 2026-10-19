@@ -1,0 +1,7 @@
+{
+  "divergences": 0,
+  "maximum_rhat": 1.0030256975479996,
+  "minimum_bulk_ess": 1256.6289123941758,
+  "diagnostics_pass": true,
+  "criterion": "No divergences, R-hat <=1.01 and bulk ESS >=400."
+}

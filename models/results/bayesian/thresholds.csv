@@ -1,0 +1,16 @@
+fluid_type,ignition_probability,temperature_C,status,interpretation
+JP-4,0.1,492.40102327587294,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+JP-4,0.5,639.6431932094582,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+JP-4,0.9,,outside_span_not_reported,Model quantile; not historical MHSIT or an established safety limit.
+JP-8,0.1,387.58557741563095,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+JP-8,0.5,534.2842524547113,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+JP-8,0.9,680.8255267367299,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+MIL-H-5606,0.1,313.2022299789964,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+MIL-H-5606,0.5,459.4314412640078,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+MIL-H-5606,0.9,605.9683284341693,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+MIL-H-83282,0.1,296.79585740761206,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+MIL-H-83282,0.5,443.29668583394135,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+MIL-H-83282,0.9,590.3445998296181,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+MIL-L-7808,0.1,431.51199552250176,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+MIL-L-7808,0.5,577.7341789599503,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.
+MIL-L-7808,0.9,724.5035968680353,crossing_within_plotted_temperature_span,Model quantile; not historical MHSIT or an established safety limit.

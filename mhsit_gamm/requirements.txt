@@ -1,0 +1,14 @@
+# Versions the pipeline was tested with (Python 3.13.5, macOS arm64). The code avoids 3.12+ syntax.
+# On Python 3.11, pip may need slightly older numpy or scipy releases if these wheels are not available.
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.18.1
+statsmodels==0.15.0
+pymc==5.28.5
+pytensor==2.38.3
+arviz==0.23.4
+matplotlib==3.11.2
+PyYAML==6.0.3
+scikit-learn==1.9.1
+nutpie==0.16.11
+pytest==9.1.1

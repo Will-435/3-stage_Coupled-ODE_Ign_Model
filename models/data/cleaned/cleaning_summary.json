@@ -1,0 +1,38 @@
+{
+  "input_rows": 1859,
+  "clean_rows": 1660,
+  "excluded_rows": 199,
+  "by_fluid": [
+    {
+      "fluid_type": "JP-4",
+      "trials": 362,
+      "fires": 131,
+      "test_days": 20
+    },
+    {
+      "fluid_type": "JP-8",
+      "trials": 284,
+      "fires": 122,
+      "test_days": 14
+    },
+    {
+      "fluid_type": "MIL-H-5606",
+      "trials": 570,
+      "fires": 278,
+      "test_days": 26
+    },
+    {
+      "fluid_type": "MIL-H-83282",
+      "trials": 284,
+      "fires": 142,
+      "test_days": 13
+    },
+    {
+      "fluid_type": "MIL-L-7808",
+      "trials": 160,
+      "fires": 64,
+      "test_days": 11
+    }
+  ],
+  "extraction": "Provisional transcription of historical scanned tables; flags are not full visual certification."
+}

@@ -1,0 +1,123 @@
+input_csv: ../inputs/injections_synthetic.csv
+truth_json: ../inputs/synthetic_truth.json
+seed: 20261019
+exclude_flagged: true
+links:
+- logit
+- probit
+spline_knots_fts:
+- 0
+- 1
+- 4
+- 11
+sign_constraints: false
+quantiles:
+- 0.5
+- 0.1
+- 0.01
+- 0.001
+support_scales:
+  V_fts: 2.0
+  P_psia: 3.0
+  Ta_F: 100.0
+refusal_width_F: 100
+sdt_F:
+  '5606': null
+  '83282': null
+  '7808': null
+  JP-4: null
+  JP-8: null
+cv_folds: 10
+cv_workers: 5
+sampler:
+  chains: 4
+  tune: 2000
+  draws: 3000
+  target_accept: 0.9
+cv_sampler:
+  chains: 2
+  tune: 500
+  draws: 500
+max_rhat: 1.01
+report_model: auto
+random_forest: true
+staircase_day: null
+staircase_fluid: null
+operating_point:
+  fluid: JP-8
+  mode: spray
+  P_psia: 14.4
+  Ta_F: 120
+  V_fts: 3.0
+  Ts_F: 900
+priors:
+  t_base_sd: 3.0
+  log_beta_mean: 1.3862943611198906
+  log_beta_sd: 0.7
+  gamma_sd: 5.0
+  kappa_sd: 5.0
+  delta_v_sd: 5.0
+  tau_sd: 1.0
+  delta_ta_sd: 5.0
+  delta_p_sd: 2.0
+  sigma_run_sd: 2.0
+  sigma_day_sd: 2.0
+effect_scale: threshold
+threshold_priors:
+  t_base_sd: 3.0
+  log_beta_mean: 1.3862943611198906
+  log_beta_sd: 0.7
+  gamma_sd: 1.5
+  kappa_sd: 1.5
+  delta_v_sd: 1.5
+  tau_sd: 0.25
+  delta_ta_sd: 1.5
+  delta_p_sd: 0.5
+  sigma_run_sd: 0.5
+  sigma_day_sd: 0.5
+output_dirs:
+  per_run: data/per_run
+  per_day: data/per_day
+  model: model
+  figures: figures
+synthetic:
+  output_csv: ../inputs/injections_synthetic.csv
+  n_days: 52
+  runs_per_day_mean: 6.4
+  first_day: '1987-08-26'
+  last_day: '1988-04-29'
+  realism:
+    start_reference: conditions
+    start_offset_F:
+    - 20
+    - 140
+    start_error_sd_F: 90
+    abandon_prob: 0.05
+  truth:
+    base_F:
+      '5606': 1150
+      '83282': 1000
+      '7808': 1180
+      JP-4: 1200
+      JP-8: 1150
+    mode_shift_F:
+      spray: 0
+      stream: -60
+      drip: -120
+    article_shift_F:
+      high realism: 0
+      simple duct: 80
+    scale_F:
+      '5606': 24
+      '83282': 20
+      '7808': 18
+      JP-4: 26
+      JP-8: 22
+    velocity_coef_F: 120
+    air_temp_coef_F_per_F: -0.8
+    pressure_coef_F_per_psia: -12
+    sigma_run_F: 20
+    sigma_day_F: 30
+    thermocouple_sd_F: 12
+_root: /Users/williambarry/Bristol/Year 3/Mathematical and Data Modelling/mhsit_gamm/threshold_variant
+input_csv_resolved: /Users/williambarry/Bristol/Year 3/Mathematical and Data Modelling/mhsit_gamm/inputs/injections_synthetic.csv

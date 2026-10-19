@@ -1,0 +1,118 @@
+16:50:24 INFO mhsit.run_all: Bayesian models on the threshold effect scale
+16:50:24 INFO mhsit.io: Dropped 10 flagged row(s) from injections_synthetic.csv: {'synthetic outlier': 10}
+16:50:24 INFO mhsit.io: Loaded 1958 injections in 363 runs over 52 days from injections_synthetic.csv
+16:50:24 INFO mhsit.run_all: Synthetic truth loaded, recovery checks enabled
+16:50:24 INFO mhsit.run_all: Reusing cache fits.pkl
+16:50:24 INFO mhsit.run_all: mixed_glm stacking weights: {'probit': 0.991, 'logit': 0.009}
+16:50:24 INFO mhsit.run_all: gamm stacking weights: {'probit': 1.0, 'logit': 0.0}
+16:50:24 INFO mhsit.validate: Cross-validation: 10 folds by day, 5 worker(s), CV sampler {'chains': 2, 'tune': 500, 'draws': 500}
+16:50:33 INFO mhsit.models: mixed_glm logit (threshold scale): 6 s, max R-hat 1.0187 (delta_v), min bulk ESS 204, 0 divergences
+16:50:33 WARNING mhsit.validate: Fold 4 mixed_glm logit: R-hat 1.019 above 1.01 with the reduced CV sampler. Recorded.
+16:50:33 INFO mhsit.models: mixed_glm logit (threshold scale): 6 s, max R-hat 1.0177 (u_run), min bulk ESS 157, 0 divergences
+16:50:33 WARNING mhsit.validate: Fold 3 mixed_glm logit: R-hat 1.018 above 1.01 with the reduced CV sampler. Recorded.
+16:50:34 INFO mhsit.models: mixed_glm logit (threshold scale): 7 s, max R-hat 1.0144 (z_day), min bulk ESS 150, 0 divergences
+16:50:34 WARNING mhsit.validate: Fold 0 mixed_glm logit: R-hat 1.014 above 1.01 with the reduced CV sampler. Recorded.
+16:50:34 INFO mhsit.models: mixed_glm logit (threshold scale): 7 s, max R-hat 1.0216 (sigma_run), min bulk ESS 77, 0 divergences
+16:50:34 WARNING mhsit.validate: Fold 2 mixed_glm logit: R-hat 1.022 above 1.01 with the reduced CV sampler. Recorded.
+16:50:34 INFO mhsit.models: mixed_glm logit (threshold scale): 7 s, max R-hat 1.0218 (u_run), min bulk ESS 140, 0 divergences
+16:50:34 WARNING mhsit.validate: Fold 1 mixed_glm logit: R-hat 1.022 above 1.01 with the reduced CV sampler. Recorded.
+16:50:39 INFO mhsit.models: mixed_glm probit (threshold scale): 5 s, max R-hat 1.0174 (z_run), min bulk ESS 116, 0 divergences
+16:50:39 WARNING mhsit.validate: Fold 4 mixed_glm probit: R-hat 1.017 above 1.01 with the reduced CV sampler. Recorded.
+16:50:39 INFO mhsit.models: mixed_glm probit (threshold scale): 5 s, max R-hat 1.0387 (sigma_run), min bulk ESS 158, 0 divergences
+16:50:39 WARNING mhsit.validate: Fold 3 mixed_glm probit: R-hat 1.039 above 1.01 with the reduced CV sampler. Recorded.
+16:50:39 INFO mhsit.models: mixed_glm probit (threshold scale): 5 s, max R-hat 1.0372 (t_base), min bulk ESS 88, 0 divergences
+16:50:39 WARNING mhsit.validate: Fold 0 mixed_glm probit: R-hat 1.037 above 1.01 with the reduced CV sampler. Recorded.
+16:50:39 INFO mhsit.models: mixed_glm probit (threshold scale): 5 s, max R-hat 1.0209 (z_run), min bulk ESS 148, 0 divergences
+16:50:39 WARNING mhsit.validate: Fold 2 mixed_glm probit: R-hat 1.021 above 1.01 with the reduced CV sampler. Recorded.
+16:50:40 INFO mhsit.models: mixed_glm probit (threshold scale): 5 s, max R-hat 1.0172 (z_run), min bulk ESS 187, 0 divergences
+16:50:40 WARNING mhsit.validate: Fold 1 mixed_glm probit: R-hat 1.017 above 1.01 with the reduced CV sampler. Recorded.
+16:50:47 INFO mhsit.models: gamm logit (threshold scale): 6 s, max R-hat 1.0261 (sigma_run), min bulk ESS 211, 0 divergences
+16:50:47 WARNING mhsit.validate: Fold 4 gamm logit: R-hat 1.026 above 1.01 with the reduced CV sampler. Recorded.
+16:50:47 INFO mhsit.models: gamm logit (threshold scale): 6 s, max R-hat 1.0313 (t_base), min bulk ESS 133, 1 divergences
+16:50:47 WARNING mhsit.validate: Fold 3 gamm logit: R-hat 1.031 above 1.01 with the reduced CV sampler. Recorded.
+16:50:47 INFO mhsit.models: gamm logit (threshold scale): 6 s, max R-hat 1.0207 (sigma_run), min bulk ESS 146, 0 divergences
+16:50:47 WARNING mhsit.validate: Fold 0 gamm logit: R-hat 1.021 above 1.01 with the reduced CV sampler. Recorded.
+16:50:47 INFO mhsit.models: gamm logit (threshold scale): 7 s, max R-hat 1.0276 (z_run), min bulk ESS 92, 3 divergences
+16:50:47 WARNING mhsit.validate: Fold 2 gamm logit: R-hat 1.028 above 1.01 with the reduced CV sampler. Recorded.
+16:50:47 INFO mhsit.models: gamm logit (threshold scale): 6 s, max R-hat 1.0205 (u_run), min bulk ESS 191, 0 divergences
+16:50:47 WARNING mhsit.validate: Fold 1 gamm logit: R-hat 1.020 above 1.01 with the reduced CV sampler. Recorded.
+16:50:54 INFO mhsit.models: gamm probit (threshold scale): 7 s, max R-hat 1.0171 (sigma_run), min bulk ESS 169, 0 divergences
+16:50:54 WARNING mhsit.validate: Fold 3 gamm probit: R-hat 1.017 above 1.01 with the reduced CV sampler. Recorded.
+16:50:55 INFO mhsit.models: gamm probit (threshold scale): 7 s, max R-hat 1.0168 (w_day), min bulk ESS 251, 1 divergences
+16:50:55 WARNING mhsit.validate: Fold 0 gamm probit: R-hat 1.017 above 1.01 with the reduced CV sampler. Recorded.
+16:50:55 INFO mhsit.models: gamm probit (threshold scale): 8 s, max R-hat 1.0290 (sigma_run), min bulk ESS 193, 1 divergences
+16:50:55 WARNING mhsit.validate: Fold 4 gamm probit: R-hat 1.029 above 1.01 with the reduced CV sampler. Recorded.
+16:50:55 INFO mhsit.models: gamm probit (threshold scale): 7 s, max R-hat 1.0159 (u_run), min bulk ESS 150, 0 divergences
+16:50:55 WARNING mhsit.validate: Fold 1 gamm probit: R-hat 1.016 above 1.01 with the reduced CV sampler. Recorded.
+16:50:55 INFO mhsit.models: gamm probit (threshold scale): 7 s, max R-hat 1.0214 (u_run), min bulk ESS 177, 0 divergences
+16:50:55 WARNING mhsit.validate: Fold 2 gamm probit: R-hat 1.021 above 1.01 with the reduced CV sampler. Recorded.
+16:50:56 INFO mhsit.validate: CV fold 3: 1762 training and 196 held-out injections, 5 held-out days, 30 s
+16:50:56 INFO mhsit.validate: CV fold 0: 1758 training and 200 held-out injections, 6 held-out days, 31 s
+16:50:56 INFO mhsit.validate: CV fold 4: 1730 training and 228 held-out injections, 5 held-out days, 31 s
+16:50:56 INFO mhsit.validate: CV fold 1: 1703 training and 255 held-out injections, 6 held-out days, 31 s
+16:50:57 INFO mhsit.validate: CV fold 2: 1774 training and 184 held-out injections, 5 held-out days, 31 s
+16:51:02 INFO mhsit.models: mixed_glm logit (threshold scale): 5 s, max R-hat 1.0200 (z_run), min bulk ESS 107, 0 divergences
+16:51:02 WARNING mhsit.validate: Fold 5 mixed_glm logit: R-hat 1.020 above 1.01 with the reduced CV sampler. Recorded.
+16:51:02 INFO mhsit.models: mixed_glm logit (threshold scale): 5 s, max R-hat 1.0293 (t_base), min bulk ESS 142, 0 divergences
+16:51:02 WARNING mhsit.validate: Fold 6 mixed_glm logit: R-hat 1.029 above 1.01 with the reduced CV sampler. Recorded.
+16:51:02 INFO mhsit.models: mixed_glm logit (threshold scale): 5 s, max R-hat 1.0205 (u_run), min bulk ESS 135, 0 divergences
+16:51:02 WARNING mhsit.validate: Fold 8 mixed_glm logit: R-hat 1.020 above 1.01 with the reduced CV sampler. Recorded.
+16:51:02 INFO mhsit.models: mixed_glm logit (threshold scale): 5 s, max R-hat 1.0173 (u_run), min bulk ESS 200, 0 divergences
+16:51:02 WARNING mhsit.validate: Fold 7 mixed_glm logit: R-hat 1.017 above 1.01 with the reduced CV sampler. Recorded.
+16:51:02 INFO mhsit.models: mixed_glm logit (threshold scale): 5 s, max R-hat 1.0258 (delta_v), min bulk ESS 103, 0 divergences
+16:51:02 WARNING mhsit.validate: Fold 9 mixed_glm logit: R-hat 1.026 above 1.01 with the reduced CV sampler. Recorded.
+16:51:07 INFO mhsit.models: mixed_glm probit (threshold scale): 5 s, max R-hat 1.0387 (t_base), min bulk ESS 111, 0 divergences
+16:51:07 WARNING mhsit.validate: Fold 5 mixed_glm probit: R-hat 1.039 above 1.01 with the reduced CV sampler. Recorded.
+16:51:08 INFO mhsit.models: mixed_glm probit (threshold scale): 5 s, max R-hat 1.0142 (t_base), min bulk ESS 123, 0 divergences
+16:51:08 WARNING mhsit.validate: Fold 6 mixed_glm probit: R-hat 1.014 above 1.01 with the reduced CV sampler. Recorded.
+16:51:08 INFO mhsit.models: mixed_glm probit (threshold scale): 5 s, max R-hat 1.0277 (sigma_day), min bulk ESS 134, 0 divergences
+16:51:08 WARNING mhsit.validate: Fold 8 mixed_glm probit: R-hat 1.028 above 1.01 with the reduced CV sampler. Recorded.
+16:51:08 INFO mhsit.models: mixed_glm probit (threshold scale): 5 s, max R-hat 1.0390 (sigma_run), min bulk ESS 56, 0 divergences
+16:51:08 WARNING mhsit.validate: Fold 9 mixed_glm probit: R-hat 1.039 above 1.01 with the reduced CV sampler. Recorded.
+16:51:08 INFO mhsit.models: mixed_glm probit (threshold scale): 6 s, max R-hat 1.0220 (z_run), min bulk ESS 161, 0 divergences
+16:51:08 WARNING mhsit.validate: Fold 7 mixed_glm probit: R-hat 1.022 above 1.01 with the reduced CV sampler. Recorded.
+16:51:14 INFO mhsit.models: gamm logit (threshold scale): 6 s, max R-hat 1.0289 (sigma_run), min bulk ESS 115, 0 divergences
+16:51:14 WARNING mhsit.validate: Fold 5 gamm logit: R-hat 1.029 above 1.01 with the reduced CV sampler. Recorded.
+16:51:15 INFO mhsit.models: gamm logit (threshold scale): 6 s, max R-hat 1.0452 (sigma_run), min bulk ESS 91, 0 divergences
+16:51:15 WARNING mhsit.validate: Fold 6 gamm logit: R-hat 1.045 above 1.01 with the reduced CV sampler. Recorded.
+16:51:16 INFO mhsit.models: gamm logit (threshold scale): 7 s, max R-hat 1.0164 (t_base), min bulk ESS 134, 0 divergences
+16:51:16 WARNING mhsit.validate: Fold 9 gamm logit: R-hat 1.016 above 1.01 with the reduced CV sampler. Recorded.
+16:51:16 INFO mhsit.models: gamm logit (threshold scale): 7 s, max R-hat 1.0194 (z_run), min bulk ESS 208, 2 divergences
+16:51:16 WARNING mhsit.validate: Fold 8 gamm logit: R-hat 1.019 above 1.01 with the reduced CV sampler. Recorded.
+16:51:16 INFO mhsit.models: gamm logit (threshold scale): 7 s, max R-hat 1.0205 (u_run), min bulk ESS 159, 1 divergences
+16:51:16 WARNING mhsit.validate: Fold 7 gamm logit: R-hat 1.021 above 1.01 with the reduced CV sampler. Recorded.
+16:51:22 INFO mhsit.models: gamm probit (threshold scale): 7 s, max R-hat 1.0195 (t_base), min bulk ESS 164, 0 divergences
+16:51:22 WARNING mhsit.validate: Fold 5 gamm probit: R-hat 1.019 above 1.01 with the reduced CV sampler. Recorded.
+16:51:23 INFO mhsit.models: gamm probit (threshold scale): 7 s, max R-hat 1.0248 (delta_v), min bulk ESS 162, 2 divergences
+16:51:23 WARNING mhsit.validate: Fold 6 gamm probit: R-hat 1.025 above 1.01 with the reduced CV sampler. Recorded.
+16:51:23 INFO mhsit.validate: CV fold 5: 1771 training and 187 held-out injections, 5 held-out days, 27 s
+16:51:24 INFO mhsit.models: gamm probit (threshold scale): 7 s, max R-hat 1.0203 (u_run), min bulk ESS 183, 5 divergences
+16:51:24 WARNING mhsit.validate: Fold 9 gamm probit: R-hat 1.020 above 1.01 with the reduced CV sampler. Recorded.
+16:51:24 INFO mhsit.validate: CV fold 6: 1739 training and 219 held-out injections, 5 held-out days, 28 s
+16:51:24 INFO mhsit.models: gamm probit (threshold scale): 8 s, max R-hat 1.0277 (z_run), min bulk ESS 222, 1 divergences
+16:51:24 WARNING mhsit.validate: Fold 7 gamm probit: R-hat 1.028 above 1.01 with the reduced CV sampler. Recorded.
+16:51:24 INFO mhsit.models: gamm probit (threshold scale): 8 s, max R-hat 1.0211 (u_run), min bulk ESS 176, 0 divergences
+16:51:24 WARNING mhsit.validate: Fold 8 gamm probit: R-hat 1.021 above 1.01 with the reduced CV sampler. Recorded.
+16:51:25 INFO mhsit.validate: CV fold 9: 1823 training and 135 held-out injections, 5 held-out days, 28 s
+16:51:25 INFO mhsit.validate: CV fold 7: 1753 training and 205 held-out injections, 5 held-out days, 29 s
+16:51:26 INFO mhsit.validate: CV fold 8: 1809 training and 149 held-out injections, 5 held-out days, 29 s
+16:51:27 INFO mhsit.run_all: Decision: Mixed GLM preferred: GAMM improves mean held-out log loss by -0.0012 against a one-SE threshold of 0.0204 (average link)
+16:51:27 INFO mhsit.run_all: Reported model: mixed_glm
+16:52:12 INFO mhsit.run_all: Recovery: true s inside 90% interval for 5 of 5 fluids, sigma_day inside: True
+16:52:12 INFO mhsit.run_all: mixed_glm marginal T01 median 1011 F, lower bound 990 F, status interpolation
+16:52:12 INFO mhsit.run_all: mixed_glm conditional T01 median 1053 F, lower bound 1029 F, status interpolation
+16:52:12 INFO mhsit.run_all: pooled_glm no random effects T01 median 989 F, lower bound 960 F, status interpolation
+16:52:12 INFO mhsit.figures: Saved figure fig1_staircase
+16:52:13 INFO mhsit.figures: Saved figure fig2_coverage
+16:52:13 INFO mhsit.figures: Saved figure fig3_hist
+16:52:13 INFO mhsit.figures: Saved figure fig4_aligned
+16:52:13 INFO mhsit.figures: Saved figure fig5_corr
+16:52:13 INFO mhsit.figures: Saved figure fig6_velocity_effect
+16:52:14 INFO mhsit.figures: Saved figure fig7_partial_effects
+16:52:14 INFO mhsit.figures: Saved figure fig8_operating_point
+16:52:14 INFO mhsit.figures: Saved figure fig10_random_effects
+16:52:14 INFO mhsit.figures: Saved figure fig9_calibration
+16:52:14 INFO mhsit.figures: Saved figure fig11_model_comparison
+16:52:14 INFO mhsit.figures: Saved figure fig12_recovery
+16:52:14 INFO mhsit.run_all: Finished in 1.8 min
+exit 0
