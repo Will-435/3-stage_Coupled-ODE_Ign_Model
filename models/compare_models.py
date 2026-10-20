@@ -7,11 +7,11 @@ from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
-from model_common import plt, HERE
+from model_common import plt, RESULTS, FIGURES
 
 
 def main():
-    folders = [HERE / "results" / name for name in ["logistic", "gam", "bayesian"]]
+    folders = [RESULTS / name for name in ["logistic", "gam", "bayesian"]]
     metrics, curves, identifiers = [], [], None
     fingerprint = None
     for folder in folders:
@@ -30,8 +30,10 @@ def main():
         keys = ["curve_id", "plot_row", "reference_trial_id", "surface_temp_C", "scenario"]
         if not curves[0][keys].equals(curve[keys]):
             raise ValueError("Conditional curve operating points differ between model runs.")
-    out = HERE / "results/comparison"
+    out = RESULTS / "comparison"
     out.mkdir(parents=True, exist_ok=True)
+    figures = FIGURES / "comparison"
+    figures.mkdir(parents=True, exist_ok=True)
     table = pd.DataFrame(metrics)
     table.to_csv(out / "metrics_comparison.csv", index=False)
     print(table.to_string(index=False))
@@ -50,13 +52,13 @@ def main():
     handles, labels = axes.flat[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower right", bbox_to_anchor=(.985, .1))
     fig.suptitle("Model comparison at identical operating conditions\nExploratory fits to provisional historical transcriptions", fontsize=13)
-    fig.savefig(out / "model_comparison.png", dpi=180)
+    fig.savefig(figures / "model_comparison.png", dpi=180)
     plt.close(fig)
     fig, axes = plt.subplots(1, 2, figsize=(10, 4), constrained_layout=True)
     for ax, column, title in zip(axes, ["log_loss", "brier_score"], ["Held-out log loss (lower is better)", "Held-out Brier score (lower is better)"]):
         ax.bar(["Logistic", "GAM", "Bayesian"], table[column], color=colors)
         ax.set(title=title, ylabel=column.replace("_", " "))
-    fig.savefig(out / "validation_comparison.png", dpi=180)
+    fig.savefig(figures / "validation_comparison.png", dpi=180)
     plt.close(fig)
 
 

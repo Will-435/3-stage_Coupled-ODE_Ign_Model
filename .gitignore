@@ -6,3 +6,7 @@ INSANEDOC.pdf
 Work data and outlines /
 # analysis/: early exploration scripts and outputs, kept locally only.
 analysis/
+__pycache__/
+.pytest_cache/
+# Fit caches, about 200 MB each, rebuilt by a full run.
+data/output/numerical/*/model/cache/

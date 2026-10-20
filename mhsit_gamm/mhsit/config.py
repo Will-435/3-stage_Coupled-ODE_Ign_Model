@@ -132,7 +132,8 @@ def output_dir(config: dict, name: str) -> Path:
     OUTPUTS:
         * absolute Path to the folder
     """
-    defaults = {"per_run": "data/per_run", "per_day": "data/per_day", "model": "model", "figures": "figures"}
+    defaults = {"per_run": "../data/output/numerical/mhsit_gamm/per_run", "per_day": "../data/output/numerical/mhsit_gamm/per_day",
+                "model": "../data/output/numerical/mhsit_gamm/model", "figures": "../data/output/visual/mhsit_gamm"}
     folders = config.get("output_dirs", defaults)
     folder = resolve_path(config, folders.get(name, defaults[name]))
     folder.mkdir(parents = True, exist_ok = True)

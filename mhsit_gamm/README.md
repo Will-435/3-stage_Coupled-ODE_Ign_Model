@@ -18,15 +18,15 @@ python3 -m venv .venv
 .venv/bin/python -m pytest -q tests
 ```
 
-Run every command from this folder. `mhsit.synth` writes `inputs/injections_synthetic.csv` and
-`inputs/synthetic_truth.json` and prints a comparison against the real data. `mhsit.run_all` does
+Run every command from this folder. `mhsit.synth` writes `../data/input/numerical/synthetic/injections_synthetic.csv`
+and `synthetic_truth.json` next to it and prints a comparison against the real data. `mhsit.run_all` does
 everything else. A full run is four Bayesian fits of about 30 s each, then 10 cross-validation folds
 in 5 parallel processes. Expect about 15 minutes on an idle 14-core laptop. It took 46 minutes in testing
 on a busy machine.
 
 Useful flags for `run_all`:
 
-- `--reuse-cache` reuses fits and cross-validation from `model/cache` when the data and config are unchanged. Redrawing tables and figures then takes about 2 minutes.
+- `--reuse-cache` reuses fits and cross-validation from `../data/output/numerical/mhsit_gamm/model/cache` when the data and config are unchanged. Redrawing tables and figures then takes about 2 minutes.
 - `--quick` is a smoke test with a tiny sampler, 3 folds and no R-hat stop. Its numbers mean nothing.
 - `--skip-cv` and `--skip-figures` skip those stages.
 
@@ -38,7 +38,7 @@ PyMC is required. There is no fallback. nutpie is used when installed.
 Change one line in `config.yaml`:
 
 ```yaml
-input_csv: "../Input data/appendixA_clean.csv"
+input_csv: ../data/input/numerical/appendixA_clean.csv
 ```
 
 Nothing else changes. The loader keeps the 17 required columns and ignores the rest, re-derives the
@@ -177,9 +177,11 @@ left as an open item.
 
 ## Outputs
 
-Data outputs, keyed by run or by day, go in exactly two places.
+Every output goes under `../data/output/`: tables in `numerical/mhsit_gamm/`, figures in `visual/mhsit_gamm/`.
+The threshold-scale variant (`threshold_variant/config.yaml`) writes to `mhsit_gamm_threshold/` instead.
+Paths below are relative to `numerical/mhsit_gamm/`. Data keyed by run or by day goes in exactly two places.
 
-`data/per_run/per_run.csv`, one row per run:
+`per_run/per_run.csv`, one row per run:
 
 - run_id, date, article, fluid, mode, spray_dir, location, flow, nominal and mean measured velocity, pressure and air temperature
 - n_inj, n_ign, lowest_ign_F, highest_noign_F, bracket_type (two-sided, never-ignited, always-ignited), n_inversions (no-ignitions hotter than the lowest ignition)
@@ -190,12 +192,12 @@ Data outputs, keyed by run or by day, go in exactly two places.
 - cv_fold, cv_logloss, cv_lowest_ign_above_T10_lb, cv_lowest_ign_above_T01_lb: reported model, link average
 - synthetic only: true_T_star_F, true_u_run_F
 
-`data/per_day/per_day.csv`, one row per test day: date, n_runs, n_inj, n_ign, ign_rate, fluids,
+`per_day/per_day.csv`, one row per test day: date, n_runs, n_inj, n_ign, ign_rate, fluids,
 w_day_mean_logit, w_day_sd_logit, w_day_mean_F, w_day_sd_F (F at each draw's median beta over fluids),
 cv_fold, cv_logloss, cv_brier, cv_mean_pred, cv_obs_rate, cv_frac_runs_covered_T01 and, synthetic only,
 true_w_day_F.
 
-`data/per_run/injection_predictions.csv`: held-out marginal probability of every injection for every
+`per_run/injection_predictions.csv`: held-out marginal probability of every injection for every
 model and link, keyed by run_id and seq_in_run. Used for figure 9.
 
 Model artefacts in `model/`:
@@ -211,9 +213,9 @@ Model artefacts in `model/`:
 | `operating_point_curves.csv` | T50, T10 and T01 against velocity at the configured operating point, for figure 8 |
 | `parameter_recovery.csv` | synthetic only: truth, posterior median and 90% interval |
 | `config_resolved.yaml` | the config actually used |
-| `cache/` | pickled fits and CV results for `--reuse-cache`, about 200 MB, safe to delete |
+| `cache/` | pickled fits and CV results for `--reuse-cache`, about 200 MB, not in git, safe to delete |
 
-Figures in `figures/`, each as PNG (dpi 160) and SVG: fig1_staircase, fig2_coverage, fig3_hist,
+Figures in `../data/output/visual/mhsit_gamm/`, each as PNG (dpi 160) and SVG: fig1_staircase, fig2_coverage, fig3_hist,
 fig4_aligned, fig5_corr, fig6_velocity_effect, fig7_partial_effects, fig8_operating_point,
 fig9_calibration, fig10_random_effects, fig11_model_comparison and, synthetic only, fig12_recovery.
 
@@ -230,10 +232,11 @@ fig9_calibration, fig10_random_effects, fig11_model_comparison and, synthetic on
 
 ```
 mhsit/        config, io, synth, splines, models, thresholds, support, validate, summaries, figures, run_all
-inputs/       synthetic CSV and truth JSON
-data/         per_run/ and per_day/ tables only
-model/        model artefacts
-figures/      PNG and SVG figures
 tests/        pytest suite
 config.yaml   every setting, including the synthetic truth
+threshold_variant/config.yaml   the same with effect_scale: threshold
+
+../data/input/numerical/synthetic/    synthetic CSV and truth JSON
+../data/output/numerical/mhsit_gamm/  per_run/ and per_day/ tables, model/ artefacts and cache
+../data/output/visual/mhsit_gamm/     PNG and SVG figures
 ```

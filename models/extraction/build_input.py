@@ -56,7 +56,7 @@ def glyph(image,xc,y):
  return np.asarray(Image.fromarray(g).resize((16,24))).reshape(-1)/255
 
 pdf=pdfplumber.open(ROOT/'INSANEDOC.pdf');raster=pypdfium2.PdfDocument(str(ROOT/'INSANEDOC.pdf'))
-row_specs={p['page']:p for p in json.loads((ROOT/'models/extraction/rows.json').read_text())}
+row_specs={p['page']:p for p in json.loads((ROOT/'data/input/numerical/models_transcription/extraction/rows.json').read_text())}
 records=[];training=[];labels=[];fluid='5606';mode='spray_upstream';location='unknown';article='simple_duct'
 for n in range(143,196):
  page=pdf.pages[n-1];im=raster[n-1].render(scale=3).to_pil().convert('L')
@@ -68,7 +68,7 @@ for n in range(143,196):
   # For outcomes only, trusted exact F/N glyphs in the published outcome column.
   if word['text'] in ['F','N'] and abs((word['x0']+word['x1'])/2/page.width-fx)<.04:
    source_rows.append((1-(word['top']+word['bottom'])/2/page.height,int(word['text']=='F')))
- candidates=json.loads((ROOT/f'models/extraction/rows_complete/page-{n}.json').read_text())
+ candidates=json.loads((ROOT/f'data/input/numerical/models_transcription/extraction/rows_complete/page-{n}.json').read_text())
  day=DATE_START[n]
  fluid=FLUID_START[n];mode=MODE_START[n]
  for r in candidates:
@@ -149,7 +149,7 @@ df.loc[(df.pdf_page==143)&(df.source_y<.256),'transcription_notes']+=';source_da
 # full-page boxes. This also recovers short headings missed in the first pass.
 def header_events(page):
  fluid_events=[];mode_events=[];loc_events=[]
- for heading in json.loads((ROOT/f'models/extraction/rows_complete/page-{page}.json').read_text()):
+ for heading in json.loads((ROOT/f'data/input/numerical/models_transcription/extraction/rows_complete/page-{page}.json').read_text()):
   text=' '.join(b['text'] for b in heading['blocks']).upper()
   text=text.replace('JP:4','JP-4').replace('JP=4','JP-4').replace('JP.4','JP-4')
   found=set(re.findall(r'(?<![0-9])(5606|83282|7808|JP-[48])(?![0-9])',text))
@@ -186,7 +186,7 @@ df.loc[(df.pdf_page==144)&(df.source_y>.633),'test_day']='1987-08-27'
 df.loc[(df.pdf_page==146)&(df.source_y>.554),'test_day']='1987-09-09'
 df.loc[(df.pdf_page==169)&(df.source_y>.643),'test_day']='1988-02-24'
 # Manually verified noisy page: use exact published values, not OCR guesses.
-manual=json.loads((ROOT/'models/extraction/manual_page_144.json').read_text())
+manual=json.loads((ROOT/'data/input/numerical/models_transcription/extraction/manual_page_144.json').read_text())
 idx=df.index[df.pdf_page==144].tolist()
 if len(idx)!=len(manual):raise ValueError(('Page 144 row count',len(idx),len(manual)))
 for i,values in zip(idx,manual):
@@ -198,6 +198,6 @@ for i,values in zip(idx,manual):
 for column in ['air_velocity_ft_s','air_pressure_psia']:
  mask=df[column].notna() & (abs(df[column]*100-np.round(df[column]*100))>.00001)
  df.loc[mask,'transcription_notes']+=';uncertain_numeric_precision'
-df.to_csv(ROOT/'models/data/insanedoc_input.csv',index=False)
+df.to_csv(ROOT/'data/input/numerical/models_transcription/insanedoc_input.csv',index=False)
 print('INPUT',len(df),'fluid counts',df.fluid_type.value_counts().to_dict())
 print('notes',df.transcription_notes.value_counts().head(10).to_dict())

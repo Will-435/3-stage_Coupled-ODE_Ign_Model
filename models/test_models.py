@@ -8,7 +8,7 @@ import pandas as pd
 from scipy.optimize import check_grad
 from scipy.special import expit
 from clean_data import clean_table
-from model_common import penalised_objective, load_and_split, arguments, Design, HERE
+from model_common import penalised_objective, load_and_split, arguments, Design, RESULTS, TRANSCRIPTION
 
 
 class IntegrityTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertLess(error, 1e-5)
 
     def test_repeats_units_and_invalid_outcomes(self):
-        raw = pd.read_csv(HERE / "data/insanedoc_input.csv").iloc[:1].copy()
+        raw = pd.read_csv(TRANSCRIPTION / "insanedoc_input.csv").iloc[:1].copy()
         repeat = raw.copy()
         repeat["trial_id"] = "genuine_second_injection"
         invalid = raw.copy()
@@ -36,7 +36,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertAlmostEqual(good.iloc[0].air_velocity_m_s, .91 * .3048)
 
     def test_source_coverage_and_manual_check(self):
-        raw = pd.read_csv(HERE / "data/insanedoc_input.csv")
+        raw = pd.read_csv(TRANSCRIPTION / "insanedoc_input.csv")
         self.assertEqual(set(raw.pdf_page), set(range(143, 196)))
         self.assertFalse(raw.trial_id.duplicated().any())
         verified = raw[raw.pdf_page == 144]
@@ -45,7 +45,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertAlmostEqual(verified.iloc[6].air_velocity_ft_s, 1.12)
 
     def test_clean_partition_and_group_split(self):
-        raw = pd.read_csv(HERE / "data/insanedoc_input.csv")
+        raw = pd.read_csv(TRANSCRIPTION / "insanedoc_input.csv")
         good, bad = clean_table(raw)
         self.assertEqual(len(good) + len(bad), len(raw))
         self.assertEqual(good.fluid_type.nunique(), 5)
@@ -57,11 +57,11 @@ class IntegrityTests(unittest.TestCase):
     def test_saved_probability_bounds_and_common_holdout(self):
         identities = []
         for method in ["logistic", "gam", "bayesian"]:
-            folder = HERE / "results" / method
+            folder = RESULTS / method
             if not (folder / "heldout_predictions.csv").exists():
                 self.skipTest("Run the three models to check their saved outputs.")
             meta = json.loads((folder / "metrics.json").read_text())
-            self.assertEqual(meta["data_sha256"], hashlib.sha256((HERE / "data/cleaned/all_fluids.csv").read_bytes()).hexdigest())
+            self.assertEqual(meta["data_sha256"], hashlib.sha256((TRANSCRIPTION / "cleaned/all_fluids.csv").read_bytes()).hexdigest())
             pred = pd.read_csv(folder / "heldout_predictions.csv").sort_values("trial_id")
             self.assertTrue(pred.predicted_probability.between(0, 1).all())
             identities.append(list(zip(pred.trial_id, pred.ignition)))

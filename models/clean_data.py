@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+TRANSCRIPTION = HERE.parent / "data/input/numerical/models_transcription"
 FLUIDS = {
     "5606": "MIL-H-5606", "83282": "MIL-H-83282", "7808": "MIL-L-7808",
     "MIL-H-5606": "MIL-H-5606", "MIL-H-83282": "MIL-H-83282",
@@ -78,8 +79,8 @@ def clean_table(raw):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=HERE / "data/insanedoc_input.csv")
-    parser.add_argument("--output", type=Path, default=HERE / "data/cleaned")
+    parser.add_argument("--input", type=Path, default=TRANSCRIPTION / "insanedoc_input.csv")
+    parser.add_argument("--output", type=Path, default=TRANSCRIPTION / "cleaned")
     args = parser.parse_args()
     raw = pd.read_csv(args.input, dtype={"fluid_type": str})
     clean, excluded = clean_table(raw)

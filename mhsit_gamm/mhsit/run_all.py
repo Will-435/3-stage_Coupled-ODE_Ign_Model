@@ -9,7 +9,7 @@ Stages:
 5. Thresholds, support and status for every run, an example query set and the effect grids.
 6. Per-run and per-day tables, model artefacts, parameter recovery (synthetic only) and figures.
 
-Fits and cross-validation results are cached in model/cache so --reuse-cache can redraw outputs quickly.
+Fits and cross-validation results are cached in cache/ inside the model output folder so --reuse-cache can redraw outputs quickly.
 """
 
 from pathlib import Path
@@ -86,7 +86,7 @@ def load_truth(config: dict, csv_path: Path) -> dict | None:
     OUTPUTS:
         * truth dict, or None for real data
     """
-    truth_path = resolve_path(config, config.get("truth_json", "inputs/synthetic_truth.json"))
+    truth_path = resolve_path(config, config.get("truth_json", "../data/input/numerical/synthetic/synthetic_truth.json"))
     if not truth_path.exists():
         LOGGER.info("No truth file, truth-recovery checks skipped")
         return None

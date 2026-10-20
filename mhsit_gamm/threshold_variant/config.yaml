@@ -2,10 +2,10 @@
 # output folders, which all sit in this folder so the agreed model's outputs are untouched.
 # Configuration for the MHSIT semi-linear GAMM pipeline.
 # Relative paths resolve against the folder holding this file.
-# To use the real data, set input_csv: "../../Input data/appendixA_clean.csv". Nothing else needs to change.
+# To use the real data, set input_csv: ../../data/input/numerical/appendixA_clean.csv. Nothing else needs to change.
 
-input_csv: ../inputs/injections_synthetic.csv
-truth_json: ../inputs/synthetic_truth.json   # used only when its recorded data hash matches input_csv
+input_csv: ../../data/input/numerical/synthetic/injections_synthetic.csv
+truth_json: ../../data/input/numerical/synthetic/synthetic_truth.json   # used only when its recorded data hash matches input_csv
 seed: 20261019
 exclude_flagged: true
 
@@ -86,15 +86,16 @@ threshold_priors:
   sigma_run_sd: 0.5       # 50 F
   sigma_day_sd: 0.5
 
+# Numerical outputs go under data/output/numerical, figures under data/output/visual.
 output_dirs:
-  per_run: data/per_run
-  per_day: data/per_day
-  model: model
-  figures: figures
+  per_run: ../../data/output/numerical/mhsit_gamm_threshold/per_run
+  per_day: ../../data/output/numerical/mhsit_gamm_threshold/per_day
+  model: ../../data/output/numerical/mhsit_gamm_threshold/model
+  figures: ../../data/output/visual/mhsit_gamm_threshold
 
 # Synthetic generator. Only read by mhsit.synth.
 synthetic:
-  output_csv: ../inputs/injections_synthetic.csv
+  output_csv: ../../data/input/numerical/synthetic/injections_synthetic.csv
   n_days: 52
   runs_per_day_mean: 6.4
   first_day: "1987-08-26"

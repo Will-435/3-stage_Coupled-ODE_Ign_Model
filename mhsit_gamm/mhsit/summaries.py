@@ -1,9 +1,9 @@
 """
 Per-run and per-day tables, the only two places tabular data outputs go.
 
-data/per_run/per_run.csv holds one row per run: conditions, bracket, fitted run effect, thresholds at the
-run's conditions, support, status and cross-validation results. data/per_day/per_day.csv holds one row per
-test day: counts, fitted day effect and cross-validation results. Synthetic runs also carry the truth.
+per_run.csv (in output_dirs.per_run) holds one row per run: conditions, bracket, fitted run effect, thresholds at the
+run's conditions, support, status and cross-validation results. per_day.csv (in output_dirs.per_day) holds one
+row per test day: counts, fitted day effect and cross-validation results. Synthetic runs also carry the truth.
 """
 
 import numpy as np

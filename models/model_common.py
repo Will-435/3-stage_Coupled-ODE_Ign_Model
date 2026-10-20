@@ -23,6 +23,10 @@ from sklearn.model_selection import GroupShuffleSplit, StratifiedGroupKFold
 from sklearn.preprocessing import OneHotEncoder, SplineTransformer, StandardScaler
 
 HERE = Path(__file__).resolve().parent
+DATA = HERE.parent / "data"
+TRANSCRIPTION = DATA / "input/numerical/models_transcription"
+RESULTS = DATA / "output/numerical/models"
+FIGURES = DATA / "output/visual/models"
 ENV = ["air_velocity_m_s", "air_temp_C", "log_air_pressure"]
 CATEGORIES = ["fluid_type", "scenario"]
 SEED = 2026
@@ -30,8 +34,9 @@ SEED = 2026
 
 def arguments(description, method):
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument("--data", type=Path, default=HERE / "data/cleaned/all_fluids.csv")
-    parser.add_argument("--output", type=Path, default=HERE / "results" / method)
+    parser.add_argument("--data", type=Path, default=TRANSCRIPTION / "cleaned/all_fluids.csv")
+    parser.add_argument("--output", type=Path, default=RESULTS / method)
+    parser.add_argument("--figures", type=Path, default=FIGURES / method, help="Folder for the PNG figures")
     parser.add_argument("--fluid", help="Optional fluid, e.g. JP-8 or MIL-H-5606")
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--bootstrap", type=int, default=100, help="Whole-day bootstrap replicates (frequentist scripts)")
@@ -57,6 +62,7 @@ def load_and_split(args):
         raise ValueError("Cannot construct a grouped holdout with both outcomes and represented fluids.")
     assert set(train.test_group).isdisjoint(test.test_group)
     args.output.mkdir(parents=True, exist_ok=True)
+    args.figures.mkdir(parents=True, exist_ok=True)
     metadata = {"data_sha256": hashlib.sha256(args.data.read_bytes()).hexdigest(),
                 "seed": args.seed, "fluid_filter": args.fluid, "training_rows": len(train),
                 "test_rows": len(test), "training_days": sorted(train.test_group.unique().tolist()),
@@ -243,7 +249,7 @@ def save_outputs(args, method, train, test, metadata, predictions, grid, curve_p
     for ax in list(axes.flat)[result.curve_id.nunique():]:
         ax.axis("off")
     fig.suptitle(f"{method}: conditional probability curves\n{interval_label or 'Point estimates'}\nNearby trial markers have varying environmental conditions", fontsize=13, y=.98)
-    fig.savefig(args.output / "probability_curves.png", dpi=180)
+    fig.savefig(args.figures / "probability_curves.png", dpi=180)
     plt.close(fig)
     cal = calibration(test.ignition, predictions)
     cal.to_csv(args.output / "calibration.csv", index=False)
@@ -256,7 +262,7 @@ def save_outputs(args, method, train, test, metadata, predictions, grid, curve_p
         axes[1].hist(np.asarray(predictions)[test.ignition.to_numpy() == value], bins=np.linspace(0, 1, 16), alpha=.5, label=name)
     axes[1].set(xlabel="Predicted ignition probability", ylabel="Held-out trials", title=f"Brier={metrics['brier_score']:.3f}; log loss={metrics['log_loss']:.3f}")
     axes[1].legend()
-    fig.savefig(args.output / "validation.png", dpi=180)
+    fig.savefig(args.figures / "validation.png", dpi=180)
     plt.close(fig)
     print(f"{method}: held-out log loss={metrics['log_loss']:.4f}, Brier={metrics['brier_score']:.4f}")
     return metrics

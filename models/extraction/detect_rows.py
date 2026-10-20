@@ -47,10 +47,10 @@ for n in range(143,196):
  for lo,hi in runs:dr.rectangle((int(xs[0]*w)-80,lo,int(xs[3]*w)+80,hi),outline='red',width=2)
  rgb.thumbnail((370,490));tile=Image.new('RGB',(390,520),'white');tile.paste(rgb,(0,22));ImageDraw.Draw(tile).text((5,4),f'PDF {n}: {len(ys)} candidates',fill='black');thumbs.append(tile)
  print(n,len(ys))
- if n in [143,144,158,170]:rgb.save(ROOT/f'models/extraction/detect-{n}.png')
-(ROOT/'models/extraction/rows.json').write_text(json.dumps(allpages,indent=2))
+ if n in [143,144,158,170]:rgb.save(ROOT/f'data/input/visual/models_transcription/extraction/detect-{n}.png')
+(ROOT/'data/input/numerical/models_transcription/extraction/rows.json').write_text(json.dumps(allpages,indent=2))
 for start in range(0,len(thumbs),12):
  ims=thumbs[start:start+12];can=Image.new('RGB',(1560,520*3),'#ddd')
  for i,im in enumerate(ims):can.paste(im,((i%4)*390,(i//4)*520))
- can.save(ROOT/f'models/extraction/contact-{start//12+1}.jpg')
+ can.save(ROOT/f'data/input/visual/models_transcription/extraction/contact-{start//12+1}.jpg')
 print('TOTAL',sum(len(p['ys']) for p in allpages))

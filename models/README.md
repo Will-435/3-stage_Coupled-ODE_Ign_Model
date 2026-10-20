@@ -25,13 +25,13 @@ python bayesian_hierarchical.py
 python compare_models.py
 ```
 
-Each method accepts `--data`, `--output`, `--seed` and an optional `--fluid`, such as `--fluid JP-8`. Use matching data, seed and fluid filters across methods for a fair comparison. `compare_models.py` checks identical held-out trials and plotted conditions before comparing results.
+Each method accepts `--data`, `--output` (tables), `--figures` (PNGs), `--seed` and an optional `--fluid`, such as `--fluid JP-8`. Use matching data, seed and fluid filters across methods for a fair comparison. `compare_models.py` checks identical held-out trials and plotted conditions before comparing results.
 
 The default Bayesian run uses four chains, 1,000 warmup iterations and 1,000 retained draws per chain. A shorter exploratory run can use `--draws 300 --tune 500 --chains 2`, but inspect the reported convergence diagnostics before interpreting its intervals. The frequentist scripts default to 100 whole-day bootstrap replicates; `--bootstrap 0` produces point estimates only.
 
 ## Data and cleaning
 
-`data/insanedoc_input.csv` is the single input. Its source is Johnson, Roth and Moussa, **Hot Surface Ignition Tests of Aircraft Fluids**, AFWAL-TR-88-2101 (1988), the local `INSANEDOC.pdf`, Appendix A, PDF pages 143–195.
+`../data/input/numerical/models_transcription/insanedoc_input.csv` is the single input. Its source is Johnson, Roth and Moussa, **Hot Surface Ignition Tests of Aircraft Fluids**, AFWAL-TR-88-2101 (1988), the local `INSANEDOC.pdf`, Appendix A, PDF pages 143–195.
 
 The input contains **1,859 transcribed candidate trial records** from across all 53 appendix pages. It is a provisional multi-pass transcription, not a certified exact count or a claim that every original row has been completely recovered. The initial exploratory extraction had only 1,208 numerical rows. This second pass combines the PDF text layer, full-page OCR and individual-row OCR, with manually checked fluid-heading transitions and a fully manually transcribed noisy page 144. Original pages should be consulted for final research validation.
 
@@ -39,13 +39,13 @@ The default cleaner currently retains **1,660 rows** and exports **199 excluded 
 
 Cleaning exports:
 
-- `data/cleaned/all_fluids.csv`
-- `data/cleaned/JP-4.csv`
-- `data/cleaned/JP-8.csv`
-- `data/cleaned/MIL-H-5606.csv`
-- `data/cleaned/MIL-H-83282.csv`
-- `data/cleaned/MIL-L-7808.csv`
-- `data/cleaned/excluded_rows.csv` and `cleaning_summary.json`
+- `../data/input/numerical/models_transcription/cleaned/all_fluids.csv`
+- `../data/input/numerical/models_transcription/cleaned/JP-4.csv`
+- `../data/input/numerical/models_transcription/cleaned/JP-8.csv`
+- `../data/input/numerical/models_transcription/cleaned/MIL-H-5606.csv`
+- `../data/input/numerical/models_transcription/cleaned/MIL-H-83282.csv`
+- `../data/input/numerical/models_transcription/cleaned/MIL-L-7808.csv`
+- `../data/input/numerical/models_transcription/cleaned/excluded_rows.csv` and `cleaning_summary.json`
 
 The cleaner retains source-unit columns and adds SI columns; it never overwrites the input. To resolve an excluded record, check its source page, edit a copy of the input with the verified values and reading status, and run the cleaner with `--input your_checked_copy.csv`. Missing ignition delays remain missing. Fluid temperature is not present as a varying measured input in this appendix and is not invented or included in the models.
 
@@ -121,7 +121,7 @@ Advantages: partial pooling, explicit day variation and posterior uncertainty. L
 Optional sensitivity run:
 
 ```bash
-python bayesian_hierarchical.py --temperature-error-c 13.9 --output results/bayesian_temperature_sensitivity
+python bayesian_hierarchical.py --temperature-error-c 13.9 --output ../data/output/numerical/models/bayesian_temperature_sensitivity --figures ../data/output/visual/models/bayesian_temperature_sensitivity
 ```
 
 This integrates a **uniform bounded** temperature-error assumption using nine-point quadrature. It is not a claim that the report measured a uniform error distribution. The default run does not introduce a temperature-error distribution, to keep the initial comparison transparent. Systematic thermocouple bias is a separate possible extension.
@@ -130,7 +130,7 @@ This integrates a **uniform bounded** temperature-error assumption using nine-po
 
 A deterministic approximately 80/20 split holds out complete experimental days, preserving continuation pages. The split requires all test fluids and categorical scenarios to occur in training. Continuous input support may still be sparse. Hyperparameter selection and spline/scaling fitting use training data only. Grouped tuning can encounter rare scenario categories absent from a fold; they use the reference coding and emit a warning. This is a limitation of sparse scenario coverage, not additional experimental support.
 
-Each method saves:
+Each method saves its tables to `../data/output/numerical/models/<method>/` and its PNGs to `../data/output/visual/models/<method>/`:
 
 - `metrics.json`: grouped holdout log loss, Brier score and ROC AUC, with data fingerprint and day identities.
 - `heldout_predictions.csv`: the same held-out trial IDs and outcomes, plus predictions.
@@ -142,11 +142,11 @@ The plotted scenario for each fluid is its most common training scenario. Other 
 
 The frequentist intervals resample whole experimental days, conditional on the selected penalty and feature map. They omit uncertainty in model selection, metadata and transcription. The Bayesian script additionally saves `posterior.nc`, `posterior_summary.csv` and `sampling_diagnostics.json`. Inspect divergences, R-hat and effective sample size; the script explicitly reports if its diagnostic criterion is not met.
 
-`compare_models.py` saves the combined curve plot and validation comparison under `results/comparison/`. A better score on this single split does not establish universal superiority. Subsequent research should repeat grouped validation and test sensitivity to source selection, priors, measurement error and unmodelled leak details.
+`compare_models.py` saves the combined curve plot and validation comparison under `../data/output/numerical/models/comparison/` (table) and `../data/output/visual/models/comparison/` (plots). A better score on this single split does not establish universal superiority. Subsequent research should repeat grouped validation and test sensitivity to source selection, priors, measurement error and unmodelled leak details.
 
 ## Reproducibility and limitations
 
-The source CSV is supplied so the modelling scripts are portable. The `extraction/` working material records how it was recovered from the scan, including OCR boxes, fluid transitions and manually checked page values. It is not needed for model execution. Some handwritten/poorly scanned records may still be omitted or misread, and unflagged rows are not all individually visually certified. The original PDF remains the authority.
+The source CSV is supplied so the modelling scripts are portable. The extraction working files in `../data/input/numerical/models_transcription/extraction/` and `../data/input/visual/models_transcription/extraction/` (scripts in `extraction/`) record how it was recovered from the scan, including OCR boxes, fluid transitions and manually checked page values. It is not needed for model execution. Some handwritten/poorly scanned records may still be omitted or misread, and unflagged rows are not all individually visually certified. The original PDF remains the authority.
 
 The programme's 50 F temperature steps, adaptive stopping rule, missing fluid-temperature sweep, coupled pressure/velocity settings and apparatus dependence all remain relevant. The models condition on the observed test design. They cannot substantiate very small ignition probabilities simply by extending a sigmoid curve beyond observed mixed outcomes.
 
