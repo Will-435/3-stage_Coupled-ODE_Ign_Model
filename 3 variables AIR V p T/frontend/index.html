@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JP-4 Logistic Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>JP-4 ignition probability</h1>
+      <p class="subtitle">Logistic regression baseline: JP-4, stream leak, location 5, high-realism rig</p>
+    </div>
+    <span id="source-badge" class="badge">Loading model…</span>
+  </header>
+
+  <main>
+    <form id="inputs" class="card" autocomplete="off">
+      <h2>Operating point</h2>
+      <label><span>Air pressure <span class="unit">kPa absolute</span></span>
+        <input type="number" name="pressure_kPa" step="0.1" required>
+        <span class="hint" data-for="pressure_kPa"></span>
+      </label>
+      <label><span>Air velocity <span class="unit">m/s</span></span>
+        <input type="number" name="velocity_ms" step="0.01" min="0" required>
+        <span class="hint" data-for="velocity_ms"></span>
+      </label>
+      <label><span>Air temperature <span class="unit">°C</span></span>
+        <input type="number" name="air_temp_C" step="1" required>
+        <span class="hint" data-for="air_temp_C"></span>
+      </label>
+      <label><span>Surface temperature <span class="unit">°C</span></span>
+        <input type="number" name="surface_temp_C" step="1" required>
+        <span class="hint" data-for="surface_temp_C"></span>
+      </label>
+      <button type="submit">Calculate</button>
+      <p id="form-error" class="error" hidden></p>
+    </form>
+
+    <section id="results" aria-live="polite">
+      <div id="status" class="card status">Enter conditions and press Calculate.</div>
+
+      <div class="metrics">
+        <div class="card metric">
+          <span class="metric-label">Chance of ignition at this surface temperature</span>
+          <span id="probability" class="metric-value">–</span>
+          <span class="metric-note">Point estimate only. This model gives no uncertainty interval.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Surface temperature for a given chance of ignition</h2>
+        <table>
+          <thead>
+            <tr><th>Chance of ignition</th><th>Surface temperature</th><th>Inside tested surface temperatures?</th></tr>
+          </thead>
+          <tbody id="threshold-rows"></tbody>
+        </table>
+        <p class="note">Read off the fitted curve at these conditions. These are point estimates with no lower bound, and the model
+          was not designed to estimate MHSIT.</p>
+      </div>
+
+      <div class="card">
+        <h2>Chance of ignition against surface temperature</h2>
+        <svg id="chart" viewBox="0 0 640 340" role="img" aria-label="Chance of ignition against surface temperature"></svg>
+        <div class="legend" id="curve-legend">
+          <span><i class="swatch curve"></i>Your conditions</span>
+          <span><i class="swatch shade"></i>Outside tested surface temperatures</span>
+        </div>
+        <p class="note">Thin lines: the same pressure and air temperature at the three velocities Zu compares (0, 0.61 and 2.4 m/s).</p>
+      </div>
+
+      <div class="card">
+        <h2>Tested air conditions</h2>
+        <div class="dashboard-grid">
+          <svg id="conditions-pressure" viewBox="0 0 420 320" role="img" aria-label="Tested velocity and pressure against your operating point"></svg>
+          <svg id="conditions-air" viewBox="0 0 420 320" role="img" aria-label="Tested velocity and air temperature against your operating point"></svg>
+        </div>
+        <div class="legend">
+          <span><i class="swatch ramp"></i>Predicted chance at your surface temperature: 0% to 100%</span>
+          <span><i class="swatch star"></i>Your operating point</span>
+        </div>
+        <p class="note">Each dot is one tested injection's air conditions, labelled by test series: two views of the same points
+          (Zu's 3D plot, flattened). Colour is the model's prediction, not an observed frequency. A point far from every dot in
+          either view is a combination that was never tested.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h2>Held-out calibration</h2>
+          <svg id="calibration" viewBox="0 0 420 320" role="img" aria-label="Leave-one-series-out calibration"></svg>
+          <p class="note">Each test series was left out in turn and predicted by a model fitted to the other five. Dots near the
+            diagonal mean the predicted chances match how often the held-out tests ignited. Numbers are injections per bin.</p>
+        </div>
+
+        <div class="card">
+          <h2>Validation by test series</h2>
+          <table>
+            <thead>
+              <tr><th>Held out</th><th>Injections</th><th>Fires</th><th>Brier, full</th><th>Brier, surface only</th></tr>
+            </thead>
+            <tbody id="fold-rows"></tbody>
+          </table>
+          <p class="note">Brier score is the mean squared error of the predicted chance. Lower is better.</p>
+        </div>
+      </div>
+
+      <p id="model-note" class="note"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
