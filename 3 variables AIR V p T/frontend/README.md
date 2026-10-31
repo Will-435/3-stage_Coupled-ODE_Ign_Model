@@ -1,16 +1,13 @@
 # Dashboard for the JP-4 logistic regression
 
-A web page for the model in `../train.py`. The engineer enters air pressure (kPa absolute), air velocity (m/s), air
+I have built a javascript dashboard for the model in `../train.py`. The engineer will enter air pressure (kPa absolute), air velocity (m/s), air
 temperature (°C) and surface temperature (°C) and gets:
 
-- the chance of ignition at that surface temperature (a point estimate; the model gives no interval)
-- the surface temperatures at which the chance is 50%, 10%, 1% and 0.1%, read off the fitted curve, marked when
-  they fall outside the tested surface temperatures
-- a chart of the chance of ignition against surface temperature at those conditions, with the curves at Zu's three
-  reference velocities (0, 0.61 and 2.4 m/s, as in `../plot_results.py`)
-- the tested air conditions in two flat views of Zu's 3D plot (`../plot_three_variables.py`), coloured by the predicted
-  chance at the chosen surface temperature, with the operating point marked
-- the leave-one-series-out calibration and the Brier score of each held-out test series
+- Chance of ignition at that surface temperature (a point estimate) - *I would like to add an interval at a later stage*
+- Surface temperatures at which the chance is 50%, 10%, 1% and 0.1%, read off the fitted curve. The dashboard says if these points are outside our tested range.
+- Chart of the chance of ignition vs surface temperature at those conditions. Also we have the curves at Zu's three ref velocities - 0, 0.61 and 2.4 m/s (like in `../plot_results.py`)
+- Tested air conditions in two flat views of Zu's 3D plot (`../plot_three_variables.py`), coloured by the predicted chance at the chosen surface temperature, with the operating point marked
+- The leave-one-series-out calibration and the Brier score of each held-out test series
 
 As in `../predict.py`, a prediction is withheld when any input is outside the range seen in training. The model only
 covers JP-4 stream leaks at location 5 on the high-realism rig.
