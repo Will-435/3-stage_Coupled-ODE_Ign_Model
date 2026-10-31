@@ -9,6 +9,6 @@ analysis/
 __pycache__/
 .pytest_cache/
 # Fit caches, about 200 MB each, rebuilt by a full run.
-data/output/numerical/*/model/cache/
+**/data/output/numerical/*/model/cache/
 .swp
 mdFiles
