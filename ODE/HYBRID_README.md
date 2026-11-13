@@ -95,6 +95,8 @@ score, `hybrid_probability` is the converted probability, and
 `logistic_probability` is the separate data-model benchmark. The
 `hybrid_p50_duct_C` field solves P=50% for duct temperature.
 
+The probability curves are fitted using individual trials from Appendix A, while the dashed \(I=1\) boundary is fitted separately using the summary data in Table 9. These should not be treated as independent validation, since Table 9 may summarise some of the same trials.
+
 Next: verify the transcribed trials, obtain independent local-flow and
 heated-path estimates for JP-8 stream, and evaluate on new experimental
 series. Until then, keep both models labelled as prototypes and display
