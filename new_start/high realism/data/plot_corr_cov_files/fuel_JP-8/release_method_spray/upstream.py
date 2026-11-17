@@ -1,0 +1,78 @@
+"""JP-8 spray upstream: pandas first; one explicit plotting function per PNG."""
+from pathlib import Path
+import sys
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from plot_common import (DATA, INPUT_WORKBOOK, JSON_OUTPUT, clean_trials, prepare_panels,
+                         check_layout, export_selection, save_json, prepare_temperature_bubbles)
+
+# %% 1. Read and clean with pandas, then select this apparatus/fuel/release/direction.
+FUEL = 'JP-8'
+METHOD = 'spray'
+DIRECTION = 'upstream'
+OUTPUT = DATA / "output" / 'fuel_JP-8/release_method_spray/spray_direction_upstream'
+df = pd.read_excel(INPUT_WORKBOOK, sheet_name="data")
+df, invalid_rows = clean_trials(df)  # Only high-realism rows; measured columns preserved.
+data = df.loc[(df["fuel"] == FUEL) & (df["release_method"] == METHOD) & (df["direction_group"] == DIRECTION)].copy()
+rejected = invalid_rows.loc[(invalid_rows["fuel"] == FUEL) & (invalid_rows["release_method"] == METHOD)].copy()
+# %% 2. Prepare all DataFrames and groups before any plotting commands.
+panels = prepare_panels(data, combined=False)
+review = data.loc[~data["candidate_group_eligible"]].copy()
+bubble_figures = prepare_temperature_bubbles(data)
+# Guard against silently omitting newly added conditions from explicit plot blocks.
+check_layout(panels, 'd58c289d6423ac0a0c5f1a47b6bff19d7ae79f4c814f4aa20efa38bc14bf5627')
+X_LIMITS = (float(585.2888888888888), float(714.7111111111112))
+Y_LIMITS = (0.0, float(0.815696))
+
+
+
+
+# %% GRAPH: bubble_air_temperature_120F.png
+def plot_JP_8_spray_upstream_bubble_120F():
+    """Bubble outcomes at just 120°F; each populated panel is explicit."""
+    if not bubble_figures[0]["panels"]:
+        return None
+    fig, axes = plt.subplots(1, 1, figsize=(6.0, 5.5), sharex=True, sharey=True, squeeze=False)
+
+    # Panel 1: a single air temperature, pressure, direction and held context.
+    ax = axes.flat[0]
+    panel = bubble_figures[0]["panels"][0]
+    fires = panel["fire_bubbles"]
+    no_fires = panel["no_fire_bubbles"]
+    minimum_bubbles = panel["minimum_bubbles"]
+    minima = panel["lines"][0]["minima"]
+    ax.scatter(fires["surface_temp_c"], fires["nominal_velocity_m_s"], s=65*fires["n_fire"], color="#CC3311", alpha=.7, edgecolors="#882211", linewidths=.5, label="Ignition")
+    ax.scatter(no_fires["surface_temp_c"], no_fires["nominal_velocity_m_s"], s=65*no_fires["n_no_fire"], color="#0077BB", marker="x", linewidths=1.5, label="No ignition")
+    ax.plot(minima["surface_temp_c"], minima["nominal_velocity_m_s"], color="black", linewidth=1.8, label="Observed minimum-ignition curve")
+    ax.scatter(minimum_bubbles["surface_temp_c"], minimum_bubbles["nominal_velocity_m_s"], s=65*minimum_bubbles["n_fire"], facecolors="none", edgecolors="black", linewidths=1.8, zorder=4)
+    ax.set_title(panel["title"], fontsize=8)
+    ax.set_xlabel("Hot surface temperature (°C)")
+    ax.set_ylabel("Candidate nominal air velocity (m/s)")
+    ax.set_xlim(X_LIMITS)
+    ax.set_ylim(Y_LIMITS)
+    ax.tick_params(labelbottom=True, labelleft=True)
+    ax.grid(alpha=.2)
+    ax.legend(fontsize=7)
+    fig.suptitle('JP-8 · spray · upstream | nominal air temperature 120 °F (48.9 °C)' + "\nPROVISIONAL nominal groups; tested observations only", fontsize=12, y=0.9781818181818182)
+    fig.text(.5, 0.03090909090909091, "Symbol area ∝ trial count at each exact coordinate; circle = fire, × = no fire\nHollow circles/black lines = observed minima. Mixed outcomes overlap; blank areas are untested, not safe zones.", ha="center", fontsize=9)
+    fig.tight_layout(rect=(0, 0.14545454545454548, 1, 0.8454545454545455), h_pad=2.5)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    path = OUTPUT / 'bubble_air_temperature_120F.png'
+    fig.savefig(path, dpi=125)
+    plt.close(fig)
+    return path
+
+
+# %% Export the audit data, then run each figure explicitly.
+def main():
+    export_selection(data, rejected, panels, OUTPUT, ['bubble_air_temperature_120F.png'])
+    plot_JP_8_spray_upstream_bubble_120F()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,58 @@
+[
+  {
+    "panel": 0,
+    "context": {
+      "direction_group": "upstream",
+      "location_group": "not recorded",
+      "analysis_flow_ml_s": 8.0,
+      "analysis_duration_s": 5.0,
+      "impingement_group": "not recorded",
+      "special_group": "standard"
+    },
+    "pressure_psia": 14.4,
+    "trial_row_ids": [
+      696,
+      697,
+      698,
+      699,
+      700,
+      701,
+      702,
+      703,
+      704,
+      705
+    ],
+    "lines": [
+      {
+        "nominal_air_temp_f": 120.0,
+        "direction": "upstream",
+        "groups": [
+          {
+            "nominal_velocity_ftps": 1.0,
+            "trial_row_ids": [
+              696,
+              697,
+              698,
+              699,
+              700,
+              701,
+              702,
+              703,
+              704,
+              705
+            ],
+            "minimum_row_id": 701,
+            "minimum_surface_temp_c": 678.3333333333
+          }
+        ],
+        "knots": [
+          {
+            "row_id": 701,
+            "surface_temp_c": 678.3333333333,
+            "nominal_velocity_ftps": 1.0
+          }
+        ]
+      }
+    ]
+  }
+]

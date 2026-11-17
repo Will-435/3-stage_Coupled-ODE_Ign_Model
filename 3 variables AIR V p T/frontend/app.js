@@ -4,6 +4,7 @@
 const form = document.getElementById("inputs");
 const SVG_NS = "http://www.w3.org/2000/svg";
 const CHART = { width: 640, height: 340, left: 56, right: 16, top: 16, bottom: 44 };
+const LINE_CHART = { width: 640, height: 360, left: 60, right: 16, top: 16, bottom: 44 };
 const PANEL = { width: 420, height: 320, left: 52, right: 14, top: 14, bottom: 44 };
 const KPA_PER_PSI = 6.894757;
 const FT_PER_M = 1 / 0.3048;
@@ -104,7 +105,8 @@ async function loadMeta() {
     `Model: scikit-learn logistic regression (L2 penalty, C = ${meta.meta.penalty_C}) on pressure, velocity, air temperature and ` +
     `surface temperature, fitted to ${meta.meta.n_trials} JP-4 injections (${meta.meta.n_fires} fires) from ${meta.meta.n_series} test ` +
     `series. Leave-one-series-out Brier score ${meta.meta.brier.toFixed(3)} (surface temperature alone: ` +
-    `${meta.meta.brier_surface_only.toFixed(3)}). Applies only to JP-4 stream leaks at location 5 on the high-realism rig.`;
+    `${meta.meta.brier_surface_only.toFixed(3)}). Applies only to JP-4 stream leaks at location 5 on the high-realism rig. ` +
+    odeNote();
   const legend = document.getElementById("curve-legend");
   meta.reference_velocities.forEach((velocity, index) => {
     const item = document.createElement("span");
@@ -113,6 +115,21 @@ async function loadMeta() {
   });
   showFolds();
   drawCalibration();
+}
+
+function odeNote() {
+  const ode = meta.ode.summary;
+  const [low, high] = ode.E_over_R_95pct;
+  return `ODE model: Semenov thermal-runaway parcel model (ODE Model/fit_semenov_parameters.py) fitted to the same ` +
+    `injections by maximum likelihood, treating the fuel as a gas. Effective E/R = ${Math.round(ode.E_over_R_K)} K ` +
+    `(data allow ${Math.round(low)} to ${Math.round(high)} K), velocity exponent ${ode.n_velocity.toFixed(2)}, ` +
+    `pressure exponent ${ode.m_pressure.toFixed(2)}, trial-to-trial scatter ${ode.sigma_K.toFixed(0)} K. ` +
+    `Leave-one-series-out Brier score ${meta.ode.brier.toFixed(3)}.`;
+}
+
+function formatTemperature(value) {
+  if (value === null || value === undefined) return "–";
+  return `${Math.round(value)} °C <span class="small">(${Math.round(celsiusToFahrenheit(value))} °F)</span>`;
 }
 
 function readInputs() {
@@ -131,20 +148,43 @@ function showResult(result) {
     box.className = "card status withheld";
     box.innerHTML = `Prediction withheld: at least one input is outside the tested range.<ul>${result.reasons.map((reason) => `<li>${reason}</li>`).join("")}</ul>`;
     document.getElementById("probability").textContent = "–";
+    clearOde();
     return;
   }
   box.className = "card status ok";
   box.textContent = "Every input is inside its tested range. Ranges alone do not prove this combination was tested: check the tested air conditions below.";
   document.getElementById("probability").textContent = formatPercent(result.probability);
-  for (const row of result.thresholds) {
+  const cell = (row) => `${formatTemperature(row.temperature_C)}${row.within_tested_surface ? "" : ' <span class="small">extrapolated</span>'}`;
+  result.thresholds.forEach((row, index) => {
     const tr = document.createElement("tr");
-    const temperature = row.temperature_C === null ? "–"
-      : `${Math.round(row.temperature_C)} °C <span class="small">(${Math.round(celsiusToFahrenheit(row.temperature_C))} °F)</span>`;
-    tr.innerHTML = `<td>${formatPercent(row.q)}</td><td>${temperature}</td>
-      <td class="small">${row.within_tested_surface ? "yes" : "no, extrapolated"}</td>`;
+    tr.innerHTML = `<td>${formatPercent(row.q)}</td><td>${cell(row)}</td><td>${cell(result.ode.thresholds[index])}</td>`;
     rows.appendChild(tr);
-  }
+  });
+  showOde(result);
   drawChart(result);
+  drawThresholdLine(result);
+}
+
+function clearOde() {
+  document.getElementById("ode-probability").textContent = "–";
+  document.getElementById("ode-mhsit").textContent = "–";
+  document.getElementById("ode-margin").textContent = "";
+  document.getElementById("threshold-line").innerHTML = "";
+}
+
+function showOde(result) {
+  const ode = result.ode;
+  document.getElementById("ode-probability").textContent = formatPercent(ode.probability);
+  const mhsit = document.getElementById("ode-mhsit");
+  const margin = document.getElementById("ode-margin");
+  if (ode.mhsit_C === null) {
+    mhsit.textContent = "none";
+    margin.textContent = "The fitted model never ignites at these air conditions.";
+    return;
+  }
+  mhsit.innerHTML = formatTemperature(ode.mhsit_C);
+  const difference = result.inputs.duct_temperature_C - ode.mhsit_C;
+  margin.textContent = `Your surface temperature is ${Math.abs(difference).toFixed(0)} °C ${difference >= 0 ? "above" : "below"} it.`;
 }
 
 function drawChart(result) {
@@ -170,11 +210,89 @@ function drawChart(result) {
     fill: "none", stroke: colour, "stroke-width": width }, svg);
   Object.values(result.reference_curves).forEach((values, index) => line(values, REFERENCE_COLOURS[index], 1.3));
   line(result.curve.probability, "var(--t50)", 3);
+  line(result.ode.curve_probability, "var(--ode)", 2.5).setAttribute("stroke-dasharray", "7 4");
 
   const pointX = scale.x(result.inputs.duct_temperature_C);
   const pointY = scale.y(result.probability);
   svgElement("circle", { cx: pointX, cy: pointY, r: 6, fill: "var(--ink)", stroke: "var(--card)", "stroke-width": 2 }, svg);
   svgElement("text", { x: pointX + 9, y: pointY - 8 }, svg).textContent = "operating point";
+}
+
+// Splits a series with gaps (null values) into separate polyline point strings.
+function segments(xs, ys, scale) {
+  const parts = [];
+  let current = [];
+  xs.forEach((x, index) => {
+    if (ys[index] === null) {
+      if (current.length) parts.push(current);
+      current = [];
+    } else {
+      current.push(`${scale.x(x)},${scale.y(ys[index])}`);
+    }
+  });
+  if (current.length) parts.push(current);
+  return parts;
+}
+
+function drawThresholdLine(result) {
+  const svg = document.getElementById("threshold-line");
+  svg.innerHTML = "";
+  const line = result.ode.threshold_line;
+  const velocities = line.velocity_ms;
+  const operating = { x: result.inputs.air_velocity_m_s, y: result.inputs.duct_temperature_C };
+
+  const allY = [...line.t10_C, ...line.t90_C, ...line.logistic_t50_C, ...meta.trials.map((trial) => trial.surface_temp_C), operating.y]
+    .filter((value) => value !== null);
+  const yLow = Math.floor((Math.min(...allY) - 10) / 25) * 25;
+  const yHigh = Math.ceil((Math.max(...allY) + 10) / 25) * 25;
+  const xHigh = Math.max(velocities[velocities.length - 1], operating.x) + 0.2;
+  const scale = scales(LINE_CHART, [-0.15, xHigh], [yLow, yHigh]);
+
+  const yStep = yHigh - yLow > 300 ? 50 : 25;
+  for (let tick = yLow; tick <= yHigh; tick += yStep) {
+    svgElement("line", { x1: LINE_CHART.left, x2: LINE_CHART.width - LINE_CHART.right, y1: scale.y(tick), y2: scale.y(tick), class: "grid" }, svg);
+    svgElement("text", { x: LINE_CHART.left - 8, y: scale.y(tick) + 4, "text-anchor": "end" }, svg).textContent = tick;
+  }
+  for (let tick = 0; tick <= xHigh; tick += 0.5) {
+    svgElement("text", { x: scale.x(tick), y: LINE_CHART.height - LINE_CHART.bottom + 18, "text-anchor": "middle" }, svg).textContent = tick;
+  }
+  svgElement("line", { x1: LINE_CHART.left, x2: LINE_CHART.width - LINE_CHART.right, y1: LINE_CHART.top + scale.plotHeight,
+    y2: LINE_CHART.top + scale.plotHeight, class: "axis" }, svg);
+  axisLabels(svg, LINE_CHART, scale, "Air velocity (m/s)", "Surface temperature (°C)");
+
+  // 10% to 90% band, then the lines.
+  const lowParts = segments(velocities, line.t10_C, scale);
+  const highParts = segments(velocities, line.t90_C, scale);
+  if (lowParts.length === 1 && highParts.length === 1) {
+    svgElement("polygon", { points: [...lowParts[0], ...[...highParts[0]].reverse()].join(" "), fill: "var(--ode-band)" }, svg);
+  }
+  for (const part of segments(velocities, line.logistic_t50_C, scale)) {
+    svgElement("polyline", { points: part.join(" "), fill: "none", stroke: "var(--t50)", "stroke-width": 1.6 }, svg);
+  }
+  for (const part of segments(velocities, line.t50_C, scale)) {
+    svgElement("polyline", { points: part.join(" "), fill: "none", stroke: "var(--ode)", "stroke-width": 3 }, svg);
+  }
+
+  // Tested injections.
+  for (const trial of meta.trials) {
+    const cx = scale.x(trial.velocity_ms);
+    const cy = scale.y(trial.surface_temp_C);
+    if (trial.ignition) {
+      const size = 4;
+      svgElement("path", { d: `M${cx - size},${cy - size}L${cx + size},${cy + size}M${cx - size},${cy + size}L${cx + size},${cy - size}`,
+        stroke: "var(--fire)", "stroke-width": 1.8 }, svg);
+    } else {
+      svgElement("circle", { cx, cy, r: 4, fill: "none", stroke: "var(--muted)", "stroke-width": 1.4 }, svg);
+    }
+  }
+
+  const pointX = scale.x(operating.x);
+  const pointY = scale.y(operating.y);
+  svgElement("rect", { x: pointX - 7, y: pointY - 7, width: 14, height: 14, fill: "var(--star)", stroke: "var(--card)", "stroke-width": 1.5,
+    transform: `rotate(45 ${pointX} ${pointY})` }, svg);
+  const nearRight = pointX > LINE_CHART.width * RIGHT_ANCHOR_SHARE;
+  svgElement("text", { x: nearRight ? pointX - 12 : pointX + 12, y: pointY + 22, "text-anchor": nearRight ? "end" : "start",
+    "font-weight": 600 }, svg).textContent = "operating point";
 }
 
 function drawConditions(result) {
@@ -258,11 +376,14 @@ function drawCalibration() {
   }
   svgElement("line", { x1: scale.x(0), y1: scale.y(0), x2: scale.x(1), y2: scale.y(1), stroke: "var(--muted)", "stroke-dasharray": "5 4" }, svg);
   axisLabels(svg, PANEL, scale, "Mean predicted chance (held out)", "Observed fraction igniting");
-  for (const bin of meta.calibration) {
-    const cx = scale.x(bin.mean_predicted);
-    const cy = scale.y(bin.observed_fraction);
-    svgElement("circle", { cx, cy, r: 4 + Math.sqrt(bin.n) * 1.6, fill: "var(--t50)", "fill-opacity": 0.8, stroke: "var(--card)", "stroke-width": 1.5 }, svg);
-    svgElement("text", { x: cx + 10, y: cy - 8, "font-size": 11 }, svg).textContent = bin.n;
+  const sets = [[meta.calibration, "var(--t50)", -8], [meta.ode.calibration, "var(--ode)", 16]];
+  for (const [bins, colour, labelOffset] of sets) {
+    for (const bin of bins) {
+      const cx = scale.x(bin.mean_predicted);
+      const cy = scale.y(bin.observed_fraction);
+      svgElement("circle", { cx, cy, r: 4 + Math.sqrt(bin.n) * 1.6, fill: colour, "fill-opacity": 0.75, stroke: "var(--card)", "stroke-width": 1.5 }, svg);
+      svgElement("text", { x: cx + 10, y: cy + labelOffset, "font-size": 11 }, svg).textContent = bin.n;
+    }
   }
 }
 
@@ -272,7 +393,7 @@ function showFolds() {
   for (const fold of meta.folds) {
     const tr = document.createElement("tr");
     tr.innerHTML = `<td>${fold.series}</td><td>${fold.n}</td><td>${fold.fires}</td><td>${fold.brier.toFixed(3)}</td>
-      <td>${fold.brier_surface_only.toFixed(3)}</td>`;
+      <td>${fold.brier_surface_only.toFixed(3)}</td><td>${fold.brier_ode.toFixed(3)}</td>`;
     body.appendChild(tr);
   }
 }

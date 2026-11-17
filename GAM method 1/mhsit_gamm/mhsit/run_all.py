@@ -439,7 +439,7 @@ def posterior_summaries(fits: dict, folder: Path) -> None:
     for (model_name, link), fit in fits.items():
         path = folder / f"summary_{model_name}_{link}.csv"
         if fit.idata is not None:
-            arviz.summary(fit.idata, hdi_prob = 0.9).to_csv(path)
+            arviz.summary(fit.idata, ci_prob = 0.9, ci_kind = "hdi").to_csv(path)
         else:
             result = fit.estimator
             pd.DataFrame({"estimate": result.params, "se_naive": result.bse, "z": result.tvalues},

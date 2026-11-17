@@ -673,8 +673,8 @@ def sampler_diagnostics(idata) -> dict:
     """
     import arviz
 
-    rhat = arviz.rhat(idata)
-    ess = arviz.ess(idata, method = "bulk")
+    rhat = arviz.rhat(idata).ds
+    ess = arviz.ess(idata, method = "bulk").ds
     worst_name, worst_rhat, smallest_ess = "", 0.0, np.inf
     for name in rhat.data_vars:
         values = np.asarray(rhat[name]).ravel()

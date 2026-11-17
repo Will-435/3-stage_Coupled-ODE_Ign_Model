@@ -1,0 +1,72 @@
+[
+  {
+    "function": "plot_5606_bare_pressure_01",
+    "file": "data/plot_corr_cov_files/fuel_5606/duct_type_bare.py",
+    "output": "data/output/fuel_5606/duct_config_bare/pressure_01.png"
+  },
+  {
+    "function": "plot_5606_bare_air_temperature_01",
+    "file": "data/plot_corr_cov_files/fuel_5606/duct_type_bare.py",
+    "output": "data/output/fuel_5606/duct_config_bare/air_temperature_01.png"
+  },
+  {
+    "function": "plot_5606_w_clamp_pressure_01",
+    "file": "data/plot_corr_cov_files/fuel_5606/duct_type_w_clamp.py",
+    "output": "data/output/fuel_5606/duct_config_with_clamp/pressure_01.png"
+  },
+  {
+    "function": "plot_5606_w_clamp_air_temperature_01",
+    "file": "data/plot_corr_cov_files/fuel_5606/duct_type_w_clamp.py",
+    "output": "data/output/fuel_5606/duct_config_with_clamp/air_temperature_01.png"
+  },
+  {
+    "function": "plot_5606_w_clamp_v_pressure_01",
+    "file": "data/plot_corr_cov_files/fuel_5606/duct_type_w_clamp_v.py",
+    "output": "data/output/fuel_5606/duct_config_with_clamp_vertical/pressure_01.png"
+  },
+  {
+    "function": "plot_5606_w_clamp_v_air_temperature_01",
+    "file": "data/plot_corr_cov_files/fuel_5606/duct_type_w_clamp_v.py",
+    "output": "data/output/fuel_5606/duct_config_with_clamp_vertical/air_temperature_01.png"
+  },
+  {
+    "function": "plot_5606_pooled_correlation",
+    "file": "data/plot_corr_cov_files/fuel_5606/corr_cov.py",
+    "output": "data/output/fuel_5606/pooled_matrices/correlation.png"
+  },
+  {
+    "function": "plot_5606_pooled_covariance",
+    "file": "data/plot_corr_cov_files/fuel_5606/corr_cov.py",
+    "output": "data/output/fuel_5606/pooled_matrices/covariance.png"
+  },
+  {
+    "function": "plot_JP_4_bare_pressure_01",
+    "file": "data/plot_corr_cov_files/fuel_JP-4/duct_type_bare.py",
+    "output": "data/output/fuel_JP-4/duct_config_bare/pressure_01.png"
+  },
+  {
+    "function": "plot_JP_4_bare_air_temperature_01",
+    "file": "data/plot_corr_cov_files/fuel_JP-4/duct_type_bare.py",
+    "output": "data/output/fuel_JP-4/duct_config_bare/air_temperature_01.png"
+  },
+  {
+    "function": "plot_JP_4_w_clamp_pressure_01",
+    "file": "data/plot_corr_cov_files/fuel_JP-4/duct_type_w_clamp.py",
+    "output": "data/output/fuel_JP-4/duct_config_with_clamp/pressure_01.png"
+  },
+  {
+    "function": "plot_JP_4_w_clamp_air_temperature_01",
+    "file": "data/plot_corr_cov_files/fuel_JP-4/duct_type_w_clamp.py",
+    "output": "data/output/fuel_JP-4/duct_config_with_clamp/air_temperature_01.png"
+  },
+  {
+    "function": "plot_JP_4_pooled_correlation",
+    "file": "data/plot_corr_cov_files/fuel_JP-4/corr_cov.py",
+    "output": "data/output/fuel_JP-4/pooled_matrices/correlation.png"
+  },
+  {
+    "function": "plot_JP_4_pooled_covariance",
+    "file": "data/plot_corr_cov_files/fuel_JP-4/corr_cov.py",
+    "output": "data/output/fuel_JP-4/pooled_matrices/covariance.png"
+  }
+]

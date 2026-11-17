@@ -1,0 +1,158 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --ink: #1d2433;
+  --muted: #5b6475;
+  --line: #dde1e8;
+  --accent: #2463c7;
+  --accent-ink: #ffffff;
+  --t50: #2463c7;
+  --t10: #7a4fc4;
+  --t01: #c0392b;
+  --shade: rgba(120, 128, 140, 0.16);
+  --ok-bg: #e7f5ec;
+  --ok-ink: #1d6b3a;
+  --weak-bg: #fff6e0;
+  --weak-ink: #8a5a00;
+  --bad-bg: #fdecea;
+  --bad-ink: #a12a1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151b;
+    --card: #1b2029;
+    --ink: #e7eaf0;
+    --muted: #9aa3b2;
+    --line: #2d3340;
+    --accent: #5b93ef;
+    --accent-ink: #0d1117;
+    --t50: #6ea2f2;
+    --t10: #b08ef0;
+    --t01: #ef6f61;
+    --shade: rgba(160, 170, 185, 0.14);
+    --ok-bg: #173323;
+    --ok-ink: #8fd8a8;
+    --weak-bg: #3a2f12;
+    --weak-ink: #f3c96b;
+    --bad-bg: #3d1a17;
+    --bad-ink: #f5a097;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px 8px;
+}
+
+h1 { margin: 0; font-size: 22px; }
+h2 { margin: 0 0 12px; font-size: 16px; }
+.subtitle { margin: 2px 0 0; color: var(--muted); }
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.badge.warn { background: var(--weak-bg); color: var(--weak-ink); border-color: transparent; }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  gap: 16px;
+  padding: 12px 24px 32px;
+  max-width: 1200px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.unit { color: var(--muted); font-weight: 400; }
+
+input, select {
+  font: inherit;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  padding: 9px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: wait; }
+
+#results { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.status { font-weight: 600; }
+.status.interpolation { background: var(--ok-bg); color: var(--ok-ink); border-color: transparent; }
+.status.weak { background: var(--weak-bg); color: var(--weak-ink); border-color: transparent; }
+.status.extrapolation, .status.refused { background: var(--bad-bg); color: var(--bad-ink); border-color: transparent; }
+.status ul { margin: 6px 0 0; padding-left: 18px; font-weight: 400; }
+
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.metric { display: flex; flex-direction: column; gap: 4px; }
+.metric-label { color: var(--muted); font-size: 13px; }
+.metric-value { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.metric-note { color: var(--muted); font-size: 13px; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+td.small { color: var(--muted); font-size: 13px; }
+
+.note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.error { color: var(--bad-ink); font-size: 14px; }
+
+#chart { width: 100%; height: auto; display: block; }
+#chart .axis { stroke: var(--line); }
+#chart text { fill: var(--muted); font-size: 12px; }
+#chart .grid { stroke: var(--line); stroke-dasharray: 2 4; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+.swatch { display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: middle; }
+.swatch.t50 { background: var(--t50); }
+.swatch.t10 { background: repeating-linear-gradient(90deg, var(--t10) 0 5px, transparent 5px 8px); }
+.swatch.t01 { background: var(--t01); height: 4px; }
+.swatch.shade { background: var(--shade); height: 12px; }
+
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; padding: 12px 16px 24px; }
+  header { padding: 16px 16px 4px; }
+}

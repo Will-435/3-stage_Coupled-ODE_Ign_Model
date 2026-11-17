@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MHSIT GAMM Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Hot-surface ignition thresholds</h1>
+      <p class="subtitle">Semi-linear GAMM fitted to the INSANEDOC injection tests</p>
+    </div>
+    <span id="source-badge" class="badge">Loading model…</span>
+  </header>
+
+  <main>
+    <form id="inputs" class="card" autocomplete="off">
+      <h2>Operating point</h2>
+      <label>Fluid
+        <select name="fluid" id="fluid"></select>
+      </label>
+      <label>Leak type
+        <select name="mode" id="mode"></select>
+      </label>
+      <label>Test article
+        <select name="article" id="article"></select>
+      </label>
+      <label><span>Air velocity <span class="unit">ft/s</span></span>
+        <input type="number" name="vel_fts" step="0.1" min="0" required>
+      </label>
+      <label><span>Air pressure <span class="unit">psia</span></span>
+        <input type="number" name="air_press_psia" step="0.1" min="0.5" required>
+      </label>
+      <label><span>Air temperature <span class="unit">°F</span></span>
+        <input type="number" name="air_temp_F" step="1" required>
+      </label>
+      <label><span>Fluid temperature <span class="unit">°F</span></span>
+        <input type="number" name="fluid_temp_F" step="1" required>
+      </label>
+      <label><span>Surface temperature <span class="unit">°F</span></span>
+        <input type="number" name="surface_temp_F" step="1" min="0" required>
+      </label>
+      <button type="submit">Calculate</button>
+      <p id="form-error" class="error" hidden></p>
+    </form>
+
+    <section id="results" aria-live="polite">
+      <div id="status" class="card status">Enter conditions and press Calculate.</div>
+
+      <div class="metrics">
+        <div class="card metric">
+          <span class="metric-label">Chance of ignition at this surface temperature</span>
+          <span id="p-ign" class="metric-value">–</span>
+          <span id="p-ign-note" class="metric-note"></span>
+        </div>
+        <div class="card metric">
+          <span class="metric-label">Margin below the lowest safety bound</span>
+          <span id="margin" class="metric-value">–</span>
+          <span id="margin-note" class="metric-note"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ignition thresholds at these conditions</h2>
+        <table>
+          <thead>
+            <tr><th>Threshold</th><th>Median</th><th>95% lower bound</th><th>Status</th></tr>
+          </thead>
+          <tbody id="threshold-rows"></tbody>
+        </table>
+        <p class="note">T<sub>q</sub> is the surface temperature at which the chance of ignition is q, averaged over run-to-run and
+          day-to-day variation. The 95% lower bound is the safety number: the threshold is above it with 95% probability.</p>
+      </div>
+
+      <div class="card">
+        <h2>Thresholds against air velocity</h2>
+        <svg id="chart" viewBox="0 0 640 360" role="img" aria-label="Ignition thresholds against air velocity"></svg>
+        <div class="legend">
+          <span><i class="swatch t50"></i>T50 median</span>
+          <span><i class="swatch t10"></i>T10 median</span>
+          <span><i class="swatch t01"></i>T01 95% lower bound</span>
+          <span><i class="swatch shade"></i>Outside tested conditions</span>
+        </div>
+      </div>
+
+      <p id="model-note" class="note"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

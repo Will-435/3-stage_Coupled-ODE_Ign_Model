@@ -1,0 +1,412 @@
+[
+  {
+    "panel": 0,
+    "context": {
+      "location_group": "not recorded",
+      "analysis_flow_ml_s": 8.0,
+      "analysis_duration_s": 5.0,
+      "impingement_group": "not recorded",
+      "special_group": "standard",
+      "direction_group": "combined directions"
+    },
+    "pressure_psia": 14.4,
+    "trial_row_ids": [
+      615,
+      616,
+      617,
+      618,
+      619,
+      620,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      632,
+      633,
+      634,
+      635,
+      636,
+      637,
+      638,
+      639,
+      640,
+      641,
+      642,
+      1248,
+      1249,
+      1250,
+      1251,
+      1252,
+      1253,
+      1254,
+      1255,
+      1407,
+      1410,
+      1411,
+      1412,
+      1413,
+      1414,
+      1415,
+      1416,
+      1417,
+      1418,
+      1419,
+      1420,
+      1429,
+      1430,
+      1431,
+      1432,
+      1433,
+      1434,
+      1435,
+      1635,
+      1636
+    ],
+    "lines": [
+      {
+        "nominal_air_temp_f": 120.0,
+        "direction": "downstream",
+        "groups": [
+          {
+            "nominal_velocity_ftps": 1.0,
+            "trial_row_ids": [
+              622,
+              623,
+              624,
+              625,
+              626,
+              627,
+              628,
+              629
+            ],
+            "minimum_row_id": 626,
+            "minimum_surface_temp_c": 623.3333333333
+          },
+          {
+            "nominal_velocity_ftps": 2.0,
+            "trial_row_ids": [
+              1429,
+              1430,
+              1431,
+              1432,
+              1433,
+              1434,
+              1435
+            ],
+            "minimum_row_id": 1432,
+            "minimum_surface_temp_c": 627.7777777778
+          },
+          {
+            "nominal_velocity_ftps": 8.0,
+            "trial_row_ids": [
+              615,
+              616,
+              617,
+              618,
+              619,
+              620,
+              621
+            ],
+            "minimum_row_id": 617,
+            "minimum_surface_temp_c": 693.8888888889
+          },
+          {
+            "nominal_velocity_ftps": 11.0,
+            "trial_row_ids": [
+              1635,
+              1636
+            ],
+            "minimum_row_id": 1636,
+            "minimum_surface_temp_c": 702.2222222222
+          }
+        ],
+        "knots": [
+          {
+            "row_id": 626,
+            "surface_temp_c": 623.3333333333,
+            "nominal_velocity_ftps": 1.0
+          },
+          {
+            "row_id": 1432,
+            "surface_temp_c": 627.7777777778,
+            "nominal_velocity_ftps": 2.0
+          },
+          {
+            "row_id": 617,
+            "surface_temp_c": 693.8888888889,
+            "nominal_velocity_ftps": 8.0
+          },
+          {
+            "row_id": 1636,
+            "surface_temp_c": 702.2222222222,
+            "nominal_velocity_ftps": 11.0
+          }
+        ]
+      },
+      {
+        "nominal_air_temp_f": 120.0,
+        "direction": "upstream",
+        "groups": [
+          {
+            "nominal_velocity_ftps": 1.0,
+            "trial_row_ids": [
+              632,
+              633,
+              634,
+              635,
+              636
+            ],
+            "minimum_row_id": 633,
+            "minimum_surface_temp_c": 651.6666666667
+          },
+          {
+            "nominal_velocity_ftps": 8.0,
+            "trial_row_ids": [
+              637,
+              638,
+              639,
+              640,
+              641,
+              642
+            ],
+            "minimum_row_id": 639,
+            "minimum_surface_temp_c": 707.7777777778
+          }
+        ],
+        "knots": [
+          {
+            "row_id": 633,
+            "surface_temp_c": 651.6666666667,
+            "nominal_velocity_ftps": 1.0
+          },
+          {
+            "row_id": 639,
+            "surface_temp_c": 707.7777777778,
+            "nominal_velocity_ftps": 8.0
+          }
+        ]
+      },
+      {
+        "nominal_air_temp_f": 300.0,
+        "direction": "downstream",
+        "groups": [
+          {
+            "nominal_velocity_ftps": 2.0,
+            "trial_row_ids": [
+              1248,
+              1249,
+              1250,
+              1251,
+              1252,
+              1253,
+              1254,
+              1255
+            ],
+            "minimum_row_id": 1252,
+            "minimum_surface_temp_c": 566.1111111111
+          }
+        ],
+        "knots": [
+          {
+            "row_id": 1252,
+            "surface_temp_c": 566.1111111111,
+            "nominal_velocity_ftps": 2.0
+          }
+        ]
+      },
+      {
+        "nominal_air_temp_f": 600.0,
+        "direction": "downstream",
+        "groups": [
+          {
+            "nominal_velocity_ftps": 0.0,
+            "trial_row_ids": [
+              1420
+            ],
+            "minimum_row_id": 1420,
+            "minimum_surface_temp_c": 371.1111111111
+          },
+          {
+            "nominal_velocity_ftps": 2.0,
+            "trial_row_ids": [
+              1407,
+              1410,
+              1411,
+              1412,
+              1413,
+              1414,
+              1415,
+              1416,
+              1417,
+              1418,
+              1419
+            ],
+            "minimum_row_id": 1416,
+            "minimum_surface_temp_c": 400.5555555556
+          }
+        ],
+        "knots": [
+          {
+            "row_id": 1420,
+            "surface_temp_c": 371.1111111111,
+            "nominal_velocity_ftps": 0.0
+          },
+          {
+            "row_id": 1416,
+            "surface_temp_c": 400.5555555556,
+            "nominal_velocity_ftps": 2.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "panel": 1,
+    "context": {
+      "location_group": "not recorded",
+      "analysis_flow_ml_s": 8.0,
+      "analysis_duration_s": 5.0,
+      "impingement_group": "not recorded",
+      "special_group": "standard",
+      "direction_group": "combined directions"
+    },
+    "pressure_psia": 20.0,
+    "trial_row_ids": [
+      1640,
+      1641,
+      1642,
+      1643,
+      1644,
+      1645
+    ],
+    "lines": [
+      {
+        "nominal_air_temp_f": 120.0,
+        "direction": "downstream",
+        "groups": [
+          {
+            "nominal_velocity_ftps": 11.0,
+            "trial_row_ids": [
+              1640,
+              1641,
+              1642,
+              1643,
+              1644,
+              1645
+            ],
+            "minimum_row_id": 1642,
+            "minimum_surface_temp_c": 670.5555555556
+          }
+        ],
+        "knots": [
+          {
+            "row_id": 1642,
+            "surface_temp_c": 670.5555555556,
+            "nominal_velocity_ftps": 11.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "panel": 2,
+    "context": {
+      "location_group": "not recorded",
+      "analysis_flow_ml_s": 8.0,
+      "analysis_duration_s": 5.0,
+      "impingement_group": "not recorded",
+      "special_group": "ventilation air pressure test",
+      "direction_group": "combined directions"
+    },
+    "pressure_psia": 5.0,
+    "trial_row_ids": [
+      1546,
+      1548
+    ],
+    "lines": [
+      {
+        "nominal_air_temp_f": 120.0,
+        "direction": "downstream",
+        "groups": [
+          {
+            "nominal_velocity_ftps": 2.0,
+            "trial_row_ids": [
+              1546
+            ],
+            "minimum_row_id": null,
+            "minimum_surface_temp_c": null
+          }
+        ],
+        "knots": []
+      },
+      {
+        "nominal_air_temp_f": 300.0,
+        "direction": "downstream",
+        "groups": [
+          {
+            "nominal_velocity_ftps": 2.0,
+            "trial_row_ids": [
+              1548
+            ],
+            "minimum_row_id": null,
+            "minimum_surface_temp_c": null
+          }
+        ],
+        "knots": []
+      }
+    ]
+  },
+  {
+    "panel": 3,
+    "context": {
+      "location_group": "not recorded",
+      "analysis_flow_ml_s": 8.0,
+      "analysis_duration_s": 5.0,
+      "impingement_group": "not recorded",
+      "special_group": "ventilation air pressure test",
+      "direction_group": "combined directions"
+    },
+    "pressure_psia": 10.0,
+    "trial_row_ids": [
+      1543,
+      1545
+    ],
+    "lines": [
+      {
+        "nominal_air_temp_f": 120.0,
+        "direction": "downstream",
+        "groups": [
+          {
+            "nominal_velocity_ftps": 2.0,
+            "trial_row_ids": [
+              1543
+            ],
+            "minimum_row_id": null,
+            "minimum_surface_temp_c": null
+          }
+        ],
+        "knots": []
+      },
+      {
+        "nominal_air_temp_f": 300.0,
+        "direction": "downstream",
+        "groups": [
+          {
+            "nominal_velocity_ftps": 2.0,
+            "trial_row_ids": [
+              1545
+            ],
+            "minimum_row_id": null,
+            "minimum_surface_temp_c": null
+          }
+        ],
+        "knots": []
+      }
+    ]
+  }
+]

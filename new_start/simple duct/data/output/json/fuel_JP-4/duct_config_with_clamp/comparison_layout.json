@@ -1,0 +1,108 @@
+{
+  "columns": "nominal pressure",
+  "rows": "heating method and other exact held conditions",
+  "nominal_pressures_psia": [
+    14.4
+  ],
+  "row_conditions": [
+    {
+      "test_article": "simple duct",
+      "release_method": "spray",
+      "spray_direction": null,
+      "location": null,
+      "impingement": null,
+      "duct_heating": "hot air",
+      "special_condition": null,
+      "nominal_flow_rate_ml_s": 8.0,
+      "nominal_injection_time_s": 5.0
+    },
+    {
+      "test_article": "simple duct",
+      "release_method": "spray",
+      "spray_direction": null,
+      "location": null,
+      "impingement": null,
+      "duct_heating": "resistance",
+      "special_condition": null,
+      "nominal_flow_rate_ml_s": 8.0,
+      "nominal_injection_time_s": 5.0
+    }
+  ],
+  "nominal_velocities_ftps": [
+    1.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "x_limits_c": [
+    638.2777777778,
+    846.7222222222
+  ],
+  "y_limits_m_s": [
+    0.0,
+    2.6184
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "column": 0,
+      "source_row_ids": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ]
+    },
+    {
+      "row": 1,
+      "column": 0,
+      "source_row_ids": [
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249
+      ]
+    }
+  ]
+}

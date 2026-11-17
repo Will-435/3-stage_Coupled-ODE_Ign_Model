@@ -1,0 +1,26 @@
+{
+  "retained_trials": 72,
+  "candidate_grouped_trials": 54,
+  "review_row_ids": [
+    1408,
+    1409,
+    1544,
+    1547,
+    1637,
+    1638,
+    1639,
+    1771,
+    1772,
+    1773,
+    1774,
+    1775,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781
+  ],
+  "invalid_row_ids": [],
+  "interpretation": "Provisional descriptive observed minima, not verified setpoints or ignition probabilities"
+}

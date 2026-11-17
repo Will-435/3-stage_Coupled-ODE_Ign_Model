@@ -419,14 +419,14 @@ def loo_stacking(fits_by_link: dict) -> tuple[dict, pd.DataFrame]:
     if len(fits_by_link) == 1:
         link = next(iter(fits_by_link))
         loo = arviz.loo(fits_by_link[link].idata)
-        table = pd.DataFrame([{"link": link, "elpd_loo": loo.elpd_loo, "elpd_loo_se": loo.se,
-                               "p_loo": loo.p_loo, "stacking_weight": 1.0, "loo_warning": bool(loo.warning)}])
+        table = pd.DataFrame([{"link": link, "elpd_loo": loo.elpd, "elpd_loo_se": loo.se,
+                               "p_loo": loo.p, "stacking_weight": 1.0, "loo_warning": bool(loo.warning)}])
         return {link: 1.0}, table
-    compared = arviz.compare({link: fit.idata for link, fit in fits_by_link.items()}, ic = "loo", method = "stacking")
-    table = pd.DataFrame({"link": compared.index, "elpd_loo": compared["elpd_loo"].to_numpy(),
-                          "elpd_loo_se": compared["se"].to_numpy(), "p_loo": compared["p_loo"].to_numpy(),
+    compared = arviz.compare({link: fit.idata for link, fit in fits_by_link.items()}, method = "stacking")
+    table = pd.DataFrame({"link": compared.index, "elpd_loo": compared["elpd"].to_numpy(),
+                          "elpd_loo_se": compared["se"].to_numpy(), "p_loo": compared["p"].to_numpy(),
                           "stacking_weight": compared["weight"].to_numpy(),
-                          "loo_warning": compared["warning"].to_numpy().astype(bool)})
+                          "loo_warning": compared["diag_elpd"].ne("").to_numpy()})
     return dict(zip(table["link"], table["stacking_weight"])), table
 
 

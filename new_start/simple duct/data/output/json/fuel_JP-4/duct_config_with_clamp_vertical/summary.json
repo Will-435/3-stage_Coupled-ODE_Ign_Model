@@ -1,0 +1,9 @@
+{
+  "fuel": "JP-4",
+  "duct_config": "with clamp (vertical)",
+  "retained_trials": 0,
+  "excluded_trials": 0,
+  "grouping_method": "report_guided_nominal_settings",
+  "nominal_group_eligible_trials": 0,
+  "unassigned_nominal_row_ids": []
+}

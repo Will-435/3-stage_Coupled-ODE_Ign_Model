@@ -1,0 +1,2471 @@
+[
+  {
+    "nominal_air_temp_f": 120.0,
+    "panels": [
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "1.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "standard"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 516.6666666667,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1184
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 527.2222222222,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1117
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 532.7777777778,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1116
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 537.2222222222,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1138
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 538.3333333333,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1137
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 540.5555555556,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1159
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 543.3333333333,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1160
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 545.5555555556,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1136
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 546.1111111111,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              649
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 549.4444444444,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              648
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 549.4444444444,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1158
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 553.8888888889,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1123
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 556.1111111111,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1124
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 558.3333333333,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1115
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 558.8888888889,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1186
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 558.8888888889,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1122
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 561.1111111111,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              647
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 563.8888888889,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1176
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 565.5555555556,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1175
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 567.7777777778,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1157
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 571.1111111111,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1135
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 573.3333333333,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1174
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 575.0,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1156
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 575.5555555556,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              646
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 576.1111111111,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              645
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 577.7777777778,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1191
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 578.3333333333,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              644
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 580.0,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1185
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 582.2222222222,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1131
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 583.3333333333,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1114
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 585.0,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1121
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 585.5555555556,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1130
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 587.2222222222,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1144
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 587.7777777778,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1113
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 587.7777777778,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1145
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 593.3333333333,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1173
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 594.4444444444,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1134
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 595.5555555556,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1129
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 595.5555555556,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1143
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 598.8888888889,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1155
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 603.8888888889,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1148
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 606.1111111111,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1120
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 606.6666666667,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1128
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 607.2222222222,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1112
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 607.2222222222,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 2,
+            "n_fire": 1,
+            "row_ids": [
+              1141,
+              1142
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.5,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 608.3333333333,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1163
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 610.0,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              643
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 610.0,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1151
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 612.2222222222,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1147
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 612.7777777778,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1152
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 613.3333333333,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 2,
+            "n_fire": 1,
+            "row_ids": [
+              1133,
+              1150
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.5,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 613.3333333333,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1170
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 613.8888888889,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1127
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 613.8888888889,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 2,
+            "n_fire": 0,
+            "row_ids": [
+              1149,
+              1164
+            ],
+            "n_no_fire": 2,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 614.4444444444,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1169
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 615.5555555556,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1125
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 616.6666666667,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1162
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 617.2222222222,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1140
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 618.8888888889,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1154
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 620.5555555556,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1172
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 623.8888888889,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1132
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 624.4444444444,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1168
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 625.0,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1161
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 627.7777777778,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1166
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 628.8888888889,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1119
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 628.8888888889,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1126
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 630.5555555556,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1146
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 630.5555555556,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1139
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 631.6666666667,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1153
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 636.1111111111,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1165
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 636.1111111111,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1167
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 636.6666666667,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1171
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          1115,
+          646,
+          1121,
+          1157,
+          1135,
+          1142
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "2.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "standard"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 576.6666666667,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              654
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 577.2222222222,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              653
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 577.7777777778,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              655
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 600.0,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              652
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 628.3333333333,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              651
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 656.1111111111,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              650
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          652
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "3.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "standard"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 586.6666666667,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              656
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 613.3333333333,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              661
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 614.4444444444,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              659
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 615.0,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              660
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 615.5555555556,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              657
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 641.6666666667,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              658
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 643.8888888889,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              662
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          658
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "4.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "standard"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 639.4444444444,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              664
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 641.1111111111,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              666
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 641.6666666667,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              665
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 669.4444444444,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              663
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          }
+        ],
+        "minimum_row_ids": [
+          663
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "5.0",
+          "analysis_flow_ml_s": 1.5,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "variable flow"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 562.2222222222,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              673
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 562.7777777778,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 2,
+            "n_fire": 0,
+            "row_ids": [
+              672,
+              674
+            ],
+            "n_no_fire": 2,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 586.6666666667,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              669
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 588.3333333333,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              670
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 588.8888888889,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              671
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 618.3333333333,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              668
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 647.7777777778,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              667
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          671
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "5.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "standard"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 610.5555555556,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 2,
+            "n_fire": 0,
+            "row_ids": [
+              1427,
+              1428
+            ],
+            "n_no_fire": 2,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 613.8888888889,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1426
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 621.6666666667,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1834
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 623.3333333333,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1833
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 623.8888888889,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1840
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 634.4444444444,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1421
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 638.3333333333,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1425
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 646.1111111111,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1424
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 647.2222222222,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1846
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 648.8888888889,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1847
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 650.5555555556,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1828
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 651.1111111111,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1832
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 651.1111111111,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1845
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 651.6666666667,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1838
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 652.2222222222,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1827
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 674.4444444444,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1423
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 675.5555555556,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1826
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 677.2222222222,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1844
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 677.2222222222,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1853
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 677.2222222222,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1861
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 678.8888888889,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1831
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 679.4444444444,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1837
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 681.6666666667,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 2,
+            "n_fire": 0,
+            "row_ids": [
+              1859,
+              1860
+            ],
+            "n_no_fire": 2,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 683.3333333333,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1852
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 683.8888888889,
+            "nominal_velocity_m_s": 3.3528,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1629
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 684.4444444444,
+            "nominal_velocity_m_s": 3.3528,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1628
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 702.2222222222,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1422
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 704.4444444444,
+            "nominal_velocity_m_s": 0.0,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1825
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 704.4444444444,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1850
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 705.0,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1851
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 705.5555555556,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1830
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 707.7777777778,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1836
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 707.7777777778,
+            "nominal_velocity_m_s": 1.2192,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1843
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 707.7777777778,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1848
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 707.7777777778,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1858
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 709.4444444444,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1857
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 715.0,
+            "nominal_velocity_m_s": 3.3528,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1626
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 737.7777777778,
+            "nominal_velocity_m_s": 1.8288,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1849
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 740.5555555556,
+            "nominal_velocity_m_s": 2.4384,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1856
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          1826,
+          1832,
+          1425,
+          1844,
+          1852,
+          1858,
+          1626
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "5.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "standard"
+        },
+        "pressure_psia": 20.0,
+        "bubbles": [
+          {
+            "surface_temp_c": 629.4444444444,
+            "nominal_velocity_m_s": 3.3528,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1634
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 632.7777777778,
+            "nominal_velocity_m_s": 3.3528,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1633
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 644.4444444444,
+            "nominal_velocity_m_s": 3.3528,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1632
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 669.4444444444,
+            "nominal_velocity_m_s": 3.3528,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1631
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 693.8888888889,
+            "nominal_velocity_m_s": 3.3528,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1630
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          1631
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "5.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "ventilation air pressure test"
+        },
+        "pressure_psia": 5.0,
+        "bubbles": [
+          {
+            "surface_temp_c": 706.1111111111,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1511
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 708.8888888889,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1510
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 709.4444444444,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1509
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 717.7777777778,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1508
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": []
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "5.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "ventilation air pressure test"
+        },
+        "pressure_psia": 10.0,
+        "bubbles": [
+          {
+            "surface_temp_c": 633.8888888889,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1517
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 636.1111111111,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1518
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 643.3333333333,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1516
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 656.1111111111,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1515
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 669.4444444444,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1514
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 691.6666666667,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1513
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 725.0,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1512
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          1515
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "5.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "straight on clamp",
+          "special_group": "standard"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 451.1111111111,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 2,
+            "n_fire": 0,
+            "row_ids": [
+              694,
+              695
+            ],
+            "n_no_fire": 2,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 452.2222222222,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              693
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 587.2222222222,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              689
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 587.7777777778,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              692
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 588.3333333333,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 2,
+            "n_fire": 0,
+            "row_ids": [
+              690,
+              691
+            ],
+            "n_no_fire": 2,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 617.7777777778,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              688
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 648.8888888889,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              687
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          688
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "5.0",
+          "analysis_flow_ml_s": 3.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "variable flow"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 587.2222222222,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              685
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 587.7777777778,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              684
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 588.3333333333,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              686
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 618.3333333333,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              683
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 647.7777777778,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              682
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          683
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "6.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "variable flow"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 626.6666666667,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              680
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 627.2222222222,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 2,
+            "n_fire": 0,
+            "row_ids": [
+              679,
+              681
+            ],
+            "n_no_fire": 2,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 631.1111111111,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              675
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 650.5555555556,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              676
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 655.0,
+            "nominal_velocity_m_s": 0.3048,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              678
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          }
+        ],
+        "minimum_row_ids": [
+          678
+        ]
+      }
+    ]
+  },
+  {
+    "nominal_air_temp_f": 300.0,
+    "panels": [
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "5.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "baffle test"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 680.5555555556,
+            "nominal_velocity_m_s": 3.3528,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1767
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          }
+        ],
+        "minimum_row_ids": [
+          1767
+        ]
+      },
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "5.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "standard"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 583.8888888889,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1247
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 585.5555555556,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1246
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 587.7777777778,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1245
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 617.7777777778,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1243
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 618.3333333333,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1244
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 619.4444444444,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1242
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 622.2222222222,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1241
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 653.3333333333,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1240
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          1244
+        ]
+      }
+    ]
+  },
+  {
+    "nominal_air_temp_f": 600.0,
+    "panels": [
+      {
+        "context": {
+          "direction_group": "not_applicable",
+          "location_group": "5.0",
+          "analysis_flow_ml_s": 2.0,
+          "analysis_duration_s": 10.0,
+          "impingement_group": "not recorded",
+          "special_group": "standard"
+        },
+        "pressure_psia": 14.4,
+        "bubbles": [
+          {
+            "surface_temp_c": 613.3333333333,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1483
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 614.4444444444,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1486
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 615.5555555556,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1487
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 616.1111111111,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 0,
+            "row_ids": [
+              1488
+            ],
+            "n_no_fire": 1,
+            "observed_fire_fraction": 0.0,
+            "minimum_coordinate": false
+          },
+          {
+            "surface_temp_c": 638.8888888889,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1485
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": true
+          },
+          {
+            "surface_temp_c": 673.3333333333,
+            "nominal_velocity_m_s": 0.6096,
+            "n_trials": 1,
+            "n_fire": 1,
+            "row_ids": [
+              1484
+            ],
+            "n_no_fire": 0,
+            "observed_fire_fraction": 1.0,
+            "minimum_coordinate": false
+          }
+        ],
+        "minimum_row_ids": [
+          1485
+        ]
+      }
+    ]
+  }
+]

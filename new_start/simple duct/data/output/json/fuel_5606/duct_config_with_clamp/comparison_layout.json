@@ -1,0 +1,136 @@
+{
+  "columns": "nominal pressure",
+  "rows": "heating method and other exact held conditions",
+  "nominal_pressures_psia": [
+    14.4
+  ],
+  "row_conditions": [
+    {
+      "test_article": "simple duct",
+      "release_method": "spray",
+      "spray_direction": null,
+      "location": null,
+      "impingement": null,
+      "duct_heating": "hot air",
+      "special_condition": null,
+      "nominal_flow_rate_ml_s": 8.0,
+      "nominal_injection_time_s": 5.0
+    },
+    {
+      "test_article": "simple duct",
+      "release_method": "spray",
+      "spray_direction": null,
+      "location": null,
+      "impingement": null,
+      "duct_heating": "resistance",
+      "special_condition": null,
+      "nominal_flow_rate_ml_s": 8.0,
+      "nominal_injection_time_s": 5.0
+    }
+  ],
+  "nominal_velocities_ftps": [
+    1.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "x_limits_c": [
+    545.6888888889,
+    823.2
+  ],
+  "y_limits_m_s": [
+    0.0,
+    2.6184
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "column": 0,
+      "source_row_ids": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    },
+    {
+      "row": 1,
+      "column": 0,
+      "source_row_ids": [
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226
+      ]
+    }
+  ]
+}

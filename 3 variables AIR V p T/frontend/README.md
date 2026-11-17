@@ -12,6 +12,22 @@ temperature (°C) and surface temperature (°C) and gets:
 As in `../predict.py`, a prediction is withheld when any input is outside the range seen in training. The model only
 covers JP-4 stream leaks at location 5 on the high-realism rig.
 
+## Semenov ODE model alongside the logistic regression
+
+The dashboard also shows the Semenov ODE model from `../../ODE Model/fit_semenov_parameters.py`, fitted to the same 78
+injections and checked with the same leave-one-series-out splits:
+
+- Its chance of ignition at the operating point, and its MHSIT (the surface temperature with a 50% chance) at your air
+  conditions
+- Its surface temperatures at 50%, 10%, 1% and 0.1% chance, next to the logistic regression's
+- Its probability curve, dashed, on the chance-against-surface-temperature chart
+- The threshold line: ODE MHSIT against air velocity at your pressure and air temperature, with its 10% to 90% band,
+  the logistic regression's 50% line, the tested injections and your operating point. This is the plot the brief asks for
+- Its held-out Brier score per test series and its calibration, next to the logistic regression's
+
+The ODE fit takes about a minute, so `server.py` saves it to `ode_fit.json` and refits only when `selected_trials.csv`
+or `fit_semenov_parameters.py` changes.
+
 The page (`index.html`, `style.css`, `app.js`) does no maths. The back end (`server.py`) fits the model in memory
 with `train.py`'s own functions and `selected_trials.csv`, so it needs no `model.joblib`.
 
@@ -30,5 +46,5 @@ Then open http://localhost:8766. Use `--port` to change the port.
 - `GET /api/meta`: default inputs (the README example), tested ranges, fitted coefficients, validation scores, the
   tested trials, the calibration bins and the per-series scores.
 - `POST /api/predict` with JSON `{pressure_kPa, velocity_ms, air_temp_C, surface_temp_C}`. It returns `withheld` and
-  `reasons`, or `probability`, `thresholds` (q, temperature_C, within_tested_surface), `curve`, `reference_curves` and
-  `trial_probabilities`.
+  `reasons`, or `probability`, `thresholds` (q, temperature_C, within_tested_surface), `curve`, `reference_curves`,
+  `trial_probabilities` and `ode` (probability, mhsit_C, thresholds, curve_probability, threshold_line).

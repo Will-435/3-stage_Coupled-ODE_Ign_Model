@@ -82,10 +82,10 @@ def main():
                               cores=1, target_accept=args.target_accept, random_seed=args.seed,
                               return_inferencedata=True, progressbar=True)
     names = ["mu0", "tau_fluid", "fluid_offset", "beta_env", "beta_scenario", "tau_day", "width"]
-    summary = az.summary(inference, var_names=names, hdi_prob=.95)
+    summary = az.summary(inference, var_names=names, ci_prob=.95, ci_kind="hdi")
     summary.to_csv(args.output / "posterior_summary.csv")
     inference.to_netcdf(args.output / "posterior.nc")
-    posterior = inference.posterior.stack(sample=("chain", "draw"))
+    posterior = inference.posterior.ds.stack(sample=("chain", "draw"))
     samples = posterior.sizes["sample"]
     get = lambda name: posterior[name].transpose("sample", ...).values
     generator = np.random.default_rng(args.seed)
@@ -110,8 +110,8 @@ def main():
     test_draws = predict(test)
     grid_draws = predict(grid)
     divergences = int(inference.sample_stats.diverging.sum())
-    rhat = float(az.rhat(inference, var_names=names).to_array().max())
-    ess = float(az.ess(inference, var_names=names, method="bulk").to_array().min())
+    rhat = float(az.rhat(inference, var_names=names).ds.to_array().max())
+    ess = float(az.ess(inference, var_names=names, method="bulk").ds.to_array().min())
     converged = divergences == 0 and rhat <= 1.01 and ess >= 400
     diagnostic = {"divergences": divergences, "maximum_rhat": rhat,
                   "minimum_bulk_ess": ess, "diagnostics_pass": converged,

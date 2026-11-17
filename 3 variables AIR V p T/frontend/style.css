@@ -175,3 +175,21 @@ td.small { color: var(--muted); font-size: 13px; }
 .swatch.ref-0 { background: var(--ref-0); }
 .swatch.ref-1 { background: var(--ref-1); }
 .swatch.ref-2 { background: var(--ref-2); }
+
+/* Semenov ODE model */
+:root { --ode: #1a8a5f; --ode-band: rgba(26, 138, 95, 0.16); --fire: #c0392b; }
+@media (prefers-color-scheme: dark) { :root { --ode: #4cc99a; --ode-band: rgba(76, 201, 154, 0.18); --fire: #ef6f61; } }
+.swatch.ode-dash { background: repeating-linear-gradient(90deg, var(--ode) 0 6px, transparent 6px 9px); height: 3px; }
+.swatch.ode-line { background: var(--ode); height: 3px; }
+.swatch.ode-band { background: var(--ode-band); height: 12px; }
+.swatch.logistic-line { background: var(--t50); height: 2px; }
+.swatch.fire { width: 10px; height: 10px; background: var(--fire); clip-path: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%); }
+.swatch.nofire { width: 10px; height: 10px; border: 1.5px solid var(--muted); border-radius: 50%; background: transparent; }
+.swatch.cal-logistic { width: 10px; height: 10px; border-radius: 50%; background: var(--t50); }
+.swatch.cal-ode { width: 10px; height: 10px; border-radius: 50%; background: var(--ode); }
+.ode-metric .metric-value { color: var(--ode); }
+#threshold-line { width: 100%; height: auto; display: block; }
+#threshold-line text { fill: var(--muted); font-size: 12px; }
+#threshold-line .grid { stroke: var(--line); stroke-dasharray: 2 4; }
+#threshold-line .axis { stroke: var(--line); }
+.metric-value .small { font-size: 16px; font-weight: 600; color: var(--muted); }

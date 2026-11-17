@@ -1,0 +1,141 @@
+{
+  "source": "INSANEDOC Appendix A per-injection tables; selected_trials.csv",
+  "selection": "JP-4, high_realism, stream, location 5; series S088/S110/S118/S120/S138/S156; exclude documented changed flow, clamp and baffle series",
+  "n_trials": 78,
+  "n_fires": 27,
+  "n_no_fires": 51,
+  "n_series": 6,
+  "features_in_order": [
+    "air_pressure_kPa_abs",
+    "air_velocity_m_s",
+    "air_temperature_C",
+    "duct_temperature_C"
+  ],
+  "target": "ignition (binary F/N)",
+  "constant_prevalence_brier_in_sample": 0.22633136094674564,
+  "surface_only_leave_one_series_out": {
+    "brier": 0.1935371338675096,
+    "log_loss": 0.5631019932980326,
+    "roc_auc": 0.7443718228031952,
+    "accuracy_at_0_5": 0.717948717948718,
+    "folds": [
+      {
+        "held_out_series": "S088",
+        "n": 8,
+        "fires": 2,
+        "brier": 0.1762971248591817
+      },
+      {
+        "held_out_series": "S110",
+        "n": 8,
+        "fires": 3,
+        "brier": 0.16972528104870938
+      },
+      {
+        "held_out_series": "S118",
+        "n": 5,
+        "fires": 1,
+        "brier": 0.13933236150257114
+      },
+      {
+        "held_out_series": "S120",
+        "n": 11,
+        "fires": 3,
+        "brier": 0.2758691378811528
+      },
+      {
+        "held_out_series": "S138",
+        "n": 9,
+        "fires": 3,
+        "brier": 0.17862328622491494
+      },
+      {
+        "held_out_series": "S156",
+        "n": 37,
+        "fires": 15,
+        "brier": 0.18888879173440135
+      }
+    ]
+  },
+  "full_leave_one_series_out": {
+    "brier": 0.14461970410398342,
+    "log_loss": 0.44806839909547447,
+    "roc_auc": 0.8467683369644153,
+    "accuracy_at_0_5": 0.8076923076923077,
+    "folds": [
+      {
+        "held_out_series": "S088",
+        "n": 8,
+        "fires": 2,
+        "brier": 0.14672567430418415
+      },
+      {
+        "held_out_series": "S110",
+        "n": 8,
+        "fires": 3,
+        "brier": 0.11898143713978844
+      },
+      {
+        "held_out_series": "S118",
+        "n": 5,
+        "fires": 1,
+        "brier": 0.1259326714716748
+      },
+      {
+        "held_out_series": "S120",
+        "n": 11,
+        "fires": 3,
+        "brier": 0.1336609905837434
+      },
+      {
+        "held_out_series": "S138",
+        "n": 9,
+        "fires": 3,
+        "brier": 0.1563889648984621
+      },
+      {
+        "held_out_series": "S156",
+        "n": 37,
+        "fires": 15,
+        "brier": 0.1526282456944112
+      }
+    ]
+  },
+  "notes": [
+    "Brier and log loss: lower is better; ROC AUC: higher is better.",
+    "Constant-prevalence number is descriptive in-sample, not a cross-validated baseline.",
+    "Only six experiment series. Per-injection extracted data include OCR cross-checks and have not all been visually audited.",
+    "Fluid temperature is unreported per trial, so it is not verified constant.",
+    "Duct temperature is the source-reported hot-surface proxy; distinguish its measurement site from a local ignition point."
+  ],
+  "final_fit": {
+    "standardized_coefficients": [
+      1.176492895871107,
+      -1.0507619349196093,
+      0.23326777067080215,
+      1.9057787434543478
+    ],
+    "standardized_intercept": -0.8358976793772296,
+    "raw_unit_coefficients": {
+      "air_pressure_kPa_abs": 0.06060584738467504,
+      "air_velocity_m_s": -1.0558435019881924,
+      "air_temperature_C": 0.003483878108111628,
+      "duct_temperature_C": 0.049872008828036815
+    },
+    "raw_unit_intercept": -38.62728448479009,
+    "equation": "P(Fire|x)=sigmoid(intercept+sum(raw_coefficient_j*x_j))",
+    "train_feature_min": {
+      "air_pressure_kPa_abs": 34.1290486011816,
+      "air_velocity_m_s": 0.0,
+      "air_temperature_C": 22.22222222222222,
+      "duct_temperature_C": 583.8888888888889
+    },
+    "train_feature_max": {
+      "air_pressure_kPa_abs": 138.9293594573352,
+      "air_velocity_m_s": 3.441192,
+      "air_temperature_C": 309.44444444444446,
+      "duct_temperature_C": 740.5555555555555
+    },
+    "pressure_velocity_joint_support_is_sparse": true
+  }
+}
