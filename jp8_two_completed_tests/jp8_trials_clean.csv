@@ -1,0 +1,178 @@
+trial_id,test_date,source_page,pdf_page,source_row,fuel,article,mode,configuration,setup,air_velocity_ft_s,air_temp_F,air_pressure_psia,duct_temp_F,fire,extraction,source_text
+A28-spray-row1,1988-02-26,A-28,170,row1,JP-8,high_realism,spray,downstream,regular,1.08,142,14.38,1209,1,scan,1.08 142 14.38 1209 F
+A28-spray-row2,1988-02-26,A-28,170,row2,JP-8,high_realism,spray,downstream,regular,1.01,153,14.37,1155,1,scan,1.01 153 14.37 1155 F
+A28-spray-row3,1988-02-26,A-28,170,row3,JP-8,high_realism,spray,downstream,regular,1.02,161,14.38,1106,0,scan,1.02 161 14.38 1106 N
+A28-spray-row4,1988-02-26,A-28,170,row4,JP-8,high_realism,spray,downstream,regular,1.04,160,14.37,1105,0,scan,1.04 160 14.37 1105 N
+A28-spray-row5,1988-02-26,A-28,170,row5,JP-8,high_realism,spray,downstream,regular,1.03,167,14.37,1105,0,scan,1.03 167 14.37 1105 N
+A28-spray-row6,1988-02-26,A-28,170,row6,JP-8,high_realism,spray,downstream,regular,1.05,186,14.37,1153,0,scan,1.05 186 14.37 1153 N
+A28-spray-row7,1988-02-26,A-28,170,row7,JP-8,high_realism,spray,downstream,regular,1.03,156,14.36,1198,1,scan,1.03 156 14.36 1198 F
+A28-spray-row8,1988-02-26,A-28,170,row8,JP-8,high_realism,spray,downstream,regular,1.01,150,14.36,1159,1,scan,1.01 150 14.36 1159 F
+A28-spray-row9,1988-02-26,A-28,170,row9,JP-8,high_realism,spray,downstream,regular,0.98,145,14.36,1105,0,scan,0.98 145 14.36 1105 N
+A28-spray-row10,1988-02-26,A-28,170,row10,JP-8,high_realism,spray,downstream,regular,0.98,150,14.36,1099,0,scan,0.98 150 14.36 1099 N
+A28-spray-row11,1988-02-26,A-28,170,row11,JP-8,high_realism,spray,downstream,regular,0.98,156,14.36,1099,0,scan,0.98 156 14.36 1099 N
+A28-spray-row12,1988-02-26,A-28,170,row12,JP-8,high_realism,spray,downstream,regular,0.00,170,14.36,1097,0,scan,0.00 170 14.36 1097 N
+A28-spray-row13,1988-02-26,A-28,170,row13,JP-8,high_realism,spray,downstream,regular,0.00,158,14.36,1100,0,scan,0.00 158 14.36 1100 N
+A28-spray-row14,1988-02-26,A-28,170,row14,JP-8,high_realism,spray,downstream,regular,0.00,131,14.35,1101,0,scan,0.00 131 14.35 1101 N
+A28-spray-row15,1988-02-26,A-28,170,row15,JP-8,high_realism,spray,downstream,regular,2.02,132,14.35,1105,1,scan,2.02 132 14.35 1105 F
+A28-spray-row16,1988-02-26,A-28,170,row16,JP-8,high_realism,spray,downstream,regular,2.04,142,14.34,1054,0,scan,2.04 142 14.34 1054 N
+A28-spray-row17,1988-02-26,A-28,170,row17,JP-8,high_realism,spray,downstream,regular,2.00,146,14.35,1052,0,scan,2.00 146 14.35 1052 N
+A28-spray-row18,1988-02-26,A-28,170,row18,JP-8,high_realism,spray,downstream,regular,1.99,147,14.34,1051,0,scan,1.99 147 14.34 1051 N
+A28-spray-row19,1988-02-26,A-28,170,row19,JP-8,high_realism,spray,downstream,regular,3.92,130,14.34,1051,0,scan,3.92 130 14.34 1051 N
+A28-spray-row20,1988-02-26,A-28,170,row20,JP-8,high_realism,spray,downstream,regular,4.01,121,14.34,1050,0,scan,4.01 121 14.34 1050 N
+A28-spray-row21,1988-02-26,A-28,170,row21,JP-8,high_realism,spray,downstream,regular,3.97,117,14.34,1051,0,scan,3.97 117 14.34 1051 N
+A30-stream-row1,1988-03-01,A-30,172,row1,JP-8,high_realism,stream,location_5,regular,0.99,155,14.44,1193,1,scan,0.99 155 14.44 1193 F
+A30-stream-row2,1988-03-01,A-30,172,row2,JP-8,high_realism,stream,location_5,regular,0.99,157,14.44,1137,1,scan,0.99 157 14.44 1137 F
+A30-stream-row3,1988-03-01,A-30,172,row3,JP-8,high_realism,stream,location_5,regular,1.04,154,14.45,1092,1,scan,1.04 154 14.45 1092 F
+A30-stream-row4,1988-03-01,A-30,172,row4,JP-8,high_realism,stream,location_5,regular,1.04,148,14.44,1041,0,scan,1.04 148 14.44 1041 N
+A30-stream-row5,1988-03-01,A-30,172,row5,JP-8,high_realism,stream,location_5,regular,1.00,177,14.44,1041,0,scan,1.00 177 14.44 1041 N
+A30-stream-row6,1988-03-01,A-30,172,row6,JP-8,high_realism,stream,location_5,regular,0.99,190,14.44,1044,0,scan,0.99 190 14.44 1044 N
+A36-spray-line38,1988-03-31,A-36,178,line38,JP-8,high_realism,spray,downstream,regular,2.05,280,14.49,1216,1,table_text,2.05         280     14.49          1216            F            2.4
+A36-spray-line39,1988-03-31,A-36,178,line39,JP-8,high_realism,spray,downstream,regular,2.03,286,14.49,1161,1,table_text,2.03         286     14.49          1161            F            5.7
+A36-spray-line40,1988-03-31,A-36,178,line40,JP-8,high_realism,spray,downstream,regular,2.04,295,14.49,1108,1,table_text,2.04         295     14.49          1108            F            6.2
+A36-spray-line41,1988-03-31,A-36,178,line41,JP-8,high_realism,spray,downstream,regular,1.99,300,14.49,1054,1,table_text,1. 99        300     14.49        . 1054            F            6.7
+A36-spray-line42,1988-03-31,A-36,178,line42,JP-8,high_realism,spray,downstream,regular,2.01,300,14.49,1002,1,table_text,2.01         300     14.49          1002            F            6.9
+A36-spray-line43,1988-03-31,A-36,178,line43,JP-8,high_realism,spray,downstream,regular,2.04,294,14.49,952,1,table_text,2.04         294     14.49           952            F              7
+A36-spray-line44,1988-03-31,A-36,178,line44,JP-8,high_realism,spray,downstream,regular,2.00,295,14.49,902,0,table_text,2.00         295     14.49           902            N
+A36-spray-line45,1988-03-31,A-36,178,line45,JP-8,high_realism,spray,downstream,regular,2.07,293,14.49,895,0,table_text,2.07         293     14.49           895            N
+A36-spray-line46,1988-03-31,A-36,178,line46,JP-8,high_realism,spray,downstream,regular,1.99,306,14.49,899,0,table_text,1. 99        306     14.49           899            N
+A36-stream-line21,1988-03-31,A-36,178,line21,JP-8,high_realism,stream,location_5,regular,2.03,286,14.49,1194,1,table_text,"2.03         286     14.49         1194          F               4,6"
+A36-stream-line22,1988-03-31,A-36,178,line22,JP-8,high_realism,stream,location_5,regular,2.04,294,14.49,1145,1,table_text,2.04         294     14.49         1145          F               6.6
+A36-stream-line23,1988-03-31,A-36,178,line23,JP-8,high_realism,stream,location_5,regular,2.02,297,14.50,1097,1,table_text,2.02         297     14.50         1097          F               7.8
+A36-stream-line24,1988-03-31,A-36,178,line24,JP-8,high_realism,stream,location_5,regular,2.03,299,14.50,1043,1,table_text,2.03         299     14.50         1043          F               8.8
+A36-stream-line25,1988-03-31,A-36,178,line25,JP-8,high_realism,stream,location_5,regular,2.00,298,14.50,997,0,table_text,2.00         298     14.50          997        . N
+A36-stream-line26,1988-03-31,A-36,178,line26,JP-8,high_realism,stream,location_5,regular,2.01,301,14.49,988,1,table_text,2.01         301     14.49          988          F              11.6
+A36-stream-line27,1988-03-31,A-36,178,line27,JP-8,high_realism,stream,location_5,regular,2.03,295,14.49,946,0,table_text,2.03         295     14.49          946          N
+A36-stream-line28,1988-03-31,A-36,178,line28,JP-8,high_realism,stream,location_5,regular,2.00,296,14.48,947,0,table_text,2.00         296     14.48          947          N
+A36-stream-line29,1988-03-31,A-36,178,line29,JP-8,high_realism,stream,location_5,regular,2.04,299,14.49,944,1,table_text,2.04         299     14.49          944          F               8.9
+A36-stream-line30,1988-03-31,A-36,178,line30,JP-8,high_realism,stream,location_5,regular,2.02,302,14.49,899,0,table_text,2.02         302     14.49          899          N
+A36-stream-line31,1988-03-31,A-36,178,line31,JP-8,high_realism,stream,location_5,regular,1.97,299,14.49,890,0,table_text,1.97         299     14.49          890          N
+A36-stream-line32,1988-03-31,A-36,178,line32,JP-8,high_realism,stream,location_5,regular,1.99,303,14.49,890,0,table_text,1. 99        303     14.49          890          N
+A36-stream-line34,1988-03-31,A-36,178,line34,JP-8,high_realism,stream,location_5,regular,1.99,304,14.49,892,0,table_text,1.99          304    14.49          892             N
+A36-stream-line35,1988-03-31,A-36,178,line35,JP-8,high_realism,stream,location_5,regular,1.99,308,14.49,895,0,table_text,1.99          308    14.49          895             N
+A36-stream-line36,1988-03-31,A-36,178,line36,JP-8,high_realism,stream,location_5,regular,1.97,312,14.49,892,0,table_text,1. 97         312    14.49          892             N
+A39-spray-line31,1988-04-04,A-39,181,line31,JP-8,high_realism,spray,downstream,regular,2.00,549,14.27,1210,1,table_text,2.00         549     14.27        1210         F               2
+A39-spray-line32,1988-04-04,A-39,181,line32,JP-8,high_realism,spray,downstream,regular,1.99,537,14.27,1157,1,table_text,1.99         537     14.27        1157         F             2.1
+A39-spray-line33,1988-04-04,A-39,181,line33,JP-8,high_realism,spray,downstream,regular,2.02,537,14.28,1105,1,table_text,2.02         537     14.28        1105         F             2.2
+A39-spray-line34,1988-04-04,A-39,181,line34,JP-8,high_realism,spray,downstream,regular,2.00,526,14.28,1049,1,table_text,2.00         526     14.28        1049         F             2.4
+A39-spray-line35,1988-04-04,A-39,181,line35,JP-8,high_realism,spray,downstream,regular,1.99,522,14.27,999,1,table_text,1.99         522     14.27         999         F             2.9
+A39-spray-line36,1988-04-04,A-39,181,line36,JP-8,high_realism,spray,downstream,regular,2.00,534,14.27,949,1,table_text,2.00         534     14.27       . 949         F             3.1
+A39-spray-line37,1988-04-04,A-39,181,line37,JP-8,high_realism,spray,downstream,regular,2.04,547,14.27,895,1,table_text,2.04         547     14.27         895         F             3.8
+A39-spray-line38,1988-04-04,A-39,181,line38,JP-8,high_realism,spray,downstream,regular,2.05,564,14.27,847,1,table_text,2.05         564     14.27         847         F             5.2
+A39-spray-line39,1988-04-04,A-39,181,line39,JP-8,high_realism,spray,downstream,regular,2.03,556,14.27,798,1,table_text,2.03         556     14.27         798         F             5.9
+A39-spray-line40,1988-04-04,A-39,181,line40,JP-8,high_realism,spray,downstream,regular,2.06,565,14.27,748,1,table_text,2.06         565     14.27         748         F             6.6
+A39-spray-line41,1988-04-04,A-39,181,line41,JP-8,high_realism,spray,downstream,regular,2.03,564,14.27,697,1,table_text,2.03         564     14.27         697         F             7.1
+A39-spray-line42,1988-04-04,A-39,181,line42,JP-8,high_realism,spray,downstream,regular,1.99,572,14.27,649,0,table_text,1. 99        572     14.27         649         N
+A39-spray-line43,1988-04-04,A-39,181,line43,JP-8,high_realism,spray,downstream,regular,2.04,582,14.27,651,1,table_text,2.04         582     14.27         651         F
+A39-spray-line44,1988-04-04,A-39,181,line44,JP-8,high_realism,spray,downstream,regular,2.01,585,14.27,595,0,table_text,2.01         585     14.27         595         N
+A39-spray-line45,1988-04-04,A-39,181,line45,JP-8,high_realism,spray,downstream,regular,2.01,595,14.27,597,1,table_text,2.01         595     14.27         597         F             7.2
+A39-spray-line46,1988-04-04,A-39,181,line46,JP-8,high_realism,spray,downstream,regular,1.99,590,14.27,548,0,table_text,1. 99        590     14.27         548         N
+A39-spray-line47,1988-04-04,A-39,181,line47,JP-8,high_realism,spray,downstream,regular,1.99,591,14.27,547,0,table_text,1. 99        591     14.27         547         N
+A39-spray-line48,1988-04-04,A-39,181,line48,JP-8,high_realism,spray,downstream,regular,2.00,598,14.27,553,0,table_text,2.00         598     14.27         553         N
+A40-spray-row1,1988-04-04,A-40,182,row1,JP-8,high_realism,spray,downstream,regular,0.00,615,14.27,550,1,scan,0.00 615 14.27 550 F
+A40-stream-row1,1988-04-05,A-40,182,row1,JP-8,high_realism,stream,location_5,regular,2.06,571,14.30,991,0,scan,2.06 571 14.30 991 N
+A40-stream-row2,1988-04-05,A-40,182,row2,JP-8,high_realism,stream,location_5,regular,2.05,568,14.30,1090,1,scan,2.05 568 14.30 1090 F
+A40-stream-row3,1988-04-05,A-40,182,row3,JP-8,high_realism,stream,location_5,regular,2.04,574,14.30,1043,1,scan,2.04 574 14.30 1043 F
+A40-stream-row4,1988-04-05,A-40,182,row4,JP-8,high_realism,stream,location_5,regular,2.02,572,14.29,995,0,scan,2.02 572 14.29 995 N
+A40-stream-row5,1988-04-05,A-40,182,row5,JP-8,high_realism,stream,location_5,regular,2.02,565,14.29,989,0,scan,2.02 565 14.29 989 N
+A40-stream-row6,1988-04-05,A-40,182,row6,JP-8,high_realism,stream,location_5,regular,2.00,562,14.29,998,0,scan,2.00 562 14.29 998 N
+A40-stream-row7,1988-04-05,A-40,182,row7,JP-8,high_realism,stream,location_5,regular,2.04,575,14.29,997,0,scan,2.04 575 14.29 997 N
+A41-spray-line32,1988-04-07,A-41,183,line32,JP-8,high_realism,spray,downstream,regular,2.04,129,14.23,1313,1,table_text,2.04         129     14.23        1313         F               2
+A41-spray-line33,1988-04-07,A-41,183,line33,JP-8,high_realism,spray,downstream,regular,2.01,124,14.23,1256,1,table_text,2.01         124     14.23        1256         F             2.4
+A41-spray-line34,1988-04-07,A-41,183,line34,JP-8,high_realism,spray,downstream,regular,1.96,118,14.23,1205,1,table_text,1.96         118     14.23        1205         F             1.9
+A41-spray-line35,1988-04-07,A-41,183,line35,JP-8,high_realism,spray,downstream,regular,1.99,117,14.23,1153,1,table_text,1.99         117     14.23        1153         F             5.9
+A41-spray-line36,1988-04-07,A-41,183,line36,JP-8,high_realism,spray,downstream,regular,1.99,113,14.23,1101,1,table_text,1. 99        113     14.23        1101         F                 6
+A41-spray-line37,1988-04-07,A-41,183,line37,JP-8,high_realism,spray,downstream,regular,2.00,115,14.23,1056,0,table_text,2.00         115     14.23        1056         N
+A41-spray-line38,1988-04-07,A-41,183,line38,JP-8,high_realism,spray,downstream,regular,1.99,117,14.23,1048,0,table_text,1. 99        117     14.23        1048         N
+A41-spray-line39,1988-04-07,A-41,183,line39,JP-8,high_realism,spray,downstream,regular,1.99,117,14.24,1051,0,table_text,1. 99        117     14.24        1051         N
+A41-stream-line42,1988-04-07,A-41,183,line42,JP-8,high_realism,stream,location_5,regular,1.93,101,14.23,1188,1,table_text,1. 93        101     14.23        1188         F             4.8
+A41-stream-line43,1988-04-07,A-41,183,line43,JP-8,high_realism,stream,location_5,regular,1.97,101,14.23,1138,0,table_text,1. 97        101     14.23        1138         N
+A41-stream-line44,1988-04-07,A-41,183,line44,JP-8,high_realism,stream,location_5,regular,2.05,109,14.23,1130,0,table_text,2.05         109     14.23        1130         N
+A41-stream-line45,1988-04-07,A-41,183,line45,JP-8,high_realism,stream,location_5,regular,2.04,113,14.23,1131,1,table_text,2.04         113     14.23        1131         F
+A41-stream-line46,1988-04-07,A-41,183,line46,JP-8,high_realism,stream,location_5,regular,2.00,103,14.24,1089,0,table_text,2.00         103     14.24        1089         N
+A41-stream-line47,1988-04-07,A-41,183,line47,JP-8,high_realism,stream,location_5,regular,2.02,109,14.23,1082,0,table_text,2.02         109     14.23        1082         N
+A42-stream-line6,1988-04-07,A-42,184,line6,JP-8,high_realism,stream,location_5,regular,2.00,109,14.24,1083,0,table_text,2.00          109     14.24        1083         N
+A42-stream-line42,1988-04-08,A-42,184,line42,JP-8,high_realism,stream,location_5,regular,1.95,573,14.36,1092,1,table_text,1. 95        573      14.36        1092         f             5.6
+A42-stream-line43,1988-04-08,A-42,184,line43,JP-8,high_realism,stream,location_5,regular,2.06,569,14.36,1041,0,table_text,2.06         569      14.36        1041          N
+A42-stream-line44,1988-04-08,A-42,184,line44,JP-8,high_realism,stream,location_5,regular,1.98,554,14.36,1039,0,table_text,1. 9B        554      14.36        1039          N
+A42-stream-line45,1988-04-08,A-42,184,line45,JP-8,high_realism,stream,location_5,regular,2.00,572,14.36,1043,0,table_text,2.00         572      14.36        1043          N
+A45-spray-line23,1988-04-25,A-45,187,line23,JP-8,high_realism,spray,downstream,regular,1.81,129,14.37,1364,1,table_text,1.81         129     14.37        1364         F
+A45-spray-line24,1988-04-25,A-45,187,line24,JP-8,high_realism,spray,downstream,regular,1.93,133,10.05,1362,0,table_text,1. 93        133     10.05        1362         N
+A45-spray-line25,1988-04-25,A-45,187,line25,JP-8,high_realism,spray,downstream,regular,2.07,187,10.06,1364,0,table_text,2.07         187      10.06       1364         N
+A45-spray-line26,1988-04-25,A-45,187,line26,JP-8,high_realism,spray,downstream,regular,2.08,213,10.13,1361,0,table_text,2.08         213     10.13        1361         N
+A45-spray-line27,1988-04-25,A-45,187,line27,JP-8,high_realism,spray,downstream,regular,2.07,122,5.04,1362,0,table_text,2.07         122       5.04       1362         N
+A45-spray-line28,1988-04-25,A-45,187,line28,JP-8,high_realism,spray,downstream,regular,2.02,147,5.07,1360,0,table_text,2.02         147       5.07       1360         N
+A45-spray-line29,1988-04-25,A-45,187,line29,JP-8,high_realism,spray,downstream,regular,2.08,180,5.05,1358,0,table_text,2.08         180       5.05       1358         N
+A45-stream-line15,1988-04-25,A-45,187,line15,JP-8,high_realism,stream,location_5,regular,1.88,83,10.08,1346,0,table_text,1.88          83      10.08       1346         N
+A45-stream-line16,1988-04-25,A-45,187,line16,JP-8,high_realism,stream,location_5,regular,2.04,113,10.01,1340,0,table_text,2.04         113      10.01       1340         N
+A45-stream-line17,1988-04-25,A-45,187,line17,JP-8,high_realism,stream,location_5,regular,2.04,133,10.20,1334,0,table_text,2.04         133      10.20       1334         N
+A45-stream-line18,1988-04-25,A-45,187,line18,JP-8,high_realism,stream,location_5,regular,2.07,161,14.37,1340,1,table_text,2.07         161      14.37       1340         F ---
+A45-stream-line19,1988-04-25,A-45,187,line19,JP-8,high_realism,stream,location_5,regular,2.18,123,5.01,1343,0,table_text,2.18         123       5.01       1343         N
+A45-stream-line20,1988-04-25,A-45,187,line20,JP-8,high_realism,stream,location_5,regular,2.00,141,5.11,1317,0,table_text,2.00         141       5.11       1317         N
+A45-stream-line21,1988-04-25,A-45,187,line21,JP-8,high_realism,stream,location_5,regular,2.03,159,5.04,1317,0,table_text,2.03         159       5.04       1317         N
+A46-spray-line15,1988-04-25,A-46,188,line15,JP-8,high_realism,spray,downstream,regular,11.43,73,20.58,1200,0,table_text,11.43          73     20.58         1200         N
+A46-spray-line16,1988-04-25,A-46,188,line16,JP-8,high_realism,spray,downstream,regular,11.25,71,20.18,1310,0,table_text,1I. 25         71     20.18         1310         N
+A46-spray-line17,1988-04-25,A-46,188,line17,JP-8,high_realism,spray,downstream,regular,11.05,71,20.07,1345,1,table_text,11.05          71     20.07         1345         F             5.5
+A46-spray-line18,1988-04-25,A-46,188,line18,JP-8,high_realism,spray,downstream,regular,10.94,73,20.24,1312,1,table_text,10.94          73     20.24         1312         F             3.2
+A46-spray-line19,1988-04-25,A-46,188,line19,JP-8,high_realism,spray,downstream,regular,10.82,73,20.15,1247,1,table_text,10.82          73     20.15         1247         F             5.5
+A46-spray-line20,1988-04-25,A-46,188,line20,JP-8,high_realism,spray,downstream,regular,10.87,74,20.01,1208,0,table_text,10.87          74     20.01         1208         N
+A46-spray-line21,1988-04-25,A-46,188,line21,JP-8,high_realism,spray,downstream,regular,10.70,72,20.15,1205,0,table_text,10.70          72     20.15         1205         N
+A46-spray-line22,1988-04-25,A-46,188,line22,JP-8,high_realism,spray,downstream,regular,10.68,71,20.14,1204,0,table_text,10.68          71     20.14         1204         N
+A46-stream-line9,1988-04-25,A-46,188,line9,JP-8,high_realism,stream,location_5,regular,11.67,77,20.18,1290,1,table_text,"1I. 67         77     20,18         1290         F             5.. 7"
+A46-stream-line10,1988-04-25,A-46,188,line10,JP-8,high_realism,stream,location_5,regular,11.53,79,20.16,1239,1,table_text,11.53          79     20.16         1239         F             8.5
+A46-stream-line11,1988-04-25,A-46,188,line11,JP-8,high_realism,stream,location_5,regular,10.97,75,20.32,1192,0,table_text,10.97          75     20.32         1192         N
+A46-stream-line12,1988-04-25,A-46,188,line12,JP-8,high_realism,stream,location_5,regular,10.82,74,20.16,1169,0,table_text,10.82          74     20.16         1169         N
+A46-stream-line13,1988-04-25,A-46,188,line13,JP-8,high_realism,stream,location_5,regular,10.74,72,20.14,1160,0,table_text,10.74          72     20.14         1160         N:
+A47-spray-line16,1988-04-26,A-47,189,line16,JP-8,high_realism,spray,downstream,regular,10.93,76,14.34,1349,1,table_text,10.93          76     14.34        1349            F            3.8
+A47-spray-line17,1988-04-26,A-47,189,line17,JP-8,high_realism,spray,downstream,regular,11.28,75,14.34,1303,0,table_text,11.28          75     14.34        1303            N
+A47-spray-line18,1988-04-26,A-47,189,line18,JP-8,high_realism,spray,downstream,regular,11.11,75,14.34,1293,1,table_text,11.11          75     14.34        1293            F            5.9
+A47-spray-line19,1988-04-26,A-47,189,line19,JP-8,high_realism,spray,downstream,regular,10.58,74,14.33,1258,0,table_text,10.58          74      14.33       1258            N
+A47-spray-line20,1988-04-26,A-47,189,line20,JP-8,high_realism,spray,downstream,regular,9.82,75,14.33,1252,0,table_text,9.82          75     14.33        1252            N
+A47-spray-line21,1988-04-26,A-47,189,line21,JP-8,high_realism,spray,downstream,regular,9.00,74,14.32,1251,0,table_text,9.00          74     14.32        1251            N
+A47-stream-line10,1988-04-26,A-47,189,line10,JP-8,high_realism,stream,location_5,regular,11.44,79,14.34,1285,1,table_text,11. 44         79    14.34        1285            F            9.8
+A47-stream-line11,1988-04-26,A-47,189,line11,JP-8,high_realism,stream,location_5,regular,11.33,74,14.34,1224,1,table_text,11.33          74    14.34        1224            F            5.3
+A47-stream-line12,1988-04-26,A-47,189,line12,JP-8,high_realism,stream,location_5,regular,12.37,74,14.35,1195,0,table_text,12.37          74    14.35        1195            N
+A47-stream-line13,1988-04-26,A-47,189,line13,JP-8,high_realism,stream,location_5,regular,11.39,73,14.34,1178,0,table_text,11. 39         73    14.34        1178            N
+A47-stream-line14,1988-04-26,A-47,189,line14,JP-8,high_realism,stream,location_5,regular,10.70,73,14.33,1180,0,table_text,10.70          73    14.33        1180            N
+A51-spray-line45,1988-04-28,A-51,193,line45,JP-8,high_realism,spray,downstream,baffle_series,12.36,273,14.40,1260,1,table_text,12.36         273     14.40        1260            F            2.2
+A51-spray-line46,1988-04-28,A-51,193,line46,JP-8,high_realism,spray,downstream,baffle_series,10.62,108,14.38,1198,0,table_text,10.62         108     14.38        1198            N
+A51-spray-line47,1988-04-28,A-51,193,line47,JP-8,high_realism,spray,downstream,baffle_series,10.94,98,14.38,1191,0,table_text,10.94          98     14.38        1191            N
+A51-stream-line38,1988-04-28,A-51,193,line38,JP-8,high_realism,stream,location_5,baffle_series,13.19,270,14.41,1300,1,table_text,13.19         270      14.41       1300            F            3.1
+A51-stream-line39,1988-04-28,A-51,193,line39,JP-8,high_realism,stream,location_5,baffle_series,10.73,253,14.39,1255,1,table_text,10.73         253      14.39       1255            F            4.3
+A51-stream-line40,1988-04-28,A-51,193,line40,JP-8,high_realism,stream,location_5,baffle_series,13.34,285,14.41,1204,1,table_text,13.34         285      14.41       1204            F            4.9
+A51-stream-line41,1988-04-28,A-51,193,line41,JP-8,high_realism,stream,location_5,baffle_series,13.60,326,14.41,1157,0,table_text,13.60         326      14.41       1157            N
+A51-stream-line42,1988-04-28,A-51,193,line42,JP-8,high_realism,stream,location_5,baffle_series,11.07,336,14.39,1146,0,table_text,11. 07        336      14.39       1146            N
+A51-stream-line43,1988-04-28,A-51,193,line43,JP-8,high_realism,stream,location_5,baffle_series,12.11,374,14.38,1150,0,table_text,12.11         374      14.38       1150            N
+A52-spray-line6,1988-04-28,A-52,194,line6,JP-8,high_realism,spray,downstream,baffle_series,9.38,98,14.37,1193,0,table_text,9.38            98    14.37           1193             N
+A52-stream-row1,1988-04-29,A-52,194,row1,JP-8,high_realism,stream,location_5,regular,0.00,131,14.36,1202,1,scan,0.00 131 14.36 1202 F
+A52-stream-row2,1988-04-29,A-52,194,row2,JP-8,high_realism,stream,location_5,regular,0.00,128,14.36,1151,0,scan,0.00 128 14.36 1151 N
+A52-stream-row3,1988-04-29,A-52,194,row3,JP-8,high_realism,stream,location_5,regular,0.00,148,14.37,1140,0,scan,0.00 148 14.37 1140 N
+A52-stream-row4,1988-04-29,A-52,194,row4,JP-8,high_realism,stream,location_5,regular,0.00,172,14.37,1157,1,scan,0.00 172 14.37 1157 F
+A52-stream-row5,1988-04-29,A-52,194,row5,JP-8,high_realism,stream,location_5,regular,0.00,133,14.37,1105,0,scan,0.00 133 14.37 1105 N
+A52-stream-row6,1988-04-29,A-52,194,row6,JP-8,high_realism,stream,location_5,regular,0.00,163,14.37,1101,0,scan,0.00 163 14.37 1101 N
+A52-stream-row7,1988-04-29,A-52,194,row7,JP-8,high_realism,stream,location_5,regular,0.00,183,14.38,1098,0,scan,0.00 183 14.38 1098 N
+A52-stream-row8,1988-04-29,A-52,194,row8,JP-8,high_realism,stream,location_5,regular,1.08,144,14.37,1202,1,scan,1.08 144 14.37 1202 F
+A52-stream-row9,1988-04-29,A-52,194,row9,JP-8,high_realism,stream,location_5,regular,1.08,140,14.37,1151,1,scan,1.08 140 14.37 1151 F
+A52-stream-row10,1988-04-29,A-52,194,row10,JP-8,high_realism,stream,location_5,regular,1.07,133,14.37,1105,0,scan,1.07 133 14.37 1105 N
+A52-stream-row11,1988-04-29,A-52,194,row11,JP-8,high_realism,stream,location_5,regular,1.14,168,14.37,1103,0,scan,1.14 168 14.37 1103 N
+A52-stream-row12,1988-04-29,A-52,194,row12,JP-8,high_realism,stream,location_5,regular,1.18,191,14.37,1101,0,scan,1.18 191 14.37 1101 N
+A52-stream-row13,1988-04-29,A-52,194,row13,JP-8,high_realism,stream,location_5,regular,2.09,132,14.36,1208,1,scan,2.09 132 14.36 1208 F
+A52-stream-row14,1988-04-29,A-52,194,row14,JP-8,high_realism,stream,location_5,regular,2.07,125,14.37,1154,1,scan,2.07 125 14.37 1154 F
+A52-stream-row15,1988-04-29,A-52,194,row15,JP-8,high_realism,stream,location_5,regular,2.08,131,14.36,1106,0,scan,2.08 131 14.36 1106 N
+A52-stream-row16,1988-04-29,A-52,194,row16,JP-8,high_realism,stream,location_5,regular,2.22,166,14.37,1099,0,scan,2.22 166 14.37 1099 N
+A52-stream-row17,1988-04-29,A-52,194,row17,JP-8,high_realism,stream,location_5,regular,2.19,185,14.37,1097,0,scan,2.19 185 14.37 1097 N
+A52-stream-row18,1988-04-29,A-52,194,row18,JP-8,high_realism,stream,location_5,regular,4.04,127,14.37,1302,1,scan,4.04 127 14.37 1302 F
+A52-stream-row19,1988-04-29,A-52,194,row19,JP-8,high_realism,stream,location_5,regular,4.10,134,14.36,1258,1,scan,4.10 134 14.36 1258 F
+A52-stream-row20,1988-04-29,A-52,194,row20,JP-8,high_realism,stream,location_5,regular,4.07,125,14.36,1203,1,scan,4.07 125 14.36 1203 F
+A52-stream-row21,1988-04-29,A-52,194,row21,JP-8,high_realism,stream,location_5,regular,4.07,127,14.36,1152,0,scan,4.07 127 14.36 1152 N
+A52-stream-row22,1988-04-29,A-52,194,row22,JP-8,high_realism,stream,location_5,regular,4.15,154,14.37,1149,0,scan,4.15 154 14.37 1149 N
+A52-stream-row23,1988-04-29,A-52,194,row23,JP-8,high_realism,stream,location_5,regular,4.23,165,14.37,1148,0,scan,4.23 165 14.37 1148 N
+A52-stream-row24,1988-04-29,A-52,194,row24,JP-8,high_realism,stream,location_5,regular,6.08,118,14.37,1252,1,scan,6.08 118 14.37 1252 F
+A52-stream-row25,1988-04-29,A-52,194,row25,JP-8,high_realism,stream,location_5,regular,6.09,126,14.36,1212,0,scan,6.09 126 14.36 1212 N
+A52-stream-row26,1988-04-29,A-52,194,row26,JP-8,high_realism,stream,location_5,regular,6.31,148,14.37,1199,0,scan,6.31 148 14.37 1199 N
+A52-stream-row27,1988-04-29,A-52,194,row27,JP-8,high_realism,stream,location_5,regular,6.14,157,14.36,1200,0,scan,6.14 157 14.36 1200 N
+A52-stream-row28,1988-04-29,A-52,194,row28,JP-8,high_realism,stream,location_5,regular,8.13,119,14.38,1307,1,scan,8.13 119 14.38 1307 F
+A52-stream-row29,1988-04-29,A-52,194,row29,JP-8,high_realism,stream,location_5,regular,8.08,119,14.37,1261,1,scan,8.08 119 14.37 1261 F
+A52-stream-row30,1988-04-29,A-52,194,row30,JP-8,high_realism,stream,location_5,regular,7.99,116,14.37,1261,1,scan,7.99 116 14.37 1261 F
+A52-stream-row31,1988-04-29,A-52,194,row31,JP-8,high_realism,stream,location_5,regular,7.89,114,14.37,1211,0,scan,7.89 114 14.37 1211 N
+A52-stream-row32,1988-04-29,A-52,194,row32,JP-8,high_realism,stream,location_5,regular,8.04,127,14.38,1203,0,scan,8.04 127 14.38 1203 N
+A52-stream-row33,1988-04-29,A-52,194,row33,JP-8,high_realism,stream,location_5,regular,8.08,133,14.37,1199,0,scan,8.08 133 14.37 1199 N
