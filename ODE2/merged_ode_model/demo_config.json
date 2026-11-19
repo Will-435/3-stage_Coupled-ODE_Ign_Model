@@ -1,0 +1,20 @@
+{
+  "parameter_status": "DEMONSTRATION ONLY: heat-transfer and residence parameters are assumed, not fitted or measured. Legacy delay correlation is provisional.",
+  "parameters": {
+    "mass_kg": 0.00001,
+    "cp_J_kg_K": 1000.0,
+    "surface_area_m2": 0.0001,
+    "air_area_m2": 0.0001,
+    "h_surface_W_m2_K": 300.0,
+    "h_air_ref_W_m2_K": 50.0,
+    "velocity_ref_m_s": 1.0,
+    "velocity_exponent": 0.5,
+    "effective_length_m": 0.5715,
+    "local_speed_floor_m_s": 0.2,
+    "tau_prefactor_s": 1.68e-11,
+    "activation_energy_J_mol": 158155.2,
+    "pressure_exponent": 2.0,
+    "pressure_ref_Pa": 101325.0
+  },
+  "conditions": {"surface_C": 700.0, "air_C": 49.0, "velocity_m_s": 0.61, "pressure_kPa_abs": 99.0}
+}

@@ -1,0 +1,19 @@
+{
+  "residence_time_s": 0.8902560371579573,
+  "ignition_time_s": 0.674554144035771,
+  "ignited": true,
+  "progress_at_stop": 0.9999999999999976,
+  "k1_s_inv": 3.0,
+  "k2_s_inv": 0.3905124837953327,
+  "conditions": {
+    "surface_C": 700.0,
+    "air_C": 49.0,
+    "velocity_m_s": 0.61,
+    "pressure_kPa_abs": 99.0
+  },
+  "parameter_status": "DEMONSTRATION ONLY: heat-transfer and residence parameters are assumed, not fitted or measured. Legacy delay correlation is provisional.",
+  "boundary": {
+    "status": "bracketed",
+    "temperature_K": 913.6127549155111
+  }
+}
