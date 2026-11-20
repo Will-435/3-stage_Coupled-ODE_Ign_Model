@@ -1,0 +1,49 @@
+{
+  "n_trials": 89,
+  "fires": 32,
+  "n_dates": 8,
+  "tested_surface_temperature_range_c": [
+    476.6666666666667,
+    730.0
+  ],
+  "comparison_cutoff_for_probabilistic_models": 0.5,
+  "note": "The screen's binary decisions are scored as 0/1 forecasts for comparison only. They are not calibrated probabilities.",
+  "models": {
+    "threshold_200c": {
+      "brier_0_1_score": 0.6404494382022472,
+      "true_positive": 32,
+      "true_negative": 0,
+      "false_positive": 57,
+      "false_negative": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.0
+    },
+    "coupled_ode": {
+      "brier_0_1_score": 0.2295547542178798,
+      "true_positive": 11,
+      "true_negative": 46,
+      "false_positive": 11,
+      "false_negative": 21,
+      "sensitivity": 0.34375,
+      "specificity": 0.8070175438596491
+    },
+    "logistic_regression": {
+      "brier_0_1_score": 0.20449987106237671,
+      "true_positive": 14,
+      "true_negative": 51,
+      "false_positive": 6,
+      "false_negative": 18,
+      "sensitivity": 0.4375,
+      "specificity": 0.8947368421052632
+    },
+    "training_fold_fire_rate": {
+      "brier_0_1_score": 0.2320249110494155,
+      "true_positive": 0,
+      "true_negative": 57,
+      "false_positive": 0,
+      "false_negative": 32,
+      "sensitivity": 0.0,
+      "specificity": 1.0
+    }
+  }
+}
