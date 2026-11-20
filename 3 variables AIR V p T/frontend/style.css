@@ -193,3 +193,12 @@ td.small { color: var(--muted); font-size: 13px; }
 #threshold-line .grid { stroke: var(--line); stroke-dasharray: 2 4; }
 #threshold-line .axis { stroke: var(--line); }
 .metric-value .small { font-size: 16px; font-weight: 600; color: var(--muted); }
+
+/* ODE2 additions and Bayesian data support */
+:root { --bayes: #7a4fc4; --table9: #8a5a00; }
+@media (prefers-color-scheme: dark) { :root { --bayes: #b08ef0; --table9: #f3c96b; } }
+.bayes-metric .metric-value { color: var(--bayes); }
+.swatch.table9 { width: 10px; height: 10px; border: 1.8px solid var(--table9); background: transparent; }
+.swatch.support-ok { width: 40px; height: 10px; background: linear-gradient(90deg, #eef2f7, #7b93c4); }
+.swatch.support-sparse { width: 40px; height: 10px; background: linear-gradient(90deg, #e8a33d, #c0392b); }
+.swatch.tested-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }

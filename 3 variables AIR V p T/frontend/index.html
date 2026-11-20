@@ -10,7 +10,7 @@
   <header>
     <div>
       <h1>JP-4 ignition probability</h1>
-      <p class="subtitle">Logistic regression and Semenov ODE model: JP-4, stream leak, location 5, high-realism rig</p>
+      <p class="subtitle">Logistic regression, ODE2 heating and induction model, and Bayesian data support: JP-4, stream leak, location 5, high-realism rig</p>
     </div>
     <span id="source-badge" class="badge">Loading model…</span>
   </header>
@@ -43,17 +43,22 @@
 
       <div class="metrics">
         <div class="card metric">
-          <span class="metric-label">Logistic regression: chance of ignition at this surface temperature</span>
+          <span class="metric-label">Logistic regression: chance of ignition given the Appendix A data</span>
           <span id="probability" class="metric-value">–</span>
-          <span class="metric-note">Point estimate only. This model gives no uncertainty interval.</span>
+          <span class="metric-note">Point estimate. The Bayesian card gives an interval for the same kind of model.</span>
+        </div>
+        <div class="card metric bayes-metric">
+          <span class="metric-label">Bayesian logistic regression: chance with 95% credible interval</span>
+          <span id="bayes-probability" class="metric-value">–</span>
+          <span id="bayes-interval" class="metric-note"></span>
         </div>
         <div class="card metric ode-metric">
-          <span class="metric-label">ODE model: chance of ignition at this surface temperature</span>
+          <span class="metric-label">ODE2 model: chance of ignition at this surface temperature</span>
           <span id="ode-probability" class="metric-value">–</span>
-          <span class="metric-note">Point estimate only. Spread comes from the fitted trial-to-trial scatter.</span>
+          <span id="ode-residence" class="metric-note">Spread comes from the fitted trial-to-trial scatter.</span>
         </div>
         <div class="card metric ode-metric">
-          <span class="metric-label">ODE model: MHSIT (50% chance) at these air conditions</span>
+          <span class="metric-label">ODE2 model: MHSIT (50% chance) at these air conditions</span>
           <span id="ode-mhsit" class="metric-value">–</span>
           <span id="ode-margin" class="metric-note"></span>
         </div>
@@ -63,13 +68,13 @@
         <h2>Surface temperature for a given chance of ignition</h2>
         <table>
           <thead>
-            <tr><th>Chance of ignition</th><th>Logistic regression</th><th>ODE model</th></tr>
+            <tr><th>Chance of ignition</th><th>Logistic regression</th><th>ODE2 model</th></tr>
           </thead>
           <tbody id="threshold-rows"></tbody>
         </table>
         <p class="note">Read off each model's fitted curve at these conditions. These are point estimates with no lower bound.
           "Extrapolated" means the temperature lies outside the tested surface temperatures. The logistic regression was not
-          designed to estimate MHSIT. The ODE model's 50% value is its MHSIT.</p>
+          designed to estimate MHSIT. The ODE2 model's 50% value is its MHSIT.</p>
       </div>
 
       <div class="card">
@@ -77,7 +82,7 @@
         <svg id="chart" viewBox="0 0 640 340" role="img" aria-label="Chance of ignition against surface temperature"></svg>
         <div class="legend" id="curve-legend">
           <span><i class="swatch curve"></i>Logistic regression, your conditions</span>
-          <span><i class="swatch ode-dash"></i>ODE model, your conditions</span>
+          <span><i class="swatch ode-dash"></i>ODE2 model, your conditions</span>
           <span><i class="swatch shade"></i>Outside tested surface temperatures</span>
         </div>
         <p class="note">Thin lines: the logistic regression at the same pressure and air temperature at the three velocities Zu
@@ -88,16 +93,36 @@
         <h2>Ignition threshold line: air velocity against surface temperature</h2>
         <svg id="threshold-line" viewBox="0 0 640 360" role="img" aria-label="MHSIT threshold line against air velocity with the operating point"></svg>
         <div class="legend">
-          <span><i class="swatch ode-line"></i>ODE model MHSIT (50% chance)</span>
-          <span><i class="swatch ode-band"></i>ODE model 10% to 90% chance</span>
+          <span><i class="swatch ode-line"></i>ODE2 model MHSIT (50% chance)</span>
+          <span><i class="swatch ode-band"></i>ODE2 model 10% to 90% chance</span>
           <span><i class="swatch logistic-line"></i>Logistic regression 50% chance</span>
+          <span><i class="swatch table9"></i>Report Table 9 MHSIT (14.4 psia, 120 °F, not used in any fit)</span>
           <span><i class="swatch fire"></i>Tested injection: fire</span>
           <span><i class="swatch nofire"></i>Tested injection: no fire</span>
           <span><i class="swatch star"></i>Your operating point</span>
         </div>
         <p class="note">Lines are drawn at your air pressure and air temperature, across the tested velocities. An operating point
-          above the solid line is more likely than not to ignite according to the ODE model. Dots are the tested injections at
-          their own pressure and air temperature, so compare them with the lines only loosely.</p>
+          above the solid line is more likely than not to ignite according to the ODE2 model. Dots are the tested injections at
+          their own pressure and air temperature, so compare them with the lines only loosely. Table 9 squares are the report's
+          step-down MHSITs at nominal 14.4 psia and 120 °F, so they line up with the curves only at those conditions.</p>
+      </div>
+
+      <div class="card">
+        <h2>Data support: where the tests are sparse</h2>
+        <div class="dashboard-grid">
+          <svg id="support-pressure" viewBox="0 0 420 320" role="img" aria-label="Bayesian posterior uncertainty over velocity and pressure"></svg>
+          <svg id="support-air" viewBox="0 0 420 320" role="img" aria-label="Bayesian posterior uncertainty over velocity and air temperature"></svg>
+        </div>
+        <div class="legend">
+          <span><i class="swatch support-ok"></i>Supported: uncertainty no larger than at <span id="support-percentile">95</span>% of tested injections</span>
+          <span><i class="swatch support-sparse"></i>Sparse: more uncertain than that</span>
+          <span><i class="swatch tested-dot"></i>Tested injection</span>
+          <span><i class="swatch star"></i>Your operating point</span>
+        </div>
+        <p class="note">Colour is the Bayesian logistic regression's posterior standard deviation of the log-odds of ignition,
+          with the other two inputs held at your values. It depends only on where the tests were run, not on whether they
+          ignited, so darker means less data nearby. This is a linear model's view of the data: it grows with distance from
+          the centre of the tests, but it cannot see a gap in the middle of the tested region.</p>
       </div>
 
       <div class="card">
@@ -107,12 +132,11 @@
           <svg id="conditions-air" viewBox="0 0 420 320" role="img" aria-label="Tested velocity and air temperature against your operating point"></svg>
         </div>
         <div class="legend">
-          <span><i class="swatch ramp"></i>Predicted chance at your surface temperature: 0% to 100%</span>
+          <span><i class="swatch ramp"></i>Logistic regression chance at your surface temperature: 0% to 100%</span>
           <span><i class="swatch star"></i>Your operating point</span>
         </div>
         <p class="note">Each dot is one tested injection's air conditions, labelled by test series: two views of the same points
-          (Zu's 3D plot, flattened). Colour is the model's prediction, not an observed frequency. A point far from every dot in
-          either view is a combination that was never tested.</p>
+          (Zu's 3D plot, flattened). Colour is the model's prediction, not an observed frequency.</p>
       </div>
 
       <div class="dashboard-grid">
@@ -121,7 +145,7 @@
           <svg id="calibration" viewBox="0 0 420 320" role="img" aria-label="Leave-one-series-out calibration"></svg>
           <div class="legend">
             <span><i class="swatch cal-logistic"></i>Logistic regression</span>
-            <span><i class="swatch cal-ode"></i>ODE model</span>
+            <span><i class="swatch cal-ode"></i>ODE2 model</span>
           </div>
           <p class="note">Each test series was left out in turn and predicted by a model fitted to the other five. Dots near the
             diagonal mean the predicted chances match how often the held-out tests ignited. Numbers are injections per bin.</p>
@@ -131,12 +155,13 @@
           <h2>Validation by test series</h2>
           <table>
             <thead>
-              <tr><th>Held out</th><th>Injections</th><th>Fires</th><th>Brier, logistic</th><th>Brier, surface only</th><th>Brier, ODE</th></tr>
+              <tr><th>Held out</th><th>Injections</th><th>Fires</th><th>Brier, logistic</th><th>Brier, surface only</th><th>Brier, ODE2</th><th>Brier, constant</th></tr>
             </thead>
             <tbody id="fold-rows"></tbody>
           </table>
-          <p class="note">Brier score is the mean squared error of the predicted chance. Lower is better. Both models were refitted
-            without the held-out series each time.</p>
+          <p class="note">Brier score is the mean squared error of the predicted chance. Lower is better. Every model was refitted
+            without the held-out series each time. "Constant" predicts the training fire rate for everything: a model that
+            cannot beat it has learned nothing that transfers to the held-out series.</p>
         </div>
       </div>
 

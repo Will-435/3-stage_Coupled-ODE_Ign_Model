@@ -1,17 +1,20 @@
 """
-Back end for the front end of Zu's JP-4 logistic regression (train.py in the folder above).
+Back end for the JP-4 ignition dashboard. Three engines, all fitted to the same 78 Appendix A injections
+(selected_trials.csv: JP-4, stream, location 5, high-realism rig):
 
-It fits the model in memory with train.py's own fit function and selected_trials.csv, so no model.joblib is
-needed, then answers POST /api/predict with the ignition probability, the surface temperatures at which the
-probability is 50%, 10%, 1% and 0.1%, and the probability curve against surface temperature. Like predict.py,
-it withholds a prediction when any input lies outside the range seen in training. For the dashboard it also sends
-the curves at Zu's three reference velocities, every tested trial's probability at the chosen surface temperature
-(the view in plot_three_variables.py) and the leave-one-series-out calibration (the view in plot_results.py).
+1. Logistic regression (Zu's train.py). The ignition probability given the Appendix A data. Fitted in memory with
+   train.py's own functions, so no model.joblib is needed.
+2. ODE2 model (ODE2/ode2_model.py). Will's heating ODE combined with Zu's induction ODE, with a residence-time limit
+   and a probit probability layer, fitted by maximum a posteriori. It replaces the old Semenov model. The fit takes
+   about half a minute, so it is cached in ode2_fit.json next to this file and refitted only when selected_trials.csv
+   or ode2_model.py changes.
+3. Bayesian logistic regression (ODE/bayesian_logistic.py, the engine from Sam's jp8_bayesian_simple.py). Its
+   posterior standard deviation of the log-odds is sent as a scalar field over the air conditions, to show where the
+   data are sparse, along with a 95% credible interval at the operating point.
 
-It also fits the Semenov ODE model (ODE Model/fit_semenov_parameters.py) to the same 78 trials and returns its
-ignition probability, its MHSIT threshold line against air velocity, and its own leave-one-series-out scores, so
-the two models can be compared on the same tests. The ODE fit takes about a minute, so the result is cached in
-ode_fit.json next to this file and refitted only when selected_trials.csv or the fitting script changes.
+Abstention: as in predict.py, nothing is predicted when any input lies outside the range seen in training. The
+data-support field is still returned, so the page can show why. Inside the ranges, the Bayesian field adds a warning
+(not a refusal) when the operating point is less well supported than 95% of the tested injections.
 
 Run from this folder:  python server.py   then open http://127.0.0.1:8766
 Needs numpy, pandas, scipy, scikit-learn and matplotlib (the folder's requirements.txt).
@@ -20,7 +23,6 @@ Needs numpy, pandas, scipy, scikit-learn and matplotlib (the folder's requiremen
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import argparse
-import hashlib
 import json
 import math
 import sys
@@ -31,12 +33,14 @@ from scipy.special import logit
 from scipy.stats import norm
 
 HERE = Path(__file__).resolve().parent
-ODE_DIR = HERE.parent.parent / "ODE Model"
+PROJECT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
-sys.path.insert(0, str(ODE_DIR))
+sys.path.insert(0, str(PROJECT / "ODE2"))
+sys.path.insert(0, str(PROJECT / "ODE"))
 
 import train  # noqa: E402  (Zu's train.py)
-import fit_semenov_parameters as ode  # noqa: E402  (the Semenov ODE fit)
+import ode2_model as ode2  # noqa: E402  (Will's dT/dt + Zu's dI/dt)
+from bayesian_logistic import BayesianLogistic  # noqa: E402  (Sam's Bayesian engine)
 
 
 DEFAULT_PORT = 8766
@@ -55,12 +59,18 @@ README_EXAMPLE = {"pressure_kPa": 99.0, "velocity_ms": 0.61, "air_temp_C": 50.0,
 REFERENCE_VELOCITIES_MS = (0.0, 0.61, 2.4)
 CALIBRATION_BINS = 5
 
-# Semenov ODE model
-KPA_PER_PSI = 6.894757
+# ODE2 model
+FUEL = "JP-4"
 ZERO_C_IN_K = 273.15
-ODE_CACHE = HERE / "ode_fit.json"
-ODE_CACHE_VERSION = 1
+ODE_CACHE = HERE / "ode2_fit.json"
 THRESHOLD_LINE_POINTS = 60
+
+# Bayesian data-support field: the same two flat views as the tested-conditions panels.
+SUPPORT_PERCENTILE = 95
+SUPPORT_VELOCITY = (0.0, 3.7)
+SUPPORT_FIELDS = [{"key": "pressure_kPa", "feature": "air_pressure_kPa_abs", "domain": (30.0, 145.0)},
+                  {"key": "air_temp_C", "feature": "air_temperature_C", "domain": (10.0, 320.0)}]
+SUPPORT_GRID = (41, 31)
 
 
 def clean_number(value) -> float | None:
@@ -79,13 +89,13 @@ def clean_number(value) -> float | None:
 
 def load_model() -> dict:
     """
-    Fits the model exactly as train.py does and records the training ranges and validation scores.
+    Fits the three engines and records the training ranges and validation scores.
 
     INPUTS:
         * none
 
     OUTPUTS:
-        * dict with the fitted pipeline, raw-unit coefficients, ranges and metadata
+        * dict with the fitted models, raw-unit coefficients, ranges and metadata
     """
     frame = pd.read_csv(train.ROOT / "selected_trials.csv")
     model, metrics, held_out = train.evaluate(frame, train.FULL)
@@ -99,7 +109,8 @@ def load_model() -> dict:
               "brier_surface_only": surface_folds[fold["held_out_series"]]} for fold in metrics["folds"]]
     ode_state = load_ode(frame)
     for fold in folds:
-        fold["brier_ode"] = ode_state["folds"][fold["series"]]
+        fold["brier_ode"] = ode_state["folds"][fold["series"]]["brier"]
+        fold["brier_constant"] = ode_state["folds"][fold["series"]]["brier_constant"]
     trials = [{"series": row.series_id, "pressure_kPa": row.air_pressure_kPa_abs, "velocity_ms": row.air_velocity_m_s,
                "air_temp_C": row.air_temperature_C, "surface_temp_C": row.duct_temperature_C, "ignition": int(row.ignition)}
               for row in frame.itertuples()]
@@ -108,9 +119,10 @@ def load_model() -> dict:
             "trial_features": frame[train.FULL].to_numpy(dtype = float), "trials": trials, "folds": folds,
             "calibration": calibration_bins(held_out, frame["ignition"].to_numpy()),
             "ode": ode_state,
+            "bayes": load_bayes(frame),
             "meta": {"n_trials": len(frame), "n_fires": int(frame["ignition"].sum()), "n_series": int(frame["series_id"].nunique()),
                      "brier": metrics["brier"], "brier_surface_only": surface_metrics["brier"],
-                     "penalty_C": float(classifier.C)}}
+                     "brier_constant": ode_state["brier_constant"], "penalty_C": float(classifier.C)}}
 
 
 def calibration_bins(predicted: np.ndarray, observed: np.ndarray) -> list:
@@ -135,107 +147,50 @@ def calibration_bins(predicted: np.ndarray, observed: np.ndarray) -> list:
     return bins
 
 
-def ode_arrays(frame: pd.DataFrame) -> dict:
-    """
-    The trial columns in the units the ODE fit uses (K, m/s, psia).
-
-    INPUTS:
-        * frame: rows of selected_trials.csv
-
-    OUTPUTS:
-        * dict of numpy arrays T_s, U, T_a, P, y
-    """
-    return {"T_s": frame["duct_temperature_C"].to_numpy(dtype = float) + ZERO_C_IN_K,
-            "U": frame["air_velocity_m_s"].to_numpy(dtype = float),
-            "T_a": frame["air_temperature_C"].to_numpy(dtype = float) + ZERO_C_IN_K,
-            "P": frame["air_pressure_kPa_abs"].to_numpy(dtype = float) / KPA_PER_PSI,
-            "y": frame["ignition"].to_numpy(dtype = int)}
-
-
-def ode_fingerprint() -> str:
-    """
-    Hash of the trial file and the fitting script, so the cache is refitted when either changes.
-
-    INPUTS:
-        * none
-
-    OUTPUTS:
-        * hex string
-    """
-    digest = hashlib.sha256()
-    digest.update((train.ROOT / "selected_trials.csv").read_bytes())
-    digest.update((ODE_DIR / "fit_semenov_parameters.py").read_bytes())
-    digest.update(str(ODE_CACHE_VERSION).encode())
-    return digest.hexdigest()
-
-
-def fit_ode(frame: pd.DataFrame) -> dict:
-    """
-    Fits the Semenov model to all trials (activation energy profiled, as in fit_semenov_parameters.py), then
-    refits it with each test series held out in turn, exactly like train.evaluate does for the logistic model.
-
-    INPUTS:
-        * frame: rows of selected_trials.csv
-
-    OUTPUTS:
-        * JSON-ready dict with the optimiser vector, E, the profile and the held-out predictions
-    """
-    arrays = ode_arrays(frame)
-    fit_m = bool(np.ptp(arrays["P"]) > ode.P_RANGE_TO_FIT_M)
-    result, E, profile = ode.fit_group(arrays, fit_m)
-    held_out = np.empty(len(frame))
-    for series in sorted(frame["series_id"].unique()):
-        mask = (frame["series_id"] == series).to_numpy()
-        fold_result, fold_E, _ = ode.fit_group(ode_arrays(frame[~mask]), fit_m)
-        held_out[mask] = ode.predict_physics(fold_result.x, fold_E, ode_arrays(frame[mask]), fit_m)
-    return {"theta": result.x.tolist(), "E": float(E), "fit_m": fit_m, "neg_log_likelihood": float(result.fun),
-            "profile": profile.tolist(), "held_out": held_out.tolist()}
-
-
 def load_ode(frame: pd.DataFrame) -> dict:
     """
-    Loads the cached ODE fit if it matches the current data and script, otherwise fits and caches it.
+    Loads the cached ODE2 fit if it matches the current data and script, otherwise fits, validates and caches it.
 
     INPUTS:
         * frame: rows of selected_trials.csv
 
     OUTPUTS:
-        * dict with the fitted parameters, validation scores and calibration
+        * dict with the fitted parameters, kinetics, validation scores and calibration
     """
-    fingerprint = ode_fingerprint()
-    cached = None
-    if ODE_CACHE.exists():
-        try:
-            cached = json.loads(ODE_CACHE.read_text())
-        except ValueError:
-            cached = None
-    if cached is None or cached.get("fingerprint") != fingerprint:
-        print("Fitting the Semenov ODE model (about a minute, cached afterwards)...", flush = True)
-        cached = fit_ode(frame)
-        cached["fingerprint"] = fingerprint
-        ODE_CACHE.write_text(json.dumps(cached))
-
-    theta = np.array(cached["theta"])
-    params = ode.unpack(theta, cached["fit_m"])
-    held_out = np.array(cached["held_out"])
+    fitted = ode2.load_or_fit(frame, train.ROOT / "selected_trials.csv", FUEL, ODE_CACHE)
+    held_out = np.array(fitted["held_out"])
     observed = frame["ignition"].to_numpy(dtype = int)
-    folds = {}
-    for series in sorted(frame["series_id"].unique()):
-        mask = (frame["series_id"] == series).to_numpy()
-        folds[series] = float(np.mean((held_out[mask] - observed[mask]) ** 2))
-    low, high, unconstrained = ode.profile_interval(np.array(cached["profile"]))
-    return {"params": params, "E": cached["E"], "fit_m": cached["fit_m"],
-            "brier": float(np.mean((held_out - observed) ** 2)), "folds": folds,
-            "calibration": calibration_bins(held_out, observed),
-            "summary": {"E_over_R_K": cached["E"] / ode.R_GAS, "E_over_R_95pct": [low, high],
-                        "E_unconstrained": bool(unconstrained), "g_K": params["g"], "r_ref": params["r_ref"],
-                        "n_velocity": params["n"], "m_pressure": params["m"], "sigma_K": params["sigma"],
-                        "pressure_exponent_fitted": cached["fit_m"]}}
+    params = fitted["params"]
+    kin = ode2.kinetics(FUEL)
+    return {"params": params, "kinetics": kin, "brier": fitted["brier"], "brier_constant": fitted["brier_constant"],
+            "folds": fitted["folds"], "calibration": calibration_bins(held_out, observed),
+            "summary": {"k1_per_s": params["k1"], "k2_ref_per_s": params["k2_ref"], "m_velocity": params["m_velocity"],
+                        "u0_m_s": params["u0"], "sigma_K": params["sigma"], "L_eff_m": fitted["L_eff_m"],
+                        "E_kcal_mol": kin["E_kcal_mol"], "f_ms_atm2": kin["f_ms_atm2"], "n_pressure": kin["n"],
+                        "on_bound": fitted["on_bound"], "fuel": FUEL},
+            "table9": fitted["table9"]}
+
+
+def load_bayes(frame: pd.DataFrame) -> dict:
+    """
+    Fits the Bayesian logistic regression and records how well supported each tested injection is.
+
+    INPUTS:
+        * frame: rows of selected_trials.csv
+
+    OUTPUTS:
+        * dict with the model and the support threshold (sd of log-odds)
+    """
+    x = frame[train.FULL].to_numpy(dtype = float)
+    model = BayesianLogistic().fit(x, frame["ignition"].to_numpy(dtype = float))
+    trained_sd = model.logit_mean_sd(x)[1]
+    return {"model": model, "sd_threshold": float(np.percentile(trained_sd, SUPPORT_PERCENTILE)),
+            "sd_max_tested": float(trained_sd.max()), "prior_sd": model.prior_sd}
 
 
 def ode_threshold_C(state: dict, velocity_ms, pressure_kPa: float, air_temp_C: float) -> np.ndarray:
     """
-    MHSIT (50% ignition) from the ODE model, in degrees C. Infinite where the model never ignites.
+    ODE2 MHSIT (50% ignition) in degrees C. Infinite where the model never ignites below 2500 K.
 
     INPUTS:
         * state: output of load_model
@@ -248,15 +203,15 @@ def ode_threshold_C(state: dict, velocity_ms, pressure_kPa: float, air_temp_C: f
     """
     velocity = np.atleast_1d(np.asarray(velocity_ms, dtype = float))
     air_temp_K = np.full_like(velocity, air_temp_C + ZERO_C_IN_K)
-    pressure_psia = np.full_like(velocity, pressure_kPa / KPA_PER_PSI)
+    pressure = np.full_like(velocity, pressure_kPa)
     ode_state = state["ode"]
-    return ode.threshold(ode_state["params"], ode_state["E"], velocity, air_temp_K, pressure_psia) - ZERO_C_IN_K
+    return ode2.threshold(air_temp_K, velocity, pressure, ode_state["params"], ode_state["kinetics"]) - ZERO_C_IN_K
 
 
 def predict_ode(state: dict, values: dict, grid: np.ndarray) -> dict:
     """
-    ODE model outputs for one set of conditions: probability, MHSIT, temperatures at each chance of ignition,
-    the probability curve, and the threshold line against air velocity (with the logistic 50% line beside it).
+    ODE2 outputs for one set of conditions: probability, MHSIT, temperatures at each chance of ignition, the
+    probability curve, and the threshold line against air velocity (with the logistic 50% line beside it).
 
     INPUTS:
         * state: output of load_model
@@ -288,6 +243,7 @@ def predict_ode(state: dict, values: dict, grid: np.ndarray) -> dict:
 
     return {"probability": clean_number(norm.cdf((values["duct_temperature_C"] - mhsit) / sigma)),
             "mhsit_C": clean_number(mhsit),
+            "residence_s": clean_number(ode2.residence_time(values["air_velocity_m_s"], state["ode"]["params"])),
             "thresholds": thresholds,
             "curve_probability": norm.cdf((grid - mhsit) / sigma).tolist(),
             "threshold_line": {"velocity_ms": velocities.tolist(),
@@ -295,6 +251,44 @@ def predict_ode(state: dict, values: dict, grid: np.ndarray) -> dict:
                                "t10_C": [clean_number(v) for v in line_50 - z90 * sigma],
                                "t90_C": [clean_number(v) for v in line_50 + z90 * sigma],
                                "logistic_t50_C": [clean_number(v) for v in logistic_50]}}
+
+
+def predict_bayes(state: dict, values: dict, withheld: bool) -> dict:
+    """
+    Bayesian logistic regression at the operating point, plus the data-support field over two air-condition views.
+
+    INPUTS:
+        * state: output of load_model
+        * values: parsed inputs
+        * withheld: True when the abstention rule applies (the probability is then not reported)
+
+    OUTPUTS:
+        * JSON-ready dict
+    """
+    bayes = state["bayes"]
+    model = bayes["model"]
+    point = np.array([[values[feature] for feature in train.FULL]])
+    estimate = model.probability(point)
+    sd_point = float(estimate["sd_logit"][0])
+    result = {"sd_logit": sd_point, "sd_threshold": bayes["sd_threshold"],
+              "support": "sparse" if sd_point > bayes["sd_threshold"] else "supported"}
+    if not withheld:
+        result.update({"probability": float(estimate["median"][0]),
+                       "interval": [float(estimate["lower"][0]), float(estimate["upper"][0])]})
+
+    velocities = np.linspace(*SUPPORT_VELOCITY, SUPPORT_GRID[0])
+    fields = []
+    for field in SUPPORT_FIELDS:
+        levels = np.linspace(*field["domain"], SUPPORT_GRID[1])
+        v_grid, y_grid = np.meshgrid(velocities, levels)
+        points = np.repeat(point, v_grid.size, axis = 0)
+        points[:, train.FULL.index("air_velocity_m_s")] = v_grid.ravel()
+        points[:, train.FULL.index(field["feature"])] = y_grid.ravel()
+        sd = model.logit_mean_sd(points)[1].reshape(v_grid.shape)
+        fields.append({"key": field["key"], "velocity_ms": velocities.tolist(), "levels": levels.tolist(),
+                       "sd_logit": sd.tolist()})
+    result["fields"] = fields
+    return result
 
 
 def parse_inputs(body: dict) -> dict:
@@ -320,7 +314,7 @@ def parse_inputs(body: dict) -> dict:
 
 def predict(state: dict, body: dict) -> dict:
     """
-    Probability, thresholds and curve for one set of conditions.
+    Probabilities, thresholds, curves and the data-support field for one set of conditions.
 
     INPUTS:
         * state: output of load_model
@@ -333,7 +327,8 @@ def predict(state: dict, body: dict) -> dict:
     outside = [f"{INPUT_LABELS[feature]} {values[feature]:g} is outside the tested {state['lower'][feature]:.4g} to {state['upper'][feature]:.4g}"
                for feature in train.FULL if not state["lower"][feature] <= values[feature] <= state["upper"][feature]]
     result = {"inputs": values, "withheld": bool(outside), "reasons": outside,
-              "tested_surface_C": [state["lower"]["duct_temperature_C"], state["upper"]["duct_temperature_C"]]}
+              "tested_surface_C": [state["lower"]["duct_temperature_C"], state["upper"]["duct_temperature_C"]],
+              "bayes": predict_bayes(state, values, bool(outside))}
 
     # Each tested trial's air conditions at the engineer's surface temperature, as in Zu's plot_three_variables.py.
     surface = values["duct_temperature_C"]
@@ -382,18 +377,21 @@ def describe(state: dict) -> dict:
         * JSON-ready dict
     """
     ranges = {INPUT_NAMES[feature]: [state["lower"][feature], state["upper"][feature]] for feature in train.FULL}
+    summary = {key: (clean_number(value) if isinstance(value, float) else value) for key, value in state["ode"]["summary"].items()}
     return {"defaults": README_EXAMPLE, "ranges": ranges, "meta": state["meta"],
             "coefficients": {feature: clean_number(value) for feature, value in state["raw_coefficients"].items()},
             "trials": state["trials"], "folds": state["folds"], "calibration": state["calibration"],
             "reference_velocities": list(REFERENCE_VELOCITIES_MS),
-            "ode": {"brier": state["ode"]["brier"], "calibration": state["ode"]["calibration"],
-                    "summary": {key: (clean_number(value) if isinstance(value, float) else value)
-                                for key, value in state["ode"]["summary"].items()}}}
+            "ode": {"brier": state["ode"]["brier"], "brier_constant": state["ode"]["brier_constant"],
+                    "calibration": state["ode"]["calibration"], "summary": summary, "table9": state["ode"]["table9"]},
+            "bayes": {"sd_threshold": state["bayes"]["sd_threshold"], "sd_max_tested": state["bayes"]["sd_max_tested"],
+                      "prior_sd": state["bayes"]["prior_sd"], "percentile": SUPPORT_PERCENTILE,
+                      "velocity_domain": list(SUPPORT_VELOCITY)}}
 
 
 def make_handler(state: dict):
     """
-    Request handler class bound to the fitted model.
+    Request handler class bound to the fitted models.
 
     INPUTS:
         * state: output of load_model
@@ -449,12 +447,12 @@ def main() -> None:
     """
     Command line entry point.
     """
-    parser = argparse.ArgumentParser(description = "Serve the front end for the JP-4 logistic regression.")
+    parser = argparse.ArgumentParser(description = "Serve the JP-4 ignition dashboard.")
     parser.add_argument("--port", type = int, default = DEFAULT_PORT)
     arguments = parser.parse_args()
     state = load_model()
     server = ThreadingHTTPServer((HOST, arguments.port), make_handler(state))
-    print(f"Logistic regression front end on http://{HOST}:{arguments.port}", flush = True)
+    print(f"Ignition dashboard on http://{HOST}:{arguments.port}", flush = True)
     server.serve_forever()
 
 

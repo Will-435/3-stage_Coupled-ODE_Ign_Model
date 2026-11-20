@@ -1,5 +1,5 @@
-// Dashboard for the logistic regression back end (server.py). It only collects inputs, calls the API and draws
-// the answer; every number comes from the back end.
+// Dashboard for the ignition back end (server.py): logistic regression, ODE2 and Bayesian data support. It only collects inputs, calls the API and draws
+// the answer. Every number comes from the back end.
 
 const form = document.getElementById("inputs");
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -113,18 +113,91 @@ async function loadMeta() {
     item.innerHTML = `<i class="swatch ref-${index}"></i>${velocity} m/s`;
     legend.appendChild(item);
   });
+  document.getElementById("support-percentile").textContent = meta.bayes.percentile;
   showFolds();
   drawCalibration();
 }
 
 function odeNote() {
   const ode = meta.ode.summary;
-  const [low, high] = ode.E_over_R_95pct;
-  return `ODE model: Semenov thermal-runaway parcel model (ODE Model/fit_semenov_parameters.py) fitted to the same ` +
-    `injections by maximum likelihood, treating the fuel as a gas. Effective E/R = ${Math.round(ode.E_over_R_K)} K ` +
-    `(data allow ${Math.round(low)} to ${Math.round(high)} K), velocity exponent ${ode.n_velocity.toFixed(2)}, ` +
-    `pressure exponent ${ode.m_pressure.toFixed(2)}, trial-to-trial scatter ${ode.sigma_K.toFixed(0)} K. ` +
-    `Leave-one-series-out Brier score ${meta.ode.brier.toFixed(3)}.`;
+  const bound = ode.on_bound.length ? ` Parameters on a fitting limit: ${ode.on_bound.join(", ")}.` : "";
+  return `ODE2 model (ODE2/ode2_model.py): Will's heating equation dT/dt = k1(Ts − T) − k2(v)(T − Ta) and Zu's induction ` +
+    `equation dI/dt = (p/p0)^${ode.n_pressure} exp(−E/RT)/f, with ignition when I reaches 1 within the residence time ` +
+    `L/√(v² + u0²), L = ${ode.L_eff_m.toFixed(3)} m. ${ode.fuel} kinetics fixed from the report's Table C-1 ` +
+    `(E = ${ode.E_kcal_mol} kcal/mol, f = ${ode.f_ms_atm2} ms·atm²). Fitted to the same injections: k1 = ${ode.k1_per_s.toFixed(2)} /s, ` +
+    `k2 at 1 m/s = ${ode.k2_ref_per_s.toFixed(2)} /s, velocity exponent ${ode.m_velocity.toFixed(2)}, ` +
+    `u0 = ${ode.u0_m_s.toFixed(2)} m/s, trial-to-trial scatter ${ode.sigma_K.toFixed(0)} K.${bound} ` +
+    `Leave-one-series-out Brier score ${meta.ode.brier.toFixed(3)}, against ${meta.ode.brier_constant.toFixed(3)} for a ` +
+    `constant fire rate. Bayesian logistic regression (ODE/bayesian_logistic.py, Sam's engine): prior sd ${meta.bayes.prior_sd} ` +
+    `on each standardised coefficient, Laplace posterior.`;
+}
+
+const SUPPORT_LOW = "#eef2f7";
+const SUPPORT_MID = "#7b93c4";
+const SUPPORT_HIGH = "#c0392b";
+
+function mixColour(start, end, fraction) {
+  const [a, b] = [hexToRgb(start), hexToRgb(end)];
+  const t = Math.min(Math.max(fraction, 0), 1);
+  return `rgb(${a.map((channel, index) => Math.round(channel + (b[index] - channel) * t)).join(",")})`;
+}
+
+// Supported cells run from light to blue up to the threshold, sparse cells from orange to red beyond it.
+function supportColour(sd, threshold, top) {
+  if (sd <= threshold) return mixColour(SUPPORT_LOW, SUPPORT_MID, sd / threshold);
+  return mixColour("#e8a33d", SUPPORT_HIGH, (sd - threshold) / Math.max(top - threshold, 1e-9));
+}
+
+function drawSupport(result) {
+  const bayes = result.bayes;
+  const allSd = bayes.fields.flatMap((field) => field.sd_logit.flat());
+  const top = Math.max(...allSd, bayes.sd_threshold * 1.01);
+  bayes.fields.forEach((field) => {
+    const projection = PROJECTIONS.find((item) => item.key === field.key);
+    const svg = document.getElementById(field.key === "pressure_kPa" ? "support-pressure" : "support-air");
+    svg.innerHTML = "";
+    const scale = scales(PANEL, CONDITIONS_X, projection.domain);
+    const v = field.velocity_ms;
+    const levels = field.levels;
+    const halfX = (v[1] - v[0]) / 2;
+    const halfY = (levels[1] - levels[0]) / 2;
+    field.sd_logit.forEach((row, j) => row.forEach((sd, i) => {
+      const x0 = scale.x(v[i] - halfX);
+      const y0 = scale.y(levels[j] + halfY);
+      svgElement("rect", { x: x0, y: y0, width: scale.x(v[i] + halfX) - x0 + 0.5, height: scale.y(levels[j] - halfY) - y0 + 0.5,
+        fill: supportColour(sd, bayes.sd_threshold, top) }, svg);
+    }));
+    for (let tick = projection.start; tick <= projection.domain[1]; tick += projection.step) {
+      svgElement("text", { x: PANEL.left - 6, y: scale.y(tick) + 4, "text-anchor": "end" }, svg).textContent = tick;
+    }
+    for (let tick = 0; tick <= 3.5; tick += 0.5) {
+      svgElement("text", { x: scale.x(tick), y: PANEL.height - PANEL.bottom + 18, "text-anchor": "middle" }, svg).textContent = tick;
+    }
+    axisLabels(svg, PANEL, scale, "Air velocity (m/s)", projection.label);
+    for (const trial of meta.trials) {
+      svgElement("circle", { cx: scale.x(trial.velocity_ms), cy: scale.y(trial[projection.key]), r: 2.6, fill: "var(--ink)", "fill-opacity": 0.8 }, svg);
+    }
+    const clamp = (value, [low, high]) => Math.min(Math.max(value, low), high);
+    const pointX = scale.x(clamp(result.inputs.air_velocity_m_s, CONDITIONS_X));
+    const pointY = scale.y(clamp(result.inputs[projection.input], projection.domain));
+    svgElement("rect", { x: pointX - 6, y: pointY - 6, width: 12, height: 12, fill: "var(--star)", stroke: "#ffffff", "stroke-width": 1.5,
+      transform: `rotate(45 ${pointX} ${pointY})` }, svg);
+  });
+}
+
+function showBayes(result) {
+  const bayes = result.bayes;
+  const value = document.getElementById("bayes-probability");
+  const note = document.getElementById("bayes-interval");
+  const support = `Data support: posterior sd of log-odds ${bayes.sd_logit.toFixed(2)} ` +
+    `(${bayes.support === "sparse" ? "above" : "within"} the ${meta.bayes.percentile}th percentile of tested injections, ${bayes.sd_threshold.toFixed(2)}).`;
+  if (bayes.probability === undefined) {
+    value.textContent = "–";
+    note.textContent = support;
+    return;
+  }
+  value.textContent = formatPercent(bayes.probability);
+  note.textContent = `95% credible interval ${formatPercent(bayes.interval[0])} to ${formatPercent(bayes.interval[1])}. ${support}`;
 }
 
 function formatTemperature(value) {
@@ -144,15 +217,24 @@ function showResult(result) {
   rows.innerHTML = "";
   document.getElementById("chart").innerHTML = "";
   drawConditions(result);
+  drawSupport(result);
+  showBayes(result);
   if (result.withheld) {
     box.className = "card status withheld";
-    box.innerHTML = `Prediction withheld: at least one input is outside the tested range.<ul>${result.reasons.map((reason) => `<li>${reason}</li>`).join("")}</ul>`;
+    box.innerHTML = `Prediction withheld: at least one input is outside the tested range, so no model is extrapolated.` +
+      `<ul>${result.reasons.map((reason) => `<li>${reason}</li>`).join("")}</ul>`;
     document.getElementById("probability").textContent = "–";
     clearOde();
     return;
   }
-  box.className = "card status ok";
-  box.textContent = "Every input is inside its tested range. Ranges alone do not prove this combination was tested: check the tested air conditions below.";
+  if (result.bayes.support === "sparse") {
+    box.className = "card status weak";
+    box.textContent = "Every input is inside its tested range, but this combination is sparsely tested: the Bayesian model is " +
+      `less certain here than at ${meta.bayes.percentile}% of the tested injections. Treat all three estimates with caution.`;
+  } else {
+    box.className = "card status ok";
+    box.textContent = "Every input is inside its tested range and the combination is within the well-supported region of the data.";
+  }
   document.getElementById("probability").textContent = formatPercent(result.probability);
   const cell = (row) => `${formatTemperature(row.temperature_C)}${row.within_tested_surface ? "" : ' <span class="small">extrapolated</span>'}`;
   result.thresholds.forEach((row, index) => {
@@ -169,6 +251,7 @@ function clearOde() {
   document.getElementById("ode-probability").textContent = "–";
   document.getElementById("ode-mhsit").textContent = "–";
   document.getElementById("ode-margin").textContent = "";
+  document.getElementById("ode-residence").textContent = "Spread comes from the fitted trial-to-trial scatter.";
   document.getElementById("threshold-line").innerHTML = "";
 }
 
@@ -181,6 +264,10 @@ function showOde(result) {
     mhsit.textContent = "none";
     margin.textContent = "The fitted model never ignites at these air conditions.";
     return;
+  }
+  if (ode.residence_s !== null) {
+    document.getElementById("ode-residence").textContent =
+      `Residence time next to the duct ${ode.residence_s.toFixed(2)} s. Spread comes from the fitted trial-to-trial scatter.`;
   }
   mhsit.innerHTML = formatTemperature(ode.mhsit_C);
   const difference = result.inputs.duct_temperature_C - ode.mhsit_C;
@@ -241,8 +328,9 @@ function drawThresholdLine(result) {
   const velocities = line.velocity_ms;
   const operating = { x: result.inputs.air_velocity_m_s, y: result.inputs.duct_temperature_C };
 
-  const allY = [...line.t10_C, ...line.t90_C, ...line.logistic_t50_C, ...meta.trials.map((trial) => trial.surface_temp_C), operating.y]
-    .filter((value) => value !== null);
+  const table9 = meta.ode.table9;
+  const allY = [...line.t10_C, ...line.t90_C, ...line.logistic_t50_C, ...meta.trials.map((trial) => trial.surface_temp_C),
+    ...table9.map((row) => row.table9_C), operating.y].filter((value) => value !== null);
   const yLow = Math.floor((Math.min(...allY) - 10) / 25) * 25;
   const yHigh = Math.ceil((Math.max(...allY) + 10) / 25) * 25;
   const xHigh = Math.max(velocities[velocities.length - 1], operating.x) + 0.2;
@@ -284,6 +372,12 @@ function drawThresholdLine(result) {
     } else {
       svgElement("circle", { cx, cy, r: 4, fill: "none", stroke: "var(--muted)", "stroke-width": 1.4 }, svg);
     }
+  }
+
+  for (const row of table9) {
+    if (row.velocity_ms > xHigh) continue;
+    svgElement("rect", { x: scale.x(row.velocity_ms) - 4.5, y: scale.y(row.table9_C) - 4.5, width: 9, height: 9, fill: "none",
+      stroke: "var(--table9)", "stroke-width": 1.8 }, svg);
   }
 
   const pointX = scale.x(operating.x);
@@ -393,7 +487,7 @@ function showFolds() {
   for (const fold of meta.folds) {
     const tr = document.createElement("tr");
     tr.innerHTML = `<td>${fold.series}</td><td>${fold.n}</td><td>${fold.fires}</td><td>${fold.brier.toFixed(3)}</td>
-      <td>${fold.brier_surface_only.toFixed(3)}</td><td>${fold.brier_ode.toFixed(3)}</td>`;
+      <td>${fold.brier_surface_only.toFixed(3)}</td><td>${fold.brier_ode.toFixed(3)}</td><td>${fold.brier_constant.toFixed(3)}</td>`;
     body.appendChild(tr);
   }
 }
