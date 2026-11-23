@@ -1,0 +1,8 @@
+velocity_ft_s,mhsit_F,split
+0,1160,fit
+1,1150,fit
+2,1150,fit
+4,1200,fit
+6,1250,fit
+8,1260,holdout
+11,1220,holdout
