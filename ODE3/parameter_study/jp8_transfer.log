@@ -1,0 +1,4 @@
+G4 JP-8, D9 constants frozen at the JP-4 optimum loglik -116.81 aic 239.6 held 0.3406 missed 32 table9 764.2 MHSIT50 [1402, 1407, 1410, 1413, 1415, 1417, 1420] T_film [1402, 1407, 1410, 1413, 1415, 1417, 1420]
+G5 JP-8, D8 form refitted loglik -47.95 aic 105.9 held 0.212 missed 2 table9 16.4 MHSIT50 [628, 642, 650, 660, 667, 672, 678] T_film [258, 274, 281, 290, 298, 305, 313]
+G6 JP-8, D9 form refitted from grid starts loglik -47.95 aic 115.9 held 0.212 missed 2 table9 16.4 MHSIT50 [628, 642, 650, 660, 667, 672, 678] T_film [192, 192, 192, 192, 192, 192, 192]
+Done in 201 s

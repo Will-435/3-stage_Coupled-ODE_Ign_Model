@@ -1,0 +1,22 @@
+Base fit: {'k_s': 23.2904, 'k_g': 3.8413, 'u0': 2.0, 'sigma': 24.5948}
+  A frozen: 105 evaluations
+  B one at a time, profiled: 105 configurations in 413 s
+  C t_res0,a_res: 81 configurations in 230 s
+  C k_d,t_res0: 81 configurations in 37 s
+  C k_d,k_ad_mult: 99 configurations in 51 s
+  D joint fits: 10 configurations in 434 s
+  E joint profiles: 54 configurations in 263 s
+  F Strasser: 22 fits in 487 s
+  G JP-8 transfer: 4 configurations in 164 s
+key                                      name  k     loglik       aic        bic  brier_held  missed_fires_5pc  table9_rmse_C
+ D0                 Base: k_s, k_g, u0, sigma  4 -31.270837 70.541674  79.968510    0.216891                 3      11.100106
+ D1                                Base + L_g  5 -28.835547 67.671094  79.454638    0.236405                 3      11.882653
+ D2               Base + t_res(U) (t_res0, a)  6 -31.270837 74.541674  88.681927    0.216891                 3      11.100106
+ D3                          Base + k_d, k_ad  6 -31.079175 74.158350  88.298603    0.225054                 3      11.108089
+ D4                Base + t_res(U), k_d, k_ad  8 -31.270837 78.541674  97.395345    0.216850                 3      11.100106
+ D5           Base + L_g, t_res(U), k_d, k_ad  9 -28.835539 75.671078  96.881457    0.236630                 3      11.882654
+ D6 All: base + L_g, t_res(U), k_d, k_ad, D_d 10 -28.835558 77.671116 101.238204    0.236405                 3      11.882645
+ D7              All + duct term q (D = 4 in) 11 -28.760616 79.521232 105.445029    0.229466                 3      11.963907
+ D8      Log t_g(U): k_s, k_g, sigma, t_g0, b  5 -31.477633 72.955267  84.738811    0.185227                 0      17.824849
+ D9     Log t_g(U) + t_res(U), k_d, k_ad, D_d 10 -31.477637 82.955273 106.522361    0.210597                 3      17.824861
+Done in 2095 s. Results in /Users/williambarry/Bristol/Year 3/Mathematical and Data Modelling/ODE3/parameter_study

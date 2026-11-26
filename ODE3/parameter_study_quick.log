@@ -1,0 +1,10 @@
+Base fit: {'k_s': 23.2904, 'k_g': 3.8413, 'u0': 2.0, 'sigma': 24.5948}
+  A frozen: 24 evaluations
+  B one at a time, profiled: 24 configurations in 111 s
+  C t_res0,a_res: 15 configurations in 52 s
+  C k_d,t_res0: 9 configurations in 9 s
+  C k_d,k_ad_mult: 9 configurations in 6 s
+  D joint fits: 10 configurations in 130 s
+  E joint profiles: 24 configurations in 44 s
+/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-yb2kj367', '/mp-5uzcfvf1', '/mp-n9f_9jwo', '/mp-2ibt0530', '/mp-5zd52hzc'}
+  warnings.warn(

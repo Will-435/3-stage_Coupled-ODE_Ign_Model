@@ -1,0 +1,10 @@
+/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-f_pwynjt', '/mp-axh5c621', '/mp-dv2p1n2_', '/mp-poprdck0', '/mp-59zw10fe'}
+  warnings.warn(
+ 3.467, 'a_res': 0.0785, 'k_d': 0.0429, 'k_ad_mult': 0.01} {'k_s': 54.649, 'k_g': 13.569, 'u0': 0.864, 'sigma': 21.109}
+D5 loglik -28.288 aic 74.58 held 0.2149 missed 2 {'L_g': 2.0363, 't_res0': 0.1834, 'a_res': 0.0, 'k_d': 0.729, 'k_ad_mult': 1.1504} {'k_s': 23.538, 'k_g': 8.72, 'u0': 0.347, 'sigma': 19.852}
+D6 loglik -28.206 aic 76.41 held 0.2551 missed 3 {'L_g': 1.8574, 't_res0': 7.5167, 'a_res': 0.0, 'k_d': 0.0178, 'k_ad_mult': 0.6249, 'D_drop': 0.02} {'k_s': 25.87, 'k_g': 9.383, 'u0': 0.338, 'sigma': 19.728}
+D9 loglik -26.005 aic 72.01 held 0.157 missed 1 {'t_g0': 0.5568, 'b_g': 0.4325, 't_res0': 0.4315, 'a_res': 0.0, 'k_d': 0.3085, 'k_ad_mult': 7.2039, 'D_drop': 0.0097} {'k_s': 7.592, 'k_g': 0.335, 'u0': 2.0, 'sigma': 17.633}
+best H2: H2|0.017889|1.0 0.1686 base 0.2169
+folds best {'S088': 0.123, 'S110': 0.114, 'S118': 0.38, 'S120': 0.102, 'S138': 0.333, 'S156': 0.142}
+folds base {'S088': 0.119, 'S110': 0.115, 'S118': 0.503, 'S120': 0.107, 'S138': 0.333, 'S156': 0.226}
+Done in 1545 s
