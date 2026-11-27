@@ -1,75 +1,121 @@
-# Hot-surface ignition dashboard
+# Hot-surface ignition dashboard (JP-8)
 
-One dashboard that brings together:
-- **The Monte Carlo leak rig** (`../monte-carlo-ignition`): its inputs, its physical model (ODE3) and its outputs.
-- **Bayesian uncertainty for the physical model**, using the method of `../mdm3_final_optimisation/bayes_uncertainty.py`, applied to ODE3.
-- **The final-optimisation comparison charts**: boundaries, screening and ignition probability, now with ODE3 as the physical model.
+One dashboard for JP-8. It brings together:
+- **the physical model, ODE3**, with the Monte Carlo leak rig built on it (`../../old models/monte-carlo-ignition`)
+- **the final-optimisation comparison charts** (`../../old models/mdm3_final_optimisation`), with ODE3 in place of its coupled ODE
+- **Bayesian uncertainty for ODE3**, using the method of `bayes_uncertainty.py`
+
+## Data
+
+Everything is fitted to, and scored on, the **Appendix A workbook**:
+
+`data interrogation/Appendix_A_Hot_Surface_Ignition_Data (4)_6786771438545964822.xlsx`
+
+It uses **JP-8 streams at location 5, with the baffle tests excluded, and 15 uninformative test rows left out (27 Nov 2026)**. That is 77 trials:
+- 32 fires and 45 non-fires
+- 8 test dates
+
+The rows left out (`UNINFORMATIVE_ROW_IDS` in `export_dashboard_data.py`) are:
+- the ventilation-air-pressure tests 1556–1558, 1560–1562 and 1586–1588
+- the high-speed trials 1617–1619 of 26 Apr 1988
+- the baffle tests 1785–1787, already excluded
+
+All 12 that were in the stream set are non-fires. The ventilation-air-pressure tests 1559, 1584 and 1585 stay in.
+
+Before 27 Nov the fits used all 89 trials. Those were the rows of ODE3's first JP-8 fit, checked row by row against `jp8_trials_clean.csv`, and the same 89 trials the final-optimisation dashboard used. `--exclude-rows ""` reproduces that set.
 
 ## Run it
 
-Open `index.html` in a browser: double-click it, or from a terminal run the command below. Everything runs locally, offline.
-
 ```bash
-open "/Users/williambarry/Bristol/Year 3/Mathematical and Data Modelling/integrated-dashboard/index.html"
+open "/Users/williambarry/Bristol/Year 3/Mathematical and Data Modelling/final_model/integrated-dashboard/index.html"
 ```
 
-## What is on the page
+Everything runs locally, offline. The inputs on the left drive every section.
 
-1. **Inputs** (left): the rig's test conditions, geometry, leak, droplets and dispersion. They are unchanged from the rig.
-2. **Summary tiles.** "Leak event ignites" now carries its 95% credible interval and a data-support flag.
-3. **Rig outputs**: flow lines, droplet sizes by outcome and the outcomes table. These are unchanged.
-4. **Bayesian uncertainty in the physical model.** A short plain-English explanation and the key numbers:
-   - the rig's leak-event probability
-   - the expected number of igniting droplets
-   - the 50% ignition temperature for a trial at your conditions
-   - data support
-   - sampler checks
-5. **Comparison with the final-optimisation models**, the three charts from that dashboard:
-   - **Where are the boundaries?** The 50% boundaries against air speed: ODE3 and logistic regression, each with a 95% credible band, plus Table 9 (at its nominal conditions), the fixed 200 °C screen and your conditions. A grey region marks air speeds above the fastest trial.
-   - **What does screening miss or flag?** Missed fires and false flags on held-out trials for five policies: the 200 °C screen, ODE3 and logistic regression at a 50% cutoff, and both at the 95% recall target.
-   - **Ignition probability.** Probability against surface temperature at your air conditions: ODE3 and logistic regression, each with a 95% credible band. Trials within 0.35 m/s of your air speed are shown along the top (fires) and bottom (non-fires).
+## What is on the page (top to bottom)
 
-No other charts were added.
+1. **Ignition probability** and **What does screening miss or flag?**
+   - The first is probability against surface temperature at your air conditions, for ODE3 and logistic regression, each with a 95% credible band. Nearby trials are shown as points.
+   - The second shows missed fires and false flags on held-out test dates for five policies: the fixed 200 °C screen, ODE3 and logistic regression at a 50% cutoff, and both at the 95% recall target.
+2. **Comparison with the final-optimisation models: Where are the boundaries?** The 50% boundaries against air speed for ODE3 and logistic regression, each with a band, plus Table 9 (at its nominal conditions), the fixed 200 °C screen and your conditions.
+3. **Bayesian uncertainty in the physical model.** Three panels show the surface temperature at which ODE3 predicts ignition probabilities of 50%, 10% and 1%, against air speed. Each has a median and 95% credible band, and the fixed 200 °C screen for reference. The lower edge of each band is the conservative design temperature. A grey region marks air speeds faster than any trial.
+4. **Monte Carlo leak simulation.**
+   - Summary tiles. The leak-event probability carries its 95% credible interval and a data-support flag.
+   - Flow lines, droplet sizes by outcome, and the outcomes table.
 
 ## The Bayesian model
 
-**ODE3 (the physical model).** It has five parameters: $\log k_s$, $\log k_g$, $\log t_{g,0}$, $\log\sigma$ and $b$. The posterior combines:
-- ODE3's priors: $\log k_s, \log k_g \sim N(0, 3^2)$, with the rest flat inside ODE3's bounds
-- the probit likelihood of every fire/no-fire trial
+**ODE3.** The gas next to the wall is heated by the surface and cooled by the droplet and the ventilation air, $dT/dt = k_s(T_s - T) + k_g(T_L - T) + k_a(T_a - T)$. For sprays, only the air cools it. So the model has six parameters: $\log k_s$, $\log k_g$, $\log k_a$, $\log t_{g,0}$, $\log\sigma$ and $b$. The posterior combines:
+- ODE3's priors: $\log k_s, \log k_g, \log k_a \sim N(0, 3^2)$, and $\ln t_{g,0} \sim N(\ln 1\ \mathrm{s}, 1^2)$, so 0.14 to 7 s is the plausible range for the still-air gas time. The rest are flat inside ODE3's bounds. Without the $t_{g,0}$ prior, the JP-8 fit ran to its 30 s bound. That gave a 16 s gas time and spray predictions at the edge of the posterior
+- the probit likelihood of all 77 trials
 
-It is sampled with adaptive random-walk Metropolis:
-- four chains, started around the fitted peak and spread by the Laplace Gaussian
-- the Laplace (Hessian) covariance as the first proposal shape
-- during burn-in, the proposal re-estimated from the chain and its size tuned towards 23% acceptance
+It is sampled by adaptive random-walk Metropolis:
+- four chains of 60,000 iterations, with the first 20,000 as burn-in
+- the Laplace covariance as the first proposal shape, re-estimated from the chain and tuned to about 23% acceptance
 
-This is `bayes_uncertainty.py`'s method. The checks shown on the page are split R-hat (below 1.05 wanted) and the effective sample size (ESS). 300 thinned draws go to the browser.
+The checks are split R-hat (below 1.05 wanted) and the effective sample size. 300 draws go to the browser.
 
-**Propagation.** Each draw is pushed through the same ODE3 port the rig uses (`js/model.js`), and the 2.5%, 50% and 97.5% points give the band.
-- **For the rig:** 150 draws × 40 droplets that reached the surface, always including the most ignitable one.
-- **For the charts:** ODE3 in its stream form, exactly as fitted to the trials.
+**Where the bands come from.**
+- **Ignition-temperature panels:** for each draw, $T_P = \mathrm{MHSIT} + \sigma\,\Phi^{-1}(P)$, with ODE3 in its stream form at your air temperature and pressure. The median and the 2.5% and 97.5% points across draws give each band.
+- **The rig:** 150 draws × 40 droplets that reached the surface, always including the most ignitable one.
 
-**Logistic regression.** As in `bayes_uncertainty.py`: standardised inputs (pressure, velocity, air temperature, surface temperature), intercept $\sim N(0, 3^2)$, slopes $\sim N(0, 1)$, and a Laplace posterior. Its band is exact for the log-odds.
+**Logistic regression.** As in `bayes_uncertainty.py`: standardised inputs (pressure, velocity, air temperature, surface temperature), intercept $\sim N(0, 3^2)$, slopes $\sim N(0, 1)$, and a Laplace posterior.
 
-**Data support.** This is the width of ODE3's 95% credible band on the 50% ignition temperature at your air conditions. If it is wider than at 95% of the trials' conditions, the point is flagged as sparse. The 3-variables dashboard used the spread of the log-odds instead. That mostly reflects how far the surface temperature is from the threshold, so it can call a point supported even well beyond the tested air speeds.
+**Data support.** This is the width of ODE3's 95% band on the 50% ignition temperature at your air conditions. If it is wider than at 95% of the trials' conditions, the point is flagged as sparse.
 
-**What the bands leave out.** They are parameter uncertainty only. $\sigma$ already covers the trial-to-trial scatter. The droplet flight model is not part of the fit, so its uncertainty is not in the bands.
+**What the bands leave out.** They are parameter uncertainty only. $\sigma$ already covers the trial-to-trial scatter, and the droplet flight model is not part of the fit.
 
 ## The screening comparison
 
-This follows `../mdm3_final_optimisation/evaluate.py`, with ODE3 in place of the coupled ODE:
-- Each test group (JP-4: test series, JP-8: test dates) is left out in turn.
-- ODE3 and logistic regression (scikit-learn, $C = 1$) are refitted on the rest.
-- The 95%-target cutoff is chosen from inner held-out groups inside the training data only.
+This follows `mdm3_final_optimisation/evaluate.py`, with ODE3 in place of the coupled ODE:
+- Each test date is left out in turn.
+- ODE3 and logistic regression (scikit-learn, $C = 1$) are refitted on the other dates.
+- The 95%-target cutoff is chosen from inner held-out dates inside the training data only.
 
-For JP-8 the logistic rows reproduce the final-optimisation results exactly. At the 95% target it detects 29 of 32 fires with 42 false flags. At the 50% cutoff it detects 14, misses 18 and gives 6 false flags.
+The logistic and 200 °C rows reproduce the final-optimisation results exactly.
 
 ## Rebuilding the data
 
+From this folder:
+
 ```bash
-../venv/bin/python export_dashboard_data.py
+../../venv/bin/python export_dashboard_data.py
 ```
 
-This refits everything and writes `js/data.js`. It takes about 6 minutes on 14 cores. If ODE3 is refitted, first rerun `export_params.py` (it writes `js/params.js`), then this.
+This takes about 6 minutes on 14 cores. It reads the workbook and refits everything, then writes:
+- `js/params.js`: ODE3's JP-8 fit and its constants
+- `js/data.js`: the posterior, logistic posterior, Table 9, trials and screening results
+- `test/reference_cases.json`: for the parity test
+
+**Choosing the rows.** By default the rows in `UNINFORMATIVE_ROW_IDS` are left out. `--exclude-rows` replaces that list with a comma-separated list of workbook `row_id`s, and `--exclude-rows ""` keeps every row. `--out-dir` writes the three files to another folder, so the dashboard's own data is left alone. `make_figures.py` takes the same rows and that folder:
+
+```bash
+../../venv/bin/python export_dashboard_data.py --exclude-rows 1556,1557 --out-dir ../data_outputs/without_tests/dashboard_data
+```
+
+```bash
+../../venv/bin/python make_figures.py --data-dir ../data_outputs/without_tests/dashboard_data --exclude-rows 1556,1557 --out ../data_outputs/without_tests
+```
+
+`make_figures.py` stops if the folder's trial count doesn't match the workbook with those rows left out.
+
+## Report figures
+
+`make_figures.py` writes 27 matplotlib figures for the report to `../data_outputs/`, as 300 dpi PNG files. They cover:
+- the physical model
+- the data and the model comparison
+- Bayesian uncertainty, including scalar maps
+- the Monte Carlo rig, including a single-droplet flow line
+
+How they are made:
+- **Charts from ODE3.** These are computed in Python with ODE3 and all 300 posterior draws.
+- **The Monte Carlo figures.** These run the page's own engine through Node (`tools/run_rig.js`), so the droplets match the page.
+
+The inputs are the page's defaults, and can be changed with command-line options. See `../data_outputs/README.md`.
+
+```bash
+../../venv/bin/python make_figures.py
+```
 
 ## Checks
 
@@ -77,25 +123,26 @@ This refits everything and writes `js/data.js`. It takes about 6 minutes on 14 c
 node test/parity.js
 ```
 
-This compares the JavaScript ODE3 with the Python ODE3 on 68 cases (drops, sprays and streams, both fuels). The worst relative difference is $2 \times 10^{-15}$.
+This compares the JavaScript ODE3 with the Python ODE3 on drops, sprays and streams at random conditions.
 
 ## Limits
 
-- The rig's limits still apply; see `../monte-carlo-ignition/README.md`. ODE3 was fitted to streams, and the rig applies it droplet by droplet.
-- The ODE3 posterior is not Gaussian: it has a long, flat direction (the smallest Hessian eigenvalue is about 0.09). Its credible intervals are wide and skewed, and the sampler checks are shown on the page.
-- In the comparisons, the physical model is ODE3, not the final-optimisation coupled ODE. Its numbers therefore differ from that dashboard. The logistic regression and the 200 °C screen are the same.
-- Table 9 is a summary at 120 °F and 14.4 psia, and may share trials with the fit. It is shown only near those conditions.
+- **Extrapolation in the rig.** ODE3 was fitted to 10 s, 2 ml/s streams. The rig applies it droplet by droplet, and its droplet flight model is not validated. See the rig's README.
+- **A skewed posterior.** It has a long, flat direction (smallest Hessian eigenvalue about 0.1), so the bands are wide and skewed.
+- **A different physical model.** It is ODE3, not the final-optimisation coupled ODE, so its numbers differ from that dashboard.
+- **Table 9.** It is a summary at 120 °F and 14.4 psia, and may share trials with the fit. It is shown only near those conditions.
 
 ## Files
 
 | File | Contents |
 |---|---|
 | `index.html`, `css/styles.css` | The dashboard |
-| `js/app.js` | Inputs, rig outputs, Bayesian card and comparison wiring |
-| `js/sim.js` | Monte Carlo flight (from the rig) |
-| `js/model.js` | ODE3 port: drop, spray and stream modes, and any parameter set |
+| `js/app.js` | Inputs, sections and wiring |
+| `js/charts.js` | Probability, screening, boundaries and ignition-temperature charts |
 | `js/bayes.js` | Posterior propagation, logistic bands, data support |
-| `js/charts.js` | The three comparison charts |
-| `js/params.js` | ODE3 fits (from `export_params.py`) |
-| `js/data.js` | Posterior draws, logistic posterior, Table 9, trials, screening results (from `export_dashboard_data.py`) |
+| `js/sim.js` | Monte Carlo flight |
+| `js/model.js` | ODE3 port: drop, spray and stream modes, and any parameter set |
+| `js/params.js`, `js/data.js` | Generated by `export_dashboard_data.py` |
+| `make_figures.py` | Writes the report figures as PNG files to `../data_outputs/` |
+| `tools/run_rig.js` | Runs the page's Monte Carlo engine in Node for `make_figures.py`. `"summary_only": true` leaves out the droplets |
 | `test/parity.js` | JavaScript against Python ODE3 |

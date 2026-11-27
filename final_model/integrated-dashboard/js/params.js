@@ -1,34 +1,36 @@
-// Written by export_params.py from ODE3 (../ODE3/ode3_model.py). Do not edit by hand.
+// Written by export_dashboard_data.py from ODE3. Do not edit by hand.
 (function (root) {
   const PARAMS = {
   "fits": {
-    "JP-4": {
-      "k_s": 3.7236403028061766,
-      "k_g": 0.43607800745885167,
-      "t_g0": 0.8466231325441412,
-      "b_g": 0.188089741874342,
-      "sigma": 26.527985249722693,
-      "source": "ODE3 default fit, JP-4 streams, location 5 (78 trials)",
-      "held_out_brier": 0.18522676938146881,
-      "trials": 78
-    },
     "JP-8": {
-      "k_s": 1.3788250998686045,
-      "k_g": 0.44938024400611914,
-      "t_g0": 2.906050769820036,
-      "b_g": 0.23727361368566044,
-      "sigma": 62.445301185689296,
-      "source": "ODE3 default form fitted to JP-8 streams, location 5 (89 trials)",
-      "held_out_brier": 0.212,
-      "trials": 89
+      "k_s": 4.794376131605449,
+      "k_g": 0.28691763268958576,
+      "k_a": 1.070238465184456,
+      "t_g0": 1.432875055316855,
+      "b_g": 0.22781295434389046,
+      "sigma": 49.34942384727628,
+      "trials": 77,
+      "excluded_row_ids": [
+        1556,
+        1557,
+        1558,
+        1560,
+        1561,
+        1562,
+        1586,
+        1587,
+        1588,
+        1617,
+        1618,
+        1619,
+        1785,
+        1786,
+        1787
+      ],
+      "source": "ODE3 fitted to JP-8 streams at location 5, Appendix A workbook (77 trials, row_ids 1556, 1557, 1558, 1560, 1561, 1562, 1586, 1587, 1588, 1617, 1618, 1619, 1785, 1786, 1787 left out)"
     }
   },
   "kinetics": {
-    "JP-4": {
-      "f_ms_atm2": 1.17e-09,
-      "E_kcal_mol": 43.1,
-      "n_pressure": 2.0
-    },
     "JP-8": {
       "f_ms_atm2": 1.68e-08,
       "E_kcal_mol": 37.8,
@@ -36,13 +38,6 @@
     }
   },
   "fuel": {
-    "JP-4": {
-      "T_b_C": 99.0,
-      "rho_l": 760.0,
-      "c_l": 2060.0,
-      "h_fg": 211000.0,
-      "spray_diameter_m": 4.8e-05
-    },
     "JP-8": {
       "T_b_C": 192.0,
       "rho_l": 810.0,
@@ -135,7 +130,6 @@
   },
   "droplets": {
     "smd_um": {
-      "JP-4": 48.0,
       "JP-8": 54.0
     },
     "rosin_rammler": {

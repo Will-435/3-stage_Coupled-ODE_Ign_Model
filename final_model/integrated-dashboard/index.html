@@ -10,7 +10,7 @@
   <header class="top">
     <div>
       <h1>Hot-Surface Ignition Dashboard</h1>
-      <p class="subtitle">A Monte Carlo leak rig run on the physical model (ODE3), with its Bayesian uncertainty, compared with logistic regression and the fixed 200 °C screen.</p>
+      <p class="subtitle">JP-8 streams at location 5 (Appendix A). The physical model (ODE3) is compared with logistic regression and the fixed 200 °C screen, with its Bayesian uncertainty, then run in a Monte Carlo leak simulation.</p>
     </div>
     <button type="button" id="theme-toggle" class="ghost" aria-label="Switch light or dark theme">Theme</button>
   </header>
@@ -24,12 +24,7 @@
         <label>Air temperature <span class="unit">°C</span><input type="number" name="T_a_C" value="48.9" min="-40" max="300" step="0.1"></label>
         <label>Initial fluid temperature <span class="unit">°C</span><input type="number" name="T_f_C" value="20" min="-40" max="200" step="0.1"></label>
         <label>Hot surface temperature <span class="unit">°C</span><input type="number" name="T_s_C" value="650" min="100" max="1200" step="1"></label>
-        <label>Fuel
-          <select name="fuel">
-            <option value="JP-4" selected>JP-4</option>
-            <option value="JP-8">JP-8</option>
-          </select>
-        </label>
+        <p class="hint">Fuel: JP-8. Models fitted to 77 JP-8 stream trials at location 5 in the Appendix A workbook (15 uninformative test rows left out).</p>
       </fieldset>
 
       <fieldset class="tone-violet">
@@ -50,7 +45,7 @@
             <option value="lognormal">Log-normal (CCPS RELEASE)</option>
           </select>
         </label>
-        <label>Sauter mean diameter <span class="unit">µm</span><input type="number" name="smd_um" value="48" min="1" max="2000" step="1"></label>
+        <label>Sauter mean diameter <span class="unit">µm</span><input type="number" name="smd_um" value="54" min="1" max="2000" step="1"></label>
         <div class="pair" data-show="rosin_rammler">
           <label>a <input type="number" name="rr_a" value="0.4" min="0.01" max="10" step="0.01"></label>
           <label>b <input type="number" name="rr_b" value="2.0" min="1.05" max="10" step="0.05"></label>
@@ -83,6 +78,46 @@
     </form>
 
     <section class="results" aria-label="Results">
+      <div class="two-col">
+        <article class="card compare-c">
+          <div class="card-head">
+            <h2>Ignition probability</h2>
+            <ul class="legend" id="legend-c"></ul>
+          </div>
+          <div id="chart-c" class="chart"></div>
+          <p class="note" id="note-c"></p>
+        </article>
+        <article class="card compare-b">
+          <div class="card-head">
+            <h2>What does screening miss or flag?</h2>
+            <ul class="legend" id="legend-b"></ul>
+          </div>
+          <div id="chart-b" class="chart"></div>
+          <p class="note" id="note-b"></p>
+        </article>
+      </div>
+
+      <h2 class="section-title">Comparison with the final-optimisation models</h2>
+      <article class="card compare-a">
+        <div class="card-head">
+          <h2>Where are the boundaries?</h2>
+          <ul class="legend" id="legend-a"></ul>
+        </div>
+        <div id="chart-a" class="chart wide"></div>
+        <p class="note" id="note-a"></p>
+      </article>
+
+      <h2 class="section-title">Bayesian uncertainty in the physical model</h2>
+      <article class="card bayes">
+        <div class="card-head">
+          <h2>Predicted ignition temperature at different probabilities</h2>
+          <ul class="legend" id="legend-p"></ul>
+        </div>
+        <div id="chart-p" class="chart"></div>
+        <p class="note" id="note-p"></p>
+      </article>
+
+      <h2 class="section-title">Monte Carlo leak simulation</h2>
       <div class="tiles" id="tiles"></div>
 
       <article class="card flow">
@@ -110,53 +145,11 @@
         </article>
       </div>
 
-      <article class="card bayes">
-        <h2>Bayesian uncertainty in the physical model</h2>
-        <div class="bayes-grid">
-          <div class="explain">
-            <p><strong>How it works.</strong> ODE3 has five fitted parameters: the wall-heating and air-cooling rates k<sub>s</sub> and k<sub>g</sub>, the gas time t<sub>g0</sub> and its speed coefficient b, and the trial-to-trial scatter σ. They were fitted to <span id="bayes-trials">the</span> fire/no-fire trials, so they are not known exactly. Bayes' rule combines a weak prior with how likely every trial outcome is under each parameter set. The result, the posterior, is every parameter set the data still allow, weighted by how well it fits.</p>
-            <p>We draw 300 sets from the posterior (MCMC) and run each one through the same physical model as the rig. The middle 95% of their answers is the <strong>95% credible interval</strong>. Near conditions with many trials the sets agree, so the band is narrow. Away from the data they disagree, so the band widens. You can see this in the bands on the charts below. The data-support flag compares the band's width at your conditions with its width at the trials.</p>
-            <p class="small-note">This is uncertainty in the parameters only. σ already covers the trial-to-trial scatter, and the droplet flight is not part of the fit.</p>
-          </div>
-          <dl class="bayes-facts" id="bayes-facts"></dl>
-        </div>
-      </article>
-
-      <h2 class="section-title">Comparison with the final-optimisation models</h2>
-
-      <article class="card compare-a">
-        <div class="card-head">
-          <h2>Where are the boundaries?</h2>
-          <ul class="legend" id="legend-a"></ul>
-        </div>
-        <div id="chart-a" class="chart wide"></div>
-        <p class="note" id="note-a"></p>
-      </article>
-
-      <div class="two-col">
-        <article class="card compare-b">
-          <div class="card-head">
-            <h2>What does screening miss or flag?</h2>
-            <ul class="legend" id="legend-b"></ul>
-          </div>
-          <div id="chart-b" class="chart"></div>
-          <p class="note" id="note-b"></p>
-        </article>
-        <article class="card compare-c">
-          <div class="card-head">
-            <h2>Ignition probability</h2>
-            <ul class="legend" id="legend-c"></ul>
-          </div>
-          <div id="chart-c" class="chart"></div>
-          <p class="note" id="note-c"></p>
-        </article>
-      </div>
-
       <details class="card about">
         <summary>How the rig works, and its limits</summary>
         <div id="about">
           <p><strong>Flight.</strong> Each parcel leaves the leak at the launch speed, at a random angle inside the spray fan, with a diameter drawn from the chosen size distribution. A flat, smooth floor runs level with the base of the hot surface, so nothing passes underneath it. A droplet that lands on the floor slides along it, pushed by the air with no friction, until it reaches the base of the surface. In still air it stops where it lands. Drag (Stokes with the Schiller–Naumann correction) slows it towards the air speed, gravity pulls it down, and a Brownian (Wiener) step moves it randomly every time step. Molecular Brownian motion is far too weak for droplets this size, so the random step uses the air's eddy diffusivity, I × U × ℓ, reduced for heavier droplets by 1/(1 + Stokes number). The droplet heats or cools towards the air temperature (Ranz–Marshall) and is capped at its boiling point.</p>
-          <p><strong>Ignition.</strong> A parcel that reaches the hot face goes to ODE3 (default log1p gas time). If it would evaporate in the hot layer faster than the gas time, it is treated as spray: the gas starts at the air temperature and the induction clock runs from the end of evaporation. Otherwise it lands, must reach its boiling point before air removes it (the film gate), and the gas starts at the boiling point. Its probability of igniting is Φ((T<sub>s</sub> − MHSIT)/σ).</p>
+          <p><strong>Ignition.</strong> A parcel that reaches the hot face goes to ODE3 (default log1p gas time). The gas next to the wall is heated by the surface and cooled by the ventilation air mixing into the hot layer. If the droplet would evaporate in the hot layer faster than the gas time, it is treated as spray: the gas starts at the air temperature, only the air cools it, and the induction clock runs from the end of evaporation. Otherwise it lands, must reach its boiling point before air removes it (the film gate), and the gas starts at the boiling point and is also cooled by the droplet, which stays at its boiling point. Its probability of igniting is Φ((T<sub>s</sub> − MHSIT)/σ).</p>
           <p><strong>Limits.</strong> ODE3 was fitted to 10 s, 2 ml/s streams at Johnson's location 5, so applying it droplet by droplet is an extrapolation. It has no check that the vapour reaches a flammable concentration. Small spray droplets evaporate in milliseconds, much faster than the gas time, so their ignition temperature barely depends on diameter. In this rig, size mainly decides <em>whether</em> a droplet reaches the surface. The eddy diffusivity inputs are modelling choices, not measurements. Sources are in README.md.</p>
         </div>
       </details>

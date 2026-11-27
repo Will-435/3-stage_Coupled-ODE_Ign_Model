@@ -75,7 +75,7 @@ $$
 - **Floor.** A flat, smooth floor at $y = 0$, level with the base of the hot surface, so nothing passes underneath. A parcel that touches it stays on it and slides towards the surface. Its speed relaxes to the air speed by the same drag law, $v_x \leftarrow U + (v_x - U)\,e^{-\Delta t/\tau}$, with no friction (smooth) and no random step (eddies are damped at a wall). It reaches the surface at its base. In still air nothing pushes it, so it stops where it lands.
 - **Outcomes.** A parcel **hits** if it reaches $x$ below height $h$, flying or sliding along the floor. Otherwise it **misses**: it passed over the surface, stopped on the floor (still air), was still airborne after 10 s, or evaporated in flight.
 
-**Ignition: ODE3.** `js/model.js` is a line-by-line port of `../ODE3/ode3_model.py` with its default log1p gas time. Each fuel uses its own ODE3 fit (`js/params.js`, written by `export_params.py`). A parcel that hits takes one of two routes:
+**Ignition: ODE3.** `js/model.js` is a line-by-line port of `../../final_model/ODE3/ode3_model.py` with its default log1p gas time. Each fuel uses its own ODE3 fit (`js/params.js`, written by `export_params.py`). A parcel that hits takes one of two routes:
 - **Spray route.** It would evaporate in the hot layer next to the wall faster than the gas time $t_g$. The gas starts at the air temperature, and Zu's induction clock runs from the end of evaporation to $t_g$. MHSIT $= T_{\mathrm{chem}}$.
 - **Drop route.** Otherwise it lands. It must reach its boiling point before air removes it (the film gate), then the gas starts at the boiling point. MHSIT $= \max(T_{\mathrm{film}}, T_{\mathrm{chem}})$.
 
@@ -88,7 +88,7 @@ Its probability of igniting is $P = \Phi((T_s - \mathrm{MHSIT})/\sigma)$.
 ## Checks
 
 - `node test/parity.js` compares the JavaScript port with ODE3 itself on 48 cases: drops and sprays, both fuels, random conditions. Worst relative difference: $2 \times 10^{-15}$.
-- `../venv/bin/python export_params.py` refreshes `js/params.js` and the reference cases whenever ODE3 is refitted.
+- `../../venv/bin/python export_params.py` refreshes `js/params.js` and the reference cases whenever ODE3 is refitted.
 
 ## Limits
 
@@ -98,7 +98,7 @@ Its probability of igniting is $P = \Phi((T_s - \mathrm{MHSIT})/\sigma)$.
 - **Dispersion inputs are assumed.** The turbulence intensity and eddy length are modelling choices, not measurements. The ventilation is uniform, with no wake behind or around the surface. The rig is 2D.
 - **The floor is idealised.** Sliding drops are pushed at the full air speed with no friction, which is an upper bound. Real drops sit in the floor's slower boundary layer and may wet the floor and spread.
 - **Unvalidated.** The flight model has not been compared with measured trajectories. Johnson's Table 11 deceleration (6–8 cm in about 2 ms) is the only check: the rig shows similar behaviour.
-- **Scrutiny checklist.** The checks in `../ODE3/SCRUTINY_CHECKLIST.md` (whether the log1p gas time is genuinely better) apply here too.
+- **Scrutiny checklist.** The checks in `../../final_model/ODE3/SCRUTINY_CHECKLIST.md` (whether the log1p gas time is genuinely better) apply here too.
 
 ## Files
 

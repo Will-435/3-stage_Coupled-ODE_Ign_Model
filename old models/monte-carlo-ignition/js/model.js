@@ -1,4 +1,4 @@
-// ODE3 ignition model, ported from ../ODE3/ode3_model.py (default log1p gas time).
+// ODE3 ignition model, ported from ../../final_model/ODE3/ode3_model.py (default log1p gas time).
 //
 // For one droplet that reaches the hot surface, this gives its minimum hot-surface ignition temperature (MHSIT) and
 // its probability of igniting, P = Phi((T_s - MHSIT) / sigma). Two routes, as in ODE3:

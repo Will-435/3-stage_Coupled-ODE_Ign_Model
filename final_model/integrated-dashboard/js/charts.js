@@ -214,5 +214,67 @@
     });
   }
 
-  root.MCICharts = { boundaryChart, screeningChart, probabilityChart };
+  // ---------------------------------------------------------------- Bayesian: ignition temperature at P = 50%, 10%, 1%
+
+  function ignitionLinesChart(container, data) {
+    const { lines, maxTestedU } = data;
+    const v = lines.velocities;
+    const W = Math.max(600, container.clientWidth), H = 330;
+    const left = 56, gap = 26, top = 30, bottom = H - 46, rightEdge = W - 12;
+    const panelW = (rightEdge - left - 2 * gap) / 3;
+    const allT = [200, ...lines.lines.flatMap(l => [...l.lo, ...l.hi])].filter(Number.isFinite);
+    const yLo = 0, yHi = Math.ceil((Math.max(...allT) + 40) / 200) * 200;
+    const Y = linear(yLo, yHi, bottom, top);
+    const uTop = v[v.length - 1];
+    const parts = [`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Surface temperature for ignition probabilities of 50%, 10% and 1%, against air speed">`];
+    // shared y axis labels on the left
+    parts.push('<g class="axis">');
+    for (const t of niceTicks(yLo, yHi, 6)) {
+      parts.push(`<text x="${left - 7}" y="${Y(t) + 4}" text-anchor="end">${fmt(t, 0)}</text>`);
+    }
+    parts.push(`<text transform="translate(14 ${(top + bottom) / 2}) rotate(-90)" text-anchor="middle" class="axis-title">Surface temperature (°C)</text>`);
+    parts.push('</g>');
+    const panels = [];
+    lines.lines.forEach((line, k) => {
+      const x0 = left + k * (panelW + gap), x1 = x0 + panelW;
+      const X = linear(0, uTop, x0, x1);
+      panels.push({ x0, x1, X, line });
+      parts.push(`<text x="${x0}" y="${top - 12}" class="panel-title">Surface temperature for P = ${fmt(100 * line.p, 0)}%</text>`);
+      if (maxTestedU < uTop) {
+        parts.push(`<rect x="${X(maxTestedU)}" y="${top}" width="${x1 - X(maxTestedU)}" height="${bottom - top}" class="beyond"></rect>`);
+      }
+      parts.push('<g class="axis">');
+      for (const t of niceTicks(yLo, yHi, 6)) { parts.push(`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}"></line>`); }
+      for (const t of niceTicks(0, uTop, 4)) {
+        parts.push(`<line x1="${X(t)}" x2="${X(t)}" y1="${top}" y2="${bottom}"></line>`);
+        parts.push(`<text x="${X(t)}" y="${bottom + 16}" text-anchor="middle">${fmt(t, 1)}</text>`);
+      }
+      parts.push(`<text x="${(x0 + x1) / 2}" y="${bottom + 34}" text-anchor="middle" class="axis-title">Air velocity (m/s)</text>`);
+      parts.push('</g>');
+      parts.push(`<line x1="${x0}" x2="${x1}" y1="${Y(200)}" y2="${Y(200)}" stroke="${css('--muted-line')}" stroke-width="1.6" stroke-dasharray="6 4"></line>`);
+      if (k === 0) { parts.push(`<text x="${x0 + 6}" y="${Y(200) - 6}" class="marker-label">Fixed 200 °C screen</text>`); }
+      parts.push(`<path d="${bandPath(v, line.lo, v, line.hi, X, Y)}" fill="${css('--ode')}" opacity="0.22"></path>`);
+      parts.push(`<path d="${linePath(v, line.med, X, Y)}" fill="none" stroke="${css('--ode')}" stroke-width="2.6"></path>`);
+      parts.push(`<line class="cursor" data-panel="${k}" x1="0" x2="0" y1="${top}" y2="${bottom}" visibility="hidden"></line>`);
+    });
+    parts.push(`<rect class="hover-area" x="${left}" y="${top}" width="${rightEdge - left}" height="${bottom - top}" fill="transparent"></rect></svg>`);
+    container.innerHTML = parts.join('') + '<div class="tooltip" hidden></div>';
+    attachTip(container, 'svg', (event, rect) => {
+      const vx = (event.clientX - rect.left) * W / rect.width;
+      const panel = panels.find(pn => vx >= pn.x0 && vx <= pn.x1);
+      container.querySelectorAll('.cursor').forEach(c => c.setAttribute('visibility', 'hidden'));
+      if (!panel) { return null; }
+      const query = (vx - panel.x0) / (panel.x1 - panel.x0) * uTop;
+      let i = 0;
+      for (let k = 1; k < v.length; k++) { if (Math.abs(v[k] - query) < Math.abs(v[i] - query)) { i = k; } }
+      const cursor = container.querySelector(`.cursor[data-panel="${panels.indexOf(panel)}"]`);
+      cursor.setAttribute('x1', panel.X(v[i])); cursor.setAttribute('x2', panel.X(v[i])); cursor.setAttribute('visibility', 'visible');
+      const l = panel.line;
+      return `<div class="tip-title">P = ${fmt(100 * l.p, 0)}%</div>` + row('Air velocity', `${fmt(v[i], 2)} m/s`) +
+        row('Median', `${fmt(l.med[i], 0)} °C`) + row('95% band', `${fmt(l.lo[i], 0)}–${fmt(l.hi[i], 0)} °C`) +
+        (v[i] > maxTestedU ? row('Data', 'beyond the tested air speeds') : '');
+    });
+  }
+
+  root.MCICharts = { boundaryChart, screeningChart, probabilityChart, ignitionLinesChart };
 })(typeof window !== 'undefined' ? window : globalThis);

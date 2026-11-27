@@ -1,5 +1,7 @@
 # ODE3 parameter study (25–26 Nov 2026)
 
+**Model form.** This study used ODE3's air-only gas stage, $dT/dt = k_s(T_s - T) + k_g(T_a - T)$. Since 27 Nov the default gas stage is heated by the surface and cooled by both the droplet and the air (`README.md`). The study scripts pin `gas_cooling = "air"`, so they still reproduce the results below.
+
 Which of ODE3's fixed constants can the fire/no-fire data tune, what are their best values, and does tuning them improve accuracy on trials the fit has not seen? This covers the heated path length $L_g$, the fuel residence time $t_{\mathrm{res}}(U)$, the drop's wall-heating rate $k_d$, its air-cooling rate $k_{ad}$, the drop diameter $D_d$ and the duct diameter term $(D/D_{\mathrm{ref}})^{-q}$. Each was varied one at a time, in pairs and all together.
 
 Data: JP-4 streams at location 5 (78 trials, 27 fires, six test series), from Johnson, Roth and Moussa (1988). Checks on JP-8 streams at location 5 (89 trials, 32 fires, eight test dates) and on the Strasser et al. (1971) smooth cylinders (52 thresholds, 1 to 4 in).
@@ -165,34 +167,34 @@ The open checks on whether the log1p gas time is genuinely better are in `SCRUTI
 
 ## 10. Reproduce
 
-From `ODE3/` with the project venv:
+From `final_model/ODE3/` with the project venv:
 
 ```bash
-../venv/bin/python parameter_study.py
+../../venv/bin/python parameter_study.py
 ```
 
 ```bash
-../venv/bin/python parameter_study_refine.py
+../../venv/bin/python parameter_study_refine.py
 ```
 
 ```bash
-../venv/bin/python parameter_study_check.py
+../../venv/bin/python parameter_study_check.py
 ```
 
 ```bash
-../venv/bin/python parameter_study_profiles.py D9
+../../venv/bin/python parameter_study_profiles.py D9
 ```
 
 ```bash
-../venv/bin/python parameter_study_jp8.py
+../../venv/bin/python parameter_study_jp8.py
 ```
 
 ```bash
-../venv/bin/python parameter_study_floor.py
+../../venv/bin/python parameter_study_floor.py
 ```
 
 ```bash
-../venv/bin/python plot_parameter_study.py
+../../venv/bin/python plot_parameter_study.py
 ```
 
 The first takes about 35 minutes on 14 cores. The floor scan takes about 40 minutes (`--lean`, log1p form only, about 10). The others take 5–25 minutes each. `--quick` on the first is a 5-minute smoke test.

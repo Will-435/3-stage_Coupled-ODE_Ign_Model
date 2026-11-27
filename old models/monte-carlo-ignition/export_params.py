@@ -1,7 +1,8 @@
 """
 Export ODE3's fitted parameters and constants for the Monte Carlo rig, plus reference thresholds for the parity test.
 
-The rig runs in the browser (JavaScript), but its ignition model is ODE3 (../ODE3/ode3_model.py). This script:
+The rig runs in the browser (JavaScript), but its ignition model is ODE3 (../../final_model/ODE3/ode3_model.py).
+This script:
     * reads ODE3's cached JP-4 fit (refitting if stale) and fits JP-8 streams at location 5, both with ODE3's default
       log1p gas time,
     * writes js/params.js with those parameters, the report's kinetics and fuel properties, ODE3's constants and the
@@ -10,7 +11,7 @@ The rig runs in the browser (JavaScript), but its ignition model is ODE3 (../ODE
       the JavaScript port.
 
 Run from this folder with the project venv (about 2 minutes the first time, while ODE3 refits):
-    ../venv/bin/python export_params.py
+    ../../venv/bin/python export_params.py
 """
 
 import json
@@ -21,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ODE3_DIR = HERE.parent / "ODE3"
+ODE3_DIR = HERE.parent.parent / "final_model" / "ODE3"
 sys.path.insert(0, str(ODE3_DIR))
 import ode3_model as ode3  # noqa: E402
 import parameter_study as study  # noqa: E402

@@ -44,7 +44,7 @@
     const data = new FormData(form);
     const num = name => Number(data.get(name));
     return {
-      fuel: data.get('fuel'), U: num('U'), p_kPa: num('p_kPa'), T_a_C: num('T_a_C'), T_f_C: num('T_f_C'),
+      fuel: 'JP-8', U: num('U'), p_kPa: num('p_kPa'), T_a_C: num('T_a_C'), T_f_C: num('T_f_C'),
       T_s_C: num('T_s_C'), L: num('L'), h: num('h'), y_leak: num('y_leak'),
       launch_speed: num('launch_speed'), half_angle_deg: num('half_angle_deg'), distribution: data.get('distribution'),
       smd_um: num('smd_um'), rr_a: num('rr_a'), rr_b: num('rr_b'), G: num('G'),
@@ -100,8 +100,9 @@
     if (lastBayes) { renderBayes(lastBayes); renderComparisons(lastBayes); }
     const fit = result.fit;
     document.getElementById('model-note').textContent =
-      `ODE3 ${result.cfg.fuel} fit: k_s = ${fmt(fit.k_s, 2)} 1/s, k_g = ${fmt(fit.k_g, 3)} 1/s, t_g0 = ${fmt(fit.t_g0, 2)} s, ` +
-      `b = ${fmt(fit.b_g, 3)}, σ = ${fmt(fit.sigma, 1)} K (${fit.source}, held-out Brier ${fmt(fit.held_out_brier, 3)}).`;
+      `ODE3 ${result.cfg.fuel} fit: k_s = ${fmt(fit.k_s, 2)} 1/s (surface heating), k_g = ${fmt(fit.k_g, 3)} 1/s ` +
+      `(droplet cooling), k_a = ${fmt(fit.k_a, 3)} 1/s (air cooling), t_g0 = ${fmt(fit.t_g0, 2)} s, ` +
+      `b = ${fmt(fit.b_g, 3)}, σ = ${fmt(fit.sigma, 1)} K (${fit.source}).`;
   }
 
   function renderTiles(result) {
@@ -540,6 +541,7 @@
       support: bayes.support(cfg.fuel, cond),
       sweep: bayes.probabilitySweep(cfg.fuel, cond, temps),
       bounds: bayes.boundary(cfg.fuel, cond, velocities, 120),
+      pLines: bayes.ignitionLines(cfg.fuel, cond, velocities, [0.5, 0.1, 0.01], 150),
       table9: fuelData.table9,
       table9Valid: Math.abs(cfg.T_a_C - 48.9) <= 3 && Math.abs(cfg.p_kPa - 99.3) <= 2,
       near,
@@ -547,27 +549,16 @@
   }
 
   function renderBayes(b) {
-    const fuelData = DATA[b.cfg.fuel];
-    const d = fuelData.posterior.diagnostics;
+    const d = DATA[b.cfg.fuel].posterior.diagnostics;
     const worstRhat = Math.max(...Object.values(d.rhat));
-    const minEss = Math.min(...Object.values(d.ess));
-    const trials = fuelData.trials.fire.length, fires = fuelData.trials.fire.reduce((a, c) => a + c, 0);
-    document.getElementById('bayes-trials').textContent = `${trials} ${b.cfg.fuel} (${fires} fires)`;
-    const facts = [
-      ['Leak event ignites (the rig)', `${pct(lastResult.pEvent)}`,
-        `Fitted value. 95% credible ${pct(b.interval.pEvent.lo)}–${pct(b.interval.pEvent.hi)}, median ${pct(b.interval.pEvent.med)} · ${b.interval.draws} draws × ${b.interval.sampled} landed droplets`],
-      ['Droplets expected to ignite', fmt(lastResult.expectedIgnitions, 0),
-        `95% credible ${fmt(b.interval.expected.lo, 0)}–${fmt(b.interval.expected.hi, 0)}, median ${fmt(b.interval.expected.med, 0)}, of ${lastResult.hits.toLocaleString()} that landed`],
-      ['50% ignition temperature for a trial here', `${fmt(b.sweep.mhsitMap, 0)} °C`,
-        `95% credible ${fmt(b.sweep.mhsit.lo, 0)}–${fmt(b.sweep.mhsit.hi, 0)} °C, median ${fmt(b.sweep.mhsit.med, 0)} °C (stream, as fitted)`],
-      ['Data support at your conditions',
-        `<span class="badge ${b.support.sparse ? 'sparse' : 'supported'}">${b.support.sparse ? 'Sparse data' : 'Supported'}</span>`,
-        `95% band on the 50% ignition temperature is ${fmt(b.support.width, 0)} K wide here, against up to ${fmt(b.support.threshold, 0)} K at 95% of the trials`],
-      ['Sampler', `${d.chains} chains`,
-        `${(d.iterations - d.burn_in).toLocaleString()} kept each · worst R-hat ${fmt(worstRhat, 3)} · smallest ESS ${fmt(minEss, 0)}`],
-    ];
-    document.getElementById('bayes-facts').innerHTML = facts.map(([k, v, sub]) =>
-      `<div><dt>${k}</dt><dd>${v}<small>${sub}</small></dd></div>`).join('');
+    document.getElementById('legend-p').innerHTML = legendItems([
+      { kind: 'band', color: '--ode', label: 'ODE3 median and 95% band' },
+      { kind: 'dotted', color: '--muted-line', label: 'Fixed 200 °C screen' }]);
+    charts.ignitionLinesChart(document.getElementById('chart-p'), { lines: b.pLines, maxTestedU: b.maxTestedU });
+    document.getElementById('note-p').textContent =
+      `From ${DATA[b.cfg.fuel].posterior.draws.length} parameter sets drawn from ODE3's posterior (MCMC, ${d.chains} chains, worst R-hat ` +
+      `${fmt(worstRhat, 3)}), at your air temperature and pressure. The lower edge of each band is the conservative design ` +
+      'temperature. Grey: faster than any trial, where the bands widen.';
   }
 
   function legendItems(items) {
@@ -612,7 +603,7 @@
     charts.screeningChart(document.getElementById('chart-b'), screening);
     const kind = screening.group_kind, one = kind === 'test dates' ? 'date' : 'series';
     document.getElementById('note-b').textContent =
-      `${cfg.fuel}: ${screening.trials} trials, ${screening.fires} fires, ${screening.groups} ${kind}. Each ${one} is left out in turn ` +
+      `${cfg.fuel} streams at location 5 from the Appendix A workbook: ${screening.trials} trials, ${screening.fires} fires, ${screening.groups} ${kind}. Each ${one} is left out in turn ` +
       `and the models are refitted on the rest. The 95% target sets the cutoff inside the training ${kind} only. Held-out Brier: ` +
       `ODE3 ${fmt(screening.held_out_brier.ode, 3)}, logistic ${fmt(screening.held_out_brier.logistic, 3)}, ` +
       `200 °C screen ${fmt(screening.held_out_brier.fixed_200c, 3)} (lower is better).`;
@@ -638,9 +629,6 @@
   });
   form.elements.distribution.addEventListener('change', showDistributionFields);
   form.elements.smd_um.addEventListener('input', () => { smdEdited = true; });
-  form.elements.fuel.addEventListener('change', () => {
-    if (!smdEdited) { form.elements.smd_um.value = P.droplets.smd_um[form.elements.fuel.value]; }
-  });
   canvas.addEventListener('mousemove', onHover);
   canvas.addEventListener('mouseleave', () => {
     tip.hidden = true;

@@ -26,7 +26,7 @@ Parts
                                  frozen.
 
 Run from this folder with the project venv (about 30 min on 14 cores; --quick runs a 2 to 3 minute smoke test):
-    ../venv/bin/python parameter_study.py
+    ../../venv/bin/python parameter_study.py
 Writes parameter_study/results.json, CSV tables and figures (made by plot_parameter_study.py).
 """
 
@@ -52,7 +52,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ode3_model as ode3  # noqa: E402
 
-PROJECT = HERE.parent
+# The study was run before the droplet-and-air gas cooling became ODE3's default (27 Nov 2026), so every study
+# script (they all import this module) keeps the air-only gas cooling it was run with.
+ode3.DEFAULT_SCENARIO["gas_cooling"] = "air"
+
+PROJECT = HERE.parent.parent            # repository root (this file is in final_model/ODE3)
 JP8_CSV = PROJECT / "jp8_two_completed_tests" / "jp8_trials_clean.csv"
 STRASSER_DIR = PROJECT / "mdFiles" / "smooth_duct_data"
 OUT_DIR = HERE / "parameter_study"

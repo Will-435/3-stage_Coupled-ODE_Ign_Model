@@ -1,0 +1,171 @@
+{
+ "model": "ODE3",
+ "fuel": "JP-8",
+ "written": "2026-11-27",
+ "data": {
+  "workbook": "data interrogation/Appendix_A_Hot_Surface_Ignition_Data (4)_6786771438545964822.xlsx",
+  "rows": "JP-8 streams at location 5, baffle tests excluded",
+  "excluded_row_ids": [
+   1556,
+   1557,
+   1558,
+   1560,
+   1561,
+   1562,
+   1586,
+   1587,
+   1588,
+   1617,
+   1618,
+   1619,
+   1785,
+   1786,
+   1787
+  ],
+  "trials": 77,
+  "fires": 32,
+  "test_dates": 8
+ },
+ "scenario": {
+  "mode": "stream",
+  "fuel_temperature_C": 20.0,
+  "flight_time_s": 0.0,
+  "film_onset_C": null,
+  "drop_diameter_m": 0.003,
+  "film_coefficient": 440.0,
+  "k_d": null,
+  "k_ad_multiplier": 1.0,
+  "t_res0_s": null,
+  "t_res_log_coef": null,
+  "t_res_U_ref": 0.3048,
+  "drop_path_m": 0.03,
+  "spray_diameter_m": null,
+  "gas_path_m": 0.5715,
+  "t_g_form": "log",
+  "t_g0_s": null,
+  "t_g_log_coef": null,
+  "duct_diameter_m": null,
+  "diameter_exponent": 2.1,
+  "gas_start": "film",
+  "gas_cooling": "droplet_and_air"
+ },
+ "names": [
+  "log_k_s",
+  "log_k_g",
+  "log_t_g0",
+  "log_sigma",
+  "b_g",
+  "log_k_a"
+ ],
+ "theta": [
+  1.567443591759126,
+  -1.2485600985261491,
+  0.3596829540585353,
+  3.898926090984111,
+  0.22781295434389046,
+  0.06788148830154628
+ ],
+ "params": {
+  "k_s": 4.794376131605449,
+  "k_g": 0.28691763268958576,
+  "k_a": 1.070238465184456,
+  "t_g0": 1.432875055316855,
+  "b_g": 0.22781295434389046,
+  "sigma": 49.34942384727628
+ },
+ "priors": {
+  "log_k_s, log_k_g, log_k_a": "N(0, 3^2)",
+  "log_t_g0": "N(ln 1.0 s, 1.0^2)",
+  "others": "flat inside the bounds"
+ },
+ "neg_log_posterior": 38.3890526810463,
+ "held_out_brier_by_test_date": {
+  "ode": 0.2359321085307037,
+  "logistic": 0.23032128084111692,
+  "fixed_200c": 0.5844155844155844
+ },
+ "posterior_95": {
+  "log_k_s": [
+   0.36804726008929345,
+   6.145970402442065
+  ],
+  "log_k_g": [
+   -6.029013730294976,
+   3.3838520380238757
+  ],
+  "log_t_g0": [
+   -1.6892811581145968,
+   1.8309228989447905
+  ],
+  "log_sigma": [
+   3.611825446729531,
+   4.899564852935348
+  ],
+  "b_g": [
+   0.0328080829632269,
+   4.024450301961189
+  ],
+  "log_k_a": [
+   -3.8918661052112884,
+   4.249073565857565
+  ]
+ },
+ "mcmc": {
+  "rhat": {
+   "log_k_s": 1.0028433082287864,
+   "log_k_g": 1.008232916007541,
+   "log_t_g0": 1.0021526148336313,
+   "log_sigma": 1.0062353059263534,
+   "b_g": 1.0113877065016383,
+   "log_k_a": 1.0084061766670194
+  },
+  "ess": {
+   "log_k_s": 878.4823707757574,
+   "log_k_g": 478.9261016129237,
+   "log_t_g0": 814.0259573200533,
+   "log_sigma": 833.2465428741666,
+   "b_g": 760.5541280359778,
+   "log_k_a": 269.98711396764605
+  },
+  "chains": 4,
+  "iterations": 60000,
+  "burn_in": 20000
+ },
+ "table9": [
+  {
+   "velocity_ms": 0.0,
+   "table9_C": 626.6666666666666,
+   "model_C": 614.0118209370736
+  },
+  {
+   "velocity_ms": 0.3048,
+   "table9_C": 621.1111111111111,
+   "model_C": 623.1674075725072
+  },
+  {
+   "velocity_ms": 0.6096,
+   "table9_C": 621.1111111111111,
+   "model_C": 628.3464551277356
+  },
+  {
+   "velocity_ms": 1.2192,
+   "table9_C": 648.8888888888889,
+   "model_C": 634.7527081040427
+  },
+  {
+   "velocity_ms": 1.8288000000000002,
+   "table9_C": 676.6666666666666,
+   "model_C": 638.9242398079235
+  },
+  {
+   "velocity_ms": 2.4384,
+   "table9_C": 682.2222222222222,
+   "model_C": 642.0239225399517
+  },
+  {
+   "velocity_ms": 3.3528000000000002,
+   "table9_C": 660.0,
+   "model_C": 645.5614229646102
+  }
+ ]
+}

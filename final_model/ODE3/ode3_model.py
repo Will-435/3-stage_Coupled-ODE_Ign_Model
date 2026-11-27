@@ -10,7 +10,10 @@ Stream or single drop (Sections 4.2 to 4.6)
     Stage 1, on duct (C = 1):  dT_d/dt = k_d (T_s - T_d) + k_ad(U) (T_a - T_d),       until T_d reaches T_L
     Gate:                      the film must form before the fuel leaves the duct:  t_L - t_c < t_res(U)
     Fuel residence:            t_res(U) = t_res0 / (1 + a ln(1 + U / U_ref))   (log1p form, as in the GAMM brief)
-    Stage 2, gas:              dT/dt = k_s (T_s - T) + k_g (T_a - T),                  T = T_L when the film forms
+    Stage 2, gas:              dT/dt = k_s (T_s - T) + k_g (T_L - T) + k_a (T_a - T),  T = T_L when the film forms
+                               heated by the surface, cooled by the droplet (held at its film temperature T_L) and by
+                               the ventilation air mixing into the hot layer (default since 27 Nov 2026). With
+                               gas_cooling = "air" the old form dT/dt = k_s (T_s - T) + k_g (T_a - T) is used.
     Clock:                     dI/dt = (p / p0)^n exp(-E / (R T)) / f,                 I = 0 when the film forms
     Failure:                   gate open and I reaches 1 within the gas time t_g(U)
     Gas time (default):        t_g(U) = t_g0 / (1 + b ln(1 + U / U_ref))      log1p form, default since 26 Nov 2026
@@ -20,7 +23,8 @@ Spray (Section 4.7)
 -------------------
     The droplets evaporate in the hot layer next to the duct in t_evap (d^2-law). The gas starts at T_a when the air
     enters the layer, and the clock runs from t_evap to t_g. This generalises the report's Table 11 criterion
-    (t_evap + t_chem) / t_transit <= 1.
+    (t_evap + t_chem) / t_transit <= 1. Once the droplets have evaporated there is no liquid left, so the gas is
+    heated by the surface and cooled only by the air: dT/dt = k_s (T_s - T) + k_a (T_a - T).
 
 Threshold and probability
 -------------------------
@@ -30,8 +34,14 @@ Threshold and probability
 
 What is fitted
 --------------
-Default (log1p gas time): log k_s, log k_g, log t_g0, log sigma and b. With t_g_form = "hypot": log k_s, log k_g,
-log u0 and log sigma. Maximum a posteriori on fire/no-fire outcomes, with ODE2's weak priors on k_s, k_g (and u0).
+Default (log1p gas time, droplet and air cooling): log k_s, log k_g, log t_g0, log sigma, b and log k_a. With
+gas_cooling = "air": the first five only. With t_g_form = "hypot" (air cooling only): log k_s, log k_g, log u0 and
+log sigma. Maximum a posteriori on fire/no-fire outcomes, with ODE2's weak priors on k_s, k_g (and u0), the same
+N(0, 3^2) prior on log k_a and, by default, ln t_g0 ~ N(ln 1 s, 1^2) (27 Nov 2026, see STARTS_THREE).
+Why three terms: with the droplet alone as the sink (held at its boiling point), the air temperature drops out of the
+gas stage and the JP-8 held-out Brier rises from 0.212 to 0.226. A 3 mm droplet takes about 5 s to change temperature,
+against about 2 s of gas time, so the air cannot reach the gas through the droplet either. The ventilation air mixing
+into the hot layer keeps the air-temperature effect (about 30 K lower MHSIT per 100 K hotter air on JP-8).
 The log1p form was made the default after the parameter study (PARAMETER_STUDY.md): held-out Brier 0.217 -> 0.185 on
 JP-4 location 5, and it carries over to JP-8.
 Air velocity acts only through the gas residence time t_g and on the drop (k_ad and t_res). The gas heating terms have
@@ -47,7 +57,14 @@ the same keys. params also carries ODE2's names as aliases (k1 = k_s, k2_ref = k
 can switch engines by changing its import. The leak description (stream, drop or spray, fuel temperature, flight time)
 is an optional scenario argument whose defaults match the report's tests.
 
-Run:  python ode3_model.py              fits JP-4 stream location 5 (selected_trials.csv) and writes fit_results/
+Fitted weights
+--------------
+fit_results/ode3_fit_jp8.json holds the fitted parameters: JP-8 streams at location 5 from the Appendix A workbook,
+77 trials (15 uninformative test rows left out), written by ../integrated-dashboard/export_dashboard_data.py.
+load_saved_fit() returns them as a params dict ready for threshold() and probability().
+
+Run:  python ode3_model.py              prints the saved fit
+      python ode3_model.py --fit-jp4    fits JP-4 stream location 5 (selected_trials.csv) with each series held out
 """
 
 import argparse
@@ -62,10 +79,11 @@ from scipy.special import logsumexp
 from scipy.stats import norm
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parent
-TRIALS_DEFAULT = PROJECT / "3 variables AIR V p T" / "selected_trials.csv"
+PROJECT = HERE.parent.parent             # repository root (this file is in final_model/ODE3)
+TRIALS_DEFAULT = PROJECT / "old models" / "3 variables AIR V p T" / "selected_trials.csv"
 RESULTS_DIR = HERE / "fit_results"
-CACHE_VERSION = 2
+SAVED_FIT = RESULTS_DIR / "ode3_fit_jp8.json"     # the fitted weights, written by the dashboard export
+CACHE_VERSION = 3
 
 ZERO_C_IN_K = 273.15
 R_KCAL = 1.9872e-3                       # kcal/(mol K)
@@ -108,6 +126,8 @@ DEFAULT_SCENARIO = {
     "duct_diameter_m": None,       # D for the optional diameter term, None switches it off
     "diameter_exponent": 2.1,      # q from the Strasser refit (Section 6.3)
     "gas_start": "film",           # "film" starts the gas at T_L, "air" at T_a (ODE2's choice)
+    "gas_cooling": "droplet_and_air",  # "droplet_and_air": the droplet (at T_L) and the air both cool the gas, with
+                                   # k_g and k_a. "air": the old form, the air alone cools the gas with k_g
 }
 
 NODES, WEIGHTS = np.polynomial.legendre.leggauss(32)
@@ -135,6 +155,24 @@ PRIOR_SD_LOG = np.array([3.0, 3.0, np.inf, np.inf, np.inf])
 STARTS_LOG = [np.array([s[0], s[1], np.log(t_g0), s[3], b])
               for s, (t_g0, b) in zip(STARTS + STARTS[:2], [(0.3, 1.0), (0.6, 0.4), (1.0, 0.2), (2.0, 0.05), (1.0, 0.2),
                                                              (0.6, 0.4)])]
+# The default droplet-and-air cooling adds log k_a (the air mixing rate) to the log1p parameters, with the same bounds
+# and prior as log k_g. Each log1p start is tried with a weak and a strong air mixing rate.
+# It also puts a prior on the still-air gas time: ln t_g0 ~ N(ln 1 s, 1^2), so 0.14 to 7 s is the plausible range.
+# Without it the stream data cannot tell a cool gas held for a long time from a hot gas held briefly, and on JP-8 the
+# fit runs to the 30 s bound (a 16 s gas time at 1.22 m/s). The scale comes from the heated length over the air speed
+# (about 0.5 s) and the earlier fits (0.85 s JP-4, 2.9 s JP-8). The prior costs 0.3 in log-likelihood on JP-8 and
+# lowers the held-out Brier from 0.216 to 0.208.
+K_A_STARTS = (0.05, 0.5)
+T_G0_PRIOR_MEDIAN_S = 1.0
+T_G0_PRIOR_WIDTH = 1.0                   # standard deviation of ln t_g0
+T_G0_INDEX = NAMES_LOG.index("log_t_g0")
+NAMES_THREE = NAMES_LOG + ["log_k_a"]
+BOUNDS_THREE = BOUNDS_LOG + [BOUNDS[1]]
+PRIOR_MEAN_THREE = np.r_[PRIOR_MEAN_LOG, 0.0]
+PRIOR_SD_THREE = np.r_[PRIOR_SD_LOG, 3.0]
+PRIOR_MEAN_THREE[T_G0_INDEX] = np.log(T_G0_PRIOR_MEDIAN_S)
+PRIOR_SD_THREE[T_G0_INDEX] = T_G0_PRIOR_WIDTH
+STARTS_THREE = [np.r_[start, np.log(k_a)] for start in STARTS_LOG for k_a in K_A_STARTS]
 
 
 # ---------------------------------------------------------------- set-up ---------------------------------------------
@@ -175,6 +213,8 @@ def scenario_with_defaults(scenario: dict | None) -> dict:
         raise ValueError("gas_start must be film or air")
     if merged["t_g_form"] not in ("hypot", "log"):
         raise ValueError("t_g_form must be hypot or log")
+    if merged["gas_cooling"] not in ("droplet_and_air", "air"):
+        raise ValueError("gas_cooling must be droplet_and_air or air")
     return merged
 
 
@@ -183,35 +223,44 @@ def unpack(theta) -> dict:
     Optimiser vector to named physical parameters, plus ODE2's names as aliases for the dashboard.
 
     INPUTS:
-        * theta: [log k_s, log k_g, log t_g0, log sigma, b] for the log1p gas time (5 values), or
-                 [log k_s, log k_g, log u0, log sigma] for the hypot gas time (4 values)
+        * theta: [log k_s, log k_g, log t_g0, log sigma, b, log k_a] for the default log1p gas time with droplet and
+                 air cooling (6 values), [log k_s, log k_g, log t_g0, log sigma, b] for the log1p gas time with air
+                 cooling only (5 values), or [log k_s, log k_g, log u0, log sigma] for the hypot gas time (4 values)
 
     OUTPUTS:
-        * dict k_s, k_g, sigma, and t_g0 and b_g (log form, u0 = None) or u0 (hypot form), and the aliases k1,
-          k2_ref, m_velocity
+        * dict k_s, k_g, sigma, k_a (None without droplet cooling), and t_g0 and b_g (log form, u0 = None) or u0
+          (hypot form), and the aliases k1, k2_ref, m_velocity
     """
     theta = np.asarray(theta, dtype = float)
     k_s, k_g, third, sigma = (float(np.exp(value)) for value in theta[:4])
-    params = {"k_s": k_s, "k_g": k_g, "sigma": sigma, "k1": k_s, "k2_ref": k_g, "m_velocity": 0.0}
-    if len(theta) == 5:
+    params = {"k_s": k_s, "k_g": k_g, "sigma": sigma, "k_a": None, "k1": k_s, "k2_ref": k_g, "m_velocity": 0.0}
+    if len(theta) >= 5:
         params.update({"t_g0": third, "b_g": float(theta[4]), "u0": None})
     else:
         params["u0"] = third
+    if len(theta) == 6:
+        params["k_a"] = float(np.exp(theta[5]))
     return params
 
 
 def form_setup(scenario: dict | None):
     """
-    Names, bounds, prior means, prior standard deviations and starts for the scenario's gas-time form.
+    Names, bounds, prior means, prior standard deviations and starts for the scenario's gas-time form and gas cooling.
 
     INPUTS:
-        * scenario: leak description (t_g_form decides)
+        * scenario: leak description (t_g_form and gas_cooling decide)
 
     OUTPUTS:
         * (names, bounds, prior_mean, prior_sd, starts)
     """
-    if scenario_with_defaults(scenario)["t_g_form"] == "log":
+    full = scenario_with_defaults(scenario)
+    if full["t_g_form"] == "log" and full["gas_cooling"] == "droplet_and_air":
+        return NAMES_THREE, BOUNDS_THREE, PRIOR_MEAN_THREE, PRIOR_SD_THREE, STARTS_THREE
+    if full["t_g_form"] == "log":
         return NAMES_LOG, BOUNDS_LOG, PRIOR_MEAN_LOG, PRIOR_SD_LOG, STARTS_LOG
+    if full["gas_cooling"] == "droplet_and_air":
+        raise ValueError("Droplet and air cooling is set up for the log1p gas time only: use gas_cooling 'air' with "
+                         "t_g_form 'hypot'")
     return NAMES, BOUNDS, PRIOR_MEAN, PRIOR_SD, STARTS
 
 
@@ -500,9 +549,26 @@ def gas_time(v, params: dict, scenario: dict):
     return residence_time(v, params, scenario["gas_path_m"])
 
 
+def diameter_factor(scenario: dict):
+    """
+    The optional duct-diameter scaling (D / 2 in)^(-q) of the air cooling rate (Section 4.4), 1 when switched off.
+
+    INPUTS:
+        * scenario: full scenario
+
+    OUTPUTS:
+        * float, or an array when duct_diameter_m is an array (one value per row)
+    """
+    if scenario["duct_diameter_m"] is None:
+        return 1.0
+    return (scenario["duct_diameter_m"] / D_REF_M) ** (-scenario["diameter_exponent"])
+
+
 def gas_rates(params: dict, scenario: dict):
     """
-    k_s and k_g of the gas, with the optional diameter term on k_g (Section 4.4).
+    k_s and k_g of the gas. With gas_cooling "air", k_g is the air cooling rate and carries the optional diameter
+    term (Section 4.4). With the default droplet-and-air cooling, k_g is the droplet cooling rate and the diameter
+    term moves to k_a (air_mixing_rate).
 
     INPUTS:
         * params: output of unpack
@@ -511,16 +577,66 @@ def gas_rates(params: dict, scenario: dict):
     OUTPUTS:
         * (k_s, k_g) in 1/s: floats, or k_g an array when duct_diameter_m is an array (one value per row)
     """
-    factor = 1.0
-    if scenario["duct_diameter_m"] is not None:
-        factor = (scenario["duct_diameter_m"] / D_REF_M) ** (-scenario["diameter_exponent"])
-    return params["k_s"], params["k_g"] * factor
+    if scenario["gas_cooling"] == "droplet_and_air":
+        return params["k_s"], params["k_g"]
+    return params["k_s"], params["k_g"] * diameter_factor(scenario)
+
+
+def air_mixing_rate(params: dict, scenario: dict):
+    """
+    k_a, the rate at which ventilation air mixing into the hot layer cools the gas (droplet-and-air cooling only),
+    with the optional diameter term.
+
+    INPUTS:
+        * params: output of unpack (must hold k_a)
+        * scenario: full scenario
+
+    OUTPUTS:
+        * k_a in 1/s: float, or an array when duct_diameter_m is an array
+    """
+    if params.get("k_a") is None:
+        raise ValueError("Droplet and air cooling needs k_a: fit with the default gas_cooling, or set gas_cooling "
+                         "'air' in the scenario for parameters without k_a")
+    return params["k_a"] * diameter_factor(scenario)
+
+
+def gas_balance(T_s, T_a, params: dict, kin: dict, scenario: dict):
+    """
+    The gas stage as dT/dt = rate (T_eq - T): its total rate and the temperature the gas heads towards.
+
+        droplet_and_air, stream or drop:  rate = k_s + k_g + k_a,  T_eq = (k_s T_s + k_g T_L + k_a T_a) / rate
+        droplet_and_air, spray:           rate = k_s + k_a,        T_eq = (k_s T_s + k_a T_a) / rate
+        air (old form):                   rate = k_s + k_g,        T_eq = (k_s T_s + k_g T_a) / rate
+
+    In a spray the droplets have evaporated before the clock starts, so only the air cools the gas.
+
+    INPUTS:
+        * T_s, T_a: surface and air temperature (K), arrays that broadcast together
+        * params: output of unpack
+        * kin: output of kinetics
+        * scenario: full scenario
+
+    OUTPUTS:
+        * (rate in 1/s, T_eq in K) as arrays
+    """
+    k_s, k_g = gas_rates(params, scenario)
+    if scenario["gas_cooling"] == "air":
+        rate = np.asarray(k_s + k_g, dtype = float)
+        return rate, (k_s * T_s + k_g * T_a) / rate
+    k_a = air_mixing_rate(params, scenario)
+    if scenario["mode"] == "spray":
+        rate = np.asarray(k_s + k_a, dtype = float)
+        return rate, (k_s * T_s + k_a * T_a) / rate
+    T_L = film_onset_K(kin["liquid"], scenario)
+    rate = np.asarray(k_s + k_g + k_a, dtype = float)
+    return rate, (k_s * T_s + k_g * T_L + k_a * T_a) / rate
 
 
 def log_progress(T_s, T_a, v, p_kPa, params: dict, kin: dict, scenario: dict | None = None):
     """
     log I at the end of the clock window (Section 4.5). Stream or drop: from film formation, gas starting at T_L
-    (or T_a), for t_g. Spray: gas starting at T_a on entering the layer, clock from t_evap to t_g.
+    (or T_a), for t_g. Spray: gas starting at T_a on entering the layer, clock from t_evap to t_g. The gas heats as
+    dT/dt = rate (T_eq - T), with rate and T_eq from gas_balance.
 
     INPUTS:
         * T_s, T_a: surface and air temperature (K), arrays that broadcast together
@@ -536,9 +652,7 @@ def log_progress(T_s, T_a, v, p_kPa, params: dict, kin: dict, scenario: dict | N
     scenario = scenario_with_defaults(scenario)
     T_s, T_a, v, p_kPa = np.broadcast_arrays(*[np.atleast_1d(np.asarray(a, dtype = float)) for a in (T_s, T_a, v, p_kPa)])
     t_g = gas_time(v, params, scenario)
-    k_s, k_g = gas_rates(params, scenario)
-    rate = np.asarray(k_s + k_g, dtype = float)
-    T_eq = (k_s * T_s + k_g * T_a) / rate
+    rate, T_eq = gas_balance(T_s, T_a, params, kin, scenario)
     if scenario["mode"] == "spray":
         start = evaporation_time(T_s, T_a, p_kPa, kin, scenario)
         T_start = T_a
@@ -633,7 +747,6 @@ def stages(T_s, T_a, v, p_kPa, params: dict, kin: dict, scenario: dict | None = 
     scenario = scenario_with_defaults(scenario)
     T_s, T_a, v, p_kPa = np.broadcast_arrays(*[np.atleast_1d(np.asarray(a, dtype = float)) for a in (T_s, T_a, v, p_kPa)])
     k_d, k_ad = drop_rates(T_a, v, p_kPa, kin, scenario)
-    k_s, k_g = gas_rates(params, scenario)
     spray = scenario["mode"] == "spray"
     to_film = np.full_like(T_s, np.nan) if spray else time_to_film(T_s, T_a, v, p_kPa, kin, scenario)
     t_res = fuel_residence_time(T_a, v, p_kPa, kin, scenario)
@@ -644,7 +757,7 @@ def stages(T_s, T_a, v, p_kPa, params: dict, kin: dict, scenario: dict | None = 
             "k_d": k_d, "k_ad": k_ad, "time_to_film": to_film, "t_res": t_res,
             "gate_open": np.ones_like(T_s, dtype = bool) if spray else to_film < t_res,
             "t_evap": t_evap, "t_g": gas_time(v, params, scenario),
-            "T_eq": (k_s * T_s + k_g * T_a) / (k_s + k_g),
+            "T_eq": gas_balance(T_s, T_a, params, kin, scenario)[1],
             "log_I": log_progress(T_s, T_a, v, p_kPa, params, kin, scenario),
             "T_film": film, "T_chem": chem, "MHSIT": np.maximum(chem, film)}
 
@@ -910,18 +1023,39 @@ def load_or_fit(frame: pd.DataFrame, trials_path: Path, fuel: str, cache_path: P
     return result
 
 
+def load_saved_fit(path: Path = SAVED_FIT):
+    """
+    The saved fitted weights (fit_results/ode3_fit_jp8.json by default), ready to use.
+
+    INPUTS:
+        * path: saved fit written by export_dashboard_data.py
+
+    OUTPUTS:
+        * (params, kin, record): params as from unpack, the fuel's kinetics, and the whole saved record
+    """
+    record = json.loads(Path(path).read_text())
+    return unpack(record["theta"]), kinetics(record["fuel"]), record
+
+
 def main() -> None:
     """
-    Command line: fit JP-4 stream location 5 and print the results.
+    Command line: print the saved fit, or (--fit-jp4) fit JP-4 stream location 5 and print the results.
     """
     parser = argparse.ArgumentParser(description = "Fit the ODE3 model (drop, vapour film, gas heating and induction clock).")
+    parser.add_argument("--fit-jp4", action = "store_true", help = "fit JP-4 from selected_trials.csv (nothing is saved)")
     parser.add_argument("--trials", type = Path, default = TRIALS_DEFAULT)
-    parser.add_argument("--fuel", default = "JP-4")
     arguments = parser.parse_args()
+    if not arguments.fit_jp4:
+        params, kin, record = load_saved_fit()
+        shown = {key: round(params[key], 4) for key in ("k_s", "k_g", "k_a", "t_g0", "b_g", "sigma")}
+        print(json.dumps({"fuel": record["fuel"], "data": record["data"], "params": shown,
+                          "held_out_brier_by_test_date": record["held_out_brier_by_test_date"]}, indent = 2))
+        return
     frame = pd.read_csv(arguments.trials)
-    result = load_or_fit(frame, arguments.trials, arguments.fuel,
-                         RESULTS_DIR / f"ode3_fit_{arguments.fuel.replace('-', '').lower()}.json")
-    shown = {key: result["params"][key] for key in ("k_s", "k_g", "u0", "t_g0", "b_g", "sigma") if result["params"].get(key) is not None}
+    print("Fitting ODE3 to JP-4 with each test series held out in turn (about 2 minutes)...", flush = True)
+    result = fit_and_validate(frame, "JP-4")
+    shown = {key: result["params"][key] for key in ("k_s", "k_g", "k_a", "u0", "t_g0", "b_g", "sigma")
+             if result["params"].get(key) is not None}
     print(json.dumps({"params": shown, "converged": result["converged"], "on_bound": result["on_bound"],
                       "brier": result["brier"], "brier_constant": result["brier_constant"]}, indent = 2))
     print("Held-out Brier by series:", {k: round(v["brier"], 3) for k, v in result["folds"].items()})

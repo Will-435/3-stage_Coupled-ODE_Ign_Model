@@ -422,7 +422,8 @@ details.about { --card-tone: var(--tone-violet); border-left: 4px solid var(--to
 .chart .bar-value { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
 .chart .marker-label { fill: var(--text-secondary); font-size: 11px; }
 .chart .cursor { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
-.compare-a .chart svg, .compare-b .chart svg, .compare-c .chart svg { height: auto; }
+.compare-a .chart svg, .compare-b .chart svg, .compare-c .chart svg, .bayes .chart svg { height: auto; }
+.chart .panel-title { fill: var(--text-primary); font-size: 12px; font-weight: 650; }
 .tooltip .tip-title { font-weight: 650; margin-bottom: 3px; }
 .legend .band-swatch { width: 18px; height: 10px; border-radius: 2px; position: relative; }
 .legend .band-swatch::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2.5px solid var(--line-color); }

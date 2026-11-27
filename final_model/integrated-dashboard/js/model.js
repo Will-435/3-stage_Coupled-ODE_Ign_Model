@@ -4,13 +4,16 @@
 // its probability of igniting, P = Phi((T_s - MHSIT) / sigma). Two routes, as in ODE3:
 //   drop  : the drop lands, heats on its vapour film to T_L (the boiling point) before air removes it (the film
 //           gate), then the vapour-air gas next to the wall heats and Zu's induction clock runs for t_g.
-//           MHSIT = max(T_film, T_chem).
+//           The gas is heated by the surface and cooled by the droplet (at T_L) and by the ventilation air:
+//           dT/dt = k_s (T_s - T) + k_g (T_L - T) + k_a (T_a - T).   MHSIT = max(T_film, T_chem).
 //   spray : the droplet evaporates in the hot layer next to the wall (d^2-law) before touching it, and the clock
-//           runs from t_evap to t_g. MHSIT = T_chem.
+//           runs from t_evap to t_g. No liquid is left, so only the air cools the gas:
+//           dT/dt = k_s (T_s - T) + k_a (T_a - T).   MHSIT = T_chem.
+// A fit without k_a (an air-only ODE3 fit) uses the old gas stage, dT/dt = k_s (T_s - T) + k_g (T_a - T).
 //   stream: ODE3 exactly as fitted to the trials (a 10 s injection, 3 mm drop size for the film gate), used by the
 //           comparison charts. Any fit (for example a posterior draw) can be passed to kinetics(fuel, fit).
 // The numbers (fitted parameters, kinetics, fuel properties, quadrature nodes) come from js/params.js, written by
-// export_params.py. test/parity.js checks this port against ODE3 itself.
+// export_dashboard_data.py. test/parity.js checks this port against ODE3 itself.
 
 (function (root) {
   'use strict';
@@ -110,12 +113,25 @@
     return fit.t_g0 / (1.0 + fit.b_g * Math.log1p(U / C.U_REF));
   }
 
+  // The gas stage as dT/dt = rate (T_eq - T): its total rate and the temperature it heads towards (ODE3 gas_balance)
+  function gasBalance(T_s, T_a, kin, mode) {
+    const fit = kin.fit;
+    if (!Number.isFinite(fit.k_a)) {
+      const rate = fit.k_s + fit.k_g;
+      return { rate, T_eq: (fit.k_s * T_s + fit.k_g * T_a) / rate };
+    }
+    if (mode === 'spray') {
+      const rate = fit.k_s + fit.k_a;
+      return { rate, T_eq: (fit.k_s * T_s + fit.k_a * T_a) / rate };
+    }
+    const rate = fit.k_s + fit.k_g + fit.k_a;
+    return { rate, T_eq: (fit.k_s * T_s + fit.k_g * boilingK(kin) + fit.k_a * T_a) / rate };
+  }
+
   // log I at the end of the clock window (ODE3 log_progress)
   function logProgress(T_s, T_a, U, pKPa, kin, mode, D, T_c) {
-    const fit = kin.fit;
     const tG = gasTime(U, kin);
-    const rate = fit.k_s + fit.k_g;
-    const T_eq = (fit.k_s * T_s + fit.k_g * T_a) / rate;
+    const { rate, T_eq } = gasBalance(T_s, T_a, kin, mode);
     let start, T_start;
     if (mode === 'spray') {
       start = evaporationTime(T_s, T_a, pKPa, kin, D, T_c);
@@ -188,7 +204,7 @@
 
   const api = {
     kinetics, boilingK, airDensity, airViscosity, airKinematicViscosity, airConductivity, airHeatCapacity,
-    dropRates, dragResidence, fuelResidence, filmThreshold, evaporationTime, gasTime, logProgress,
+    dropRates, dragResidence, fuelResidence, filmThreshold, evaporationTime, gasTime, gasBalance, logProgress,
     chemistryThreshold, threshold, route, normalCdf, K_BOLTZMANN, PARAMS: P,
   };
   root.MCIModel = api;

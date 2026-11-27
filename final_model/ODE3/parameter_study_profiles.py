@@ -8,7 +8,7 @@ had stopped in a worse local optimum. This repeats the profiles from the best op
 parameter including k_s, k_g, u0 and sigma.
 
 Run from this folder with the project venv after the refine and check scripts (about 8 min on 14 cores):
-    ../venv/bin/python parameter_study_profiles.py [D9]
+    ../../venv/bin/python parameter_study_profiles.py [D9]
 Writes parameter_study/profiles_<key>.json.
 """
 

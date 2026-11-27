@@ -1,11 +1,25 @@
 """
 Data for the integrated dashboard: Bayesian uncertainty for the physical model (ODE3) and the comparison charts.
 
-Writes js/data.js, read by the browser. For each fuel (JP-4 and JP-8 streams at Johnson's location 5):
+JP-8 only. The trials are read from the Appendix A workbook
+(data interrogation/Appendix_A_Hot_Surface_Ignition_Data (4)_6786771438545964822.xlsx): JP-8 streams at location 5,
+baffle tests excluded, and the uninformative test rows in UNINFORMATIVE_ROW_IDS left out (27 Nov 2026). That is 77
+trials (32 fires, 45 non-fires, 8 test dates). Before 27 Nov the fits used 89 trials, the same rows as ODE3's first JP-8
+fit and the final-optimisation comparison.
+
+Writes, for the browser:
+    js/params.js               ODE3's fitted JP-8 parameters, kinetics, fuel properties and constants
+    js/data.js                 the items below
+    test/reference_cases.json  ODE3 thresholds for test/parity.js
+and, for ODE3 itself:
+    ../ODE3/fit_results/ode3_fit_jp8.json   the fitted JP-8 parameters with their data, scores and posterior ranges
+
 
 1. ODE3 posterior (the physical model in the Monte Carlo rig).
-   Parameters theta = [log k_s, log k_g, log t_g0, log sigma, b], ODE3's default log1p gas time.
-   Posterior = ODE3's priors (log k_s, log k_g ~ N(0, 3^2), the rest flat inside ODE3's bounds) times the probit
+   Parameters theta = [log k_s, log k_g, log t_g0, log sigma, b, log k_a]: ODE3's default log1p gas time, with the
+   gas heated by the surface and cooled by the droplet (k_g) and the ventilation air (k_a).
+   Posterior = ODE3's priors (log k_s, log k_g, log k_a ~ N(0, 3^2), ln t_g0 ~ N(ln 1 s, 1^2), the rest flat inside
+   ODE3's bounds) times the probit
    likelihood of every fire/no-fire trial. Sampled with adaptive random-walk Metropolis: four chains started around
    the fitted peak (spread by the Laplace Gaussian), with the Laplace (Hessian) covariance as the first proposal shape.
    During burn-in the proposal shape is re-estimated from the chain and its size is tuned towards 23% acceptance.
@@ -21,13 +35,16 @@ Writes js/data.js, read by the browser. For each fuel (JP-4 and JP-8 streams at 
    temperature is from the threshold, not how much data is nearby.)
 
 Run with --support-only to recompute only the data-support thresholds from the draws already in js/data.js.
+Run with --exclude-rows 1556,1557,... to leave exactly those workbook row_ids out instead of UNINFORMATIVE_ROW_IDS
+(--exclude-rows "" keeps every row, the 89-trial set), and --out-dir DIR to write params.js, data.js and
+reference_cases.json to DIR instead of js/ and test/ (so the dashboard's own data is untouched).
 
 4. Screening comparison, exactly as mdm3_final_optimisation/evaluate.py, with ODE3 as the physical model: whole test
-   series (JP-4) or test dates (JP-8) held out, the 95%-target cutoff chosen inside the training groups only.
-   Policies: fixed 200 C, ODE3 at 50%, logistic at 50%, ODE3 at the 95% target, logistic at the 95% target.
+   dates held out, the 95%-target cutoff chosen inside the training dates only. Policies: fixed 200 C, ODE3 at 50%,
+   logistic at 50%, ODE3 at the 95% target, logistic at the 95% target.
 
 Run from this folder with the project venv (about 5 minutes on 14 cores):
-    ../venv/bin/python export_dashboard_data.py
+    ../../venv/bin/python export_dashboard_data.py
 """
 
 import os
@@ -49,26 +66,65 @@ from sklearn.linear_model import LogisticRegression  # noqa: E402
 from sklearn.pipeline import make_pipeline  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
 
+import pandas as pd  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parent.parent
+WORKBOOK = PROJECT / "data interrogation" / "Appendix_A_Hot_Surface_Ignition_Data (4)_6786771438545964822.xlsx"
 sys.path.insert(0, str(HERE.parent / "ODE3"))
 import ode3_model as ode3  # noqa: E402
-import parameter_study as study  # noqa: E402
 
-FUELS = ("JP-4", "JP-8")
+FUELS = ("JP-8",)
+SMD_UM = {"JP-8": 54.0}                             # Johnson et al. (1988) Table 11, Wagner 621 nozzle, 117 psig
+ROSIN_RAMMLER = {"a": 0.4, "b": 2.0}                # DNV (2023) Sec. 2.4.3, Phase III JIP, mechanical break-up
+LOGNORMAL_G = 1.85                                  # DNV (2023) Sec. 2.4.2, CCPS RELEASE book: G = 1.8 to 1.9
 N_ITER = 60000             # Metropolis iterations per chain
 BURN = 20000               # burn-in (adaptation) iterations per chain
 N_CHAINS = 4
 N_DRAWS = 300              # thinned draws exported to the browser
 TARGET = 95                # recall target for the screening cutoffs, as in the final-optimisation comparison
-LOW = np.array([b[0] for b in ode3.BOUNDS_LOG])
-HIGH = np.array([b[1] for b in ode3.BOUNDS_LOG])
+NAMES, BOUNDS = ode3.form_setup(None)[:2]          # ODE3's default parameters (droplet and air gas cooling)
+LOW = np.array([b[0] for b in BOUNDS])
+HIGH = np.array([b[1] for b in BOUNDS])
 
 
-def load(fuel: str):
+_TRIALS = {}
+EXCLUDE_ENV = "MCI_EXCLUDED_ROW_IDS"          # comma-separated workbook row_ids to leave out; set in the environment so
+                                              # the worker processes see it too
+# Rows judged uninformative and left out of every fit (Will, 27 Nov 2026): the ventilation-air-pressure tests of 25 Apr
+# 1988 (1556-1558, 1560-1562, 1586-1588), the 26 Apr 1988 high-speed trials 1617-1619, and the baffle tests 1785-1787
+# (already excluded as baffle tests). All the rows in the stream set are non-fires.
+UNINFORMATIVE_ROW_IDS = (1556, 1557, 1558, 1560, 1561, 1562, 1586, 1587, 1588, 1617, 1618, 1619, 1785, 1786, 1787)
+
+
+def excluded_row_ids() -> set:
     """
-    Trials and groups (JP-4: test series, JP-8: test dates).
+    Workbook row_ids to leave out of the trials: UNINFORMATIVE_ROW_IDS by default, or the comma-separated list in the
+    MCI_EXCLUDED_ROW_IDS environment variable when it is set (an empty value keeps every row).
     """
-    data, groups = study.load_jp4() if fuel == "JP-4" else study.load_jp8()
+    if EXCLUDE_ENV not in os.environ:
+        return set(UNINFORMATIVE_ROW_IDS)
+    value = os.environ[EXCLUDE_ENV].strip()
+    return {int(item) for item in value.split(",") if item.strip()}
+
+
+def load(fuel: str = "JP-8"):
+    """
+    JP-8 streams at location 5 from the Appendix A workbook (baffle tests excluded), as ODE3 arrays, with the test
+    date of each trial as its group.
+    """
+    if fuel not in _TRIALS:
+        sheet = pd.read_excel(WORKBOOK, sheet_name = "data")
+        rows = sheet[(sheet.fuel == fuel) & (sheet.release_method == "stream") & (sheet.location == 5)
+                     & (sheet.special_condition.fillna("") != "baffle test") & ~sheet.row_id.isin(excluded_row_ids())]
+        to_K = lambda f: (rows[f].to_numpy(dtype = float) - 32.0) * 5.0 / 9.0 + ode3.ZERO_C_IN_K  # noqa: E731
+        data = {"T_s": to_K("duct_temp_f"), "T_a": to_K("vent_air_temp_f"),
+                "v": rows.vent_air_velocity_ftps.to_numpy(dtype = float) * 0.3048,
+                "p": rows.vent_air_press_psia.to_numpy(dtype = float) * 6.894757,
+                "y": (rows.fire_ignite == "F").to_numpy(dtype = int), "mode": np.full(len(rows), "stream")}
+        groups = pd.to_datetime(rows.test_date).dt.strftime("%Y-%m-%d").to_numpy()
+        _TRIALS[fuel] = (data, groups)
+    data, groups = _TRIALS[fuel]
     return data, np.asarray(groups), ode3.kinetics(fuel)
 
 
@@ -189,7 +245,8 @@ def refresh_support() -> None:
     for fuel in FUELS:
         data, _, kin = load(fuel)
         draws = out[fuel]["posterior"]["draws"][:150]
-        thetas = [np.array([np.log(d["k_s"]), np.log(d["k_g"]), np.log(d["t_g0"]), np.log(d["sigma"]), d["b_g"]]) for d in draws]
+        thetas = [np.array([np.log(d["k_s"]), np.log(d["k_g"]), np.log(d["t_g0"]), np.log(d["sigma"]), d["b_g"],
+                            np.log(d["k_a"])]) for d in draws]
         out[fuel]["posterior"]["support_sd_threshold"] = None
         out[fuel]["posterior"]["support_width_threshold_K"] = support_width_threshold(data, kin, thetas)
         print(fuel, "support threshold (K)", round(out[fuel]["posterior"]["support_width_threshold_K"], 1))
@@ -283,15 +340,103 @@ def screening(fuel: str, ode_fits: dict) -> dict:
             "groups": len(labels), "group_kind": "test series" if fuel == "JP-4" else "test dates"}
 
 
+# ---------------------------------------------------------------- params.js and parity reference cases
+
+def write_params(theta, params_path: Path, reference_path: Path) -> None:
+    """
+    js/params.js: ODE3's fitted JP-8 parameters (the posterior peak) and every constant the JavaScript port needs, and
+    test/reference_cases.json: ODE3 thresholds for drops, sprays and streams at random conditions.
+    """
+    params = ode3.unpack(theta)
+    data, _, _ = load("JP-8")
+    left_out = sorted(excluded_row_ids())
+    source = f"ODE3 fitted to JP-8 streams at location 5, Appendix A workbook ({len(data['y'])} trials"
+    source += f", row_ids {', '.join(map(str, left_out))} left out)" if left_out else ")"
+    fits = {"JP-8": {"k_s": params["k_s"], "k_g": params["k_g"], "k_a": params["k_a"], "t_g0": params["t_g0"],
+                     "b_g": params["b_g"], "sigma": params["sigma"], "trials": int(len(data["y"])),
+                     "excluded_row_ids": left_out, "source": source}}
+    payload = {
+        "fits": fits, "kinetics": {"JP-8": ode3.KINETICS["JP-8"]}, "fuel": {"JP-8": ode3.FUEL_PROPERTIES["JP-8"]},
+        "constants": {"ZERO_C_IN_K": ode3.ZERO_C_IN_K, "R_KCAL": ode3.R_KCAL, "R_AIR": ode3.R_AIR, "P0_KPA": ode3.P0_KPA,
+                      "AIR_PRANDTL": ode3.AIR_PRANDTL, "U_REF": ode3.DEFAULT_SCENARIO["t_res_U_ref"],
+                      "FILM_COEFFICIENT": ode3.DEFAULT_SCENARIO["film_coefficient"],
+                      "DROP_PATH_M": ode3.DEFAULT_SCENARIO["drop_path_m"], "T_SEARCH_HIGH_K": ode3.T_SEARCH_HIGH_K,
+                      "BISECTION_STEPS": ode3.BISECTION_STEPS},
+        "gauss_legendre": {"nodes": ode3.NODES.tolist(), "weights": ode3.WEIGHTS.tolist()},
+        "droplets": {"smd_um": SMD_UM, "rosin_rammler": ROSIN_RAMMLER, "lognormal_G": LOGNORMAL_G},
+    }
+    params_path.write_text(
+        "// Written by export_dashboard_data.py from ODE3. Do not edit by hand.\n(function (root) {\n  const PARAMS = "
+        + json.dumps(payload, indent = 2) + ";\n  root.MCI_PARAMS = PARAMS;\n"
+        "  if (typeof module !== 'undefined' && module.exports) { module.exports = PARAMS; }\n"
+        "})(typeof window !== 'undefined' ? window : globalThis);\n")
+    kin = ode3.kinetics("JP-8")
+    rng = np.random.default_rng(3)
+    cases = []
+    for _ in range(20):
+        T_a = float(rng.uniform(15.0, 150.0) + ode3.ZERO_C_IN_K)
+        U = float(rng.choice([0.0, 0.3, 0.61, 1.5, 3.35, 5.0]))
+        p = float(rng.uniform(70.0, 101.3))
+        T_c_C = float(rng.uniform(10.0, 60.0))
+        T_s = float(rng.uniform(550.0, 800.0) + ode3.ZERO_C_IN_K)
+        for mode, D in (("drop", float(rng.choice([0.3e-3, 1e-3, 3e-3]))), ("spray", float(rng.choice([20e-6, 54e-6, 150e-6]))),
+                        ("stream", 3e-3)):
+            scenario = {"mode": mode, "fuel_temperature_C": T_c_C, "flight_time_s": 0.0}
+            if mode == "drop":
+                scenario["drop_diameter_m"] = D
+            if mode == "spray":
+                scenario["spray_diameter_m"] = D
+            stage = ode3.stages(T_s, T_a, U, p, params, kin, scenario)
+            evap = ode3.evaporation_time(np.array([T_s]), np.array([T_a]), np.array([p]), kin,
+                                         ode3.scenario_with_defaults({**scenario, "spray_diameter_m": D}))[0]
+            cases.append({"fuel": "JP-8", "mode": mode, "T_a": T_a, "U": U, "p": p, "T_c": T_c_C + ode3.ZERO_C_IN_K, "D": D,
+                          "T_s": T_s, "MHSIT": float(stage["MHSIT"][0]), "T_film": float(stage["T_film"][0]),
+                          "T_chem": float(stage["T_chem"][0]), "t_g": float(stage["t_g"][0]), "t_evap": float(evap)})
+    reference_path.write_text(json.dumps(cases, indent = 1))
+
+
+def write_ode3_fit(theta, block: dict, path: Path) -> None:
+    """
+    ODE3/fit_results/ode3_fit_jp8.json: ODE3's fitted JP-8 parameters (the posterior peak), the data they were fitted
+    to, the held-out scores and the posterior ranges, so ODE3 carries its own fitted weights (ode3.load_saved_fit).
+    """
+    data, groups, kin = load("JP-8")
+    params = ode3.unpack(theta)
+    names = ode3.form_setup(None)[0]
+    screening = block["screening"]
+    record = {
+        "model": "ODE3", "fuel": "JP-8", "written": time.strftime("%Y-%m-%d"),
+        "data": {"workbook": str(WORKBOOK.relative_to(PROJECT)),
+                 "rows": "JP-8 streams at location 5, baffle tests excluded",
+                 "excluded_row_ids": sorted(excluded_row_ids()), "trials": int(len(data["y"])),
+                 "fires": int(data["y"].sum()), "test_dates": int(len(set(groups)))},
+        "scenario": ode3.scenario_with_defaults(None),
+        "names": names, "theta": [float(value) for value in theta],
+        "params": {key: params[key] for key in ("k_s", "k_g", "k_a", "t_g0", "b_g", "sigma")},
+        "priors": {"log_k_s, log_k_g, log_k_a": "N(0, 3^2)",
+                   "log_t_g0": f"N(ln {ode3.T_G0_PRIOR_MEDIAN_S} s, {ode3.T_G0_PRIOR_WIDTH}^2)",
+                   "others": "flat inside the bounds"},
+        "neg_log_posterior": float(ode3.neg_log_posterior(theta, data, kin)),
+        "held_out_brier_by_test_date": dict(screening["held_out_brier"]),
+        "posterior_95": {name: [block["posterior"]["summary"][name][0], block["posterior"]["summary"][name][2]]
+                         for name in names},
+        "mcmc": {key: block["posterior"]["diagnostics"][key] for key in ("rhat", "ess", "chains", "iterations", "burn_in")},
+        "table9": ode3.table9_check(params, kin, "JP-8"),
+    }
+    path.write_text(json.dumps(record, indent = 1))
+
+
 # ---------------------------------------------------------------- main
 
-def main() -> None:
+def main(out_dir: Path | None = None) -> None:
     started = time.time()
     setup = {}
     for fuel in FUELS:
         data, groups, kin = load(fuel)
         result = ode3.fit(data, kin)
-        f = lambda z: neg_log_post(z, data, kin)  # noqa: E731
+        # the curvature uses the unbounded objective: the peak can sit on a bound (JP-8's t_g0 at 30 s), and the
+        # model is well defined just past it, so the finite differences stay finite
+        f = lambda z: ode3.neg_log_posterior(z, data, kin)  # noqa: E731
         H = hessian(f, result.x)
         values, vectors = np.linalg.eigh((H + H.T) / 2)
         cov = vectors @ np.diag(1 / np.maximum(values, 1e-6 * np.abs(values).max())) @ vectors.T
@@ -317,14 +462,14 @@ def main() -> None:
         mine = [c for c in chains if c["fuel"] == fuel]
         arrays = [np.asarray(c["chain"]) for c in mine]
         stacked = np.vstack(arrays)
-        names = ode3.NAMES_LOG
+        names = NAMES
         diagnostics = {"acceptance": [c["acceptance"] for c in mine],
                        "rhat": {n: split_rhat([a[:, i] for a in arrays]) for i, n in enumerate(names)},
                        "ess": {n: sum(ess(a[:, i]) for a in arrays) for i, n in enumerate(names)},
                        "iterations": N_ITER, "burn_in": BURN, "chains": len(arrays)}
         thin = stacked[np.linspace(0, len(stacked) - 1, N_DRAWS).astype(int)]
         draws = [{"k_s": float(np.exp(t[0])), "k_g": float(np.exp(t[1])), "t_g0": float(np.exp(t[2])),
-                  "sigma": float(np.exp(t[3])), "b_g": float(t[4])} for t in thin]
+                  "sigma": float(np.exp(t[3])), "b_g": float(t[4]), "k_a": float(np.exp(t[5]))} for t in thin]
         support_threshold = support_width_threshold(data, kin, thin[:150])
         x = features(data)
         fits = {r["excluded"]: r["theta"] for r in fit_results if r["fuel"] == fuel}
@@ -346,16 +491,31 @@ def main() -> None:
               "ESS", {k: round(v) for k, v in d["ess"].items()}, flush = True)
         print(fuel, "screening", out[fuel]["screening"]["rows"], out[fuel]["screening"]["held_out_brier"], flush = True)
 
+    js_dir = out_dir or HERE / "js"
+    js_dir.mkdir(parents = True, exist_ok = True)
+    write_params(setup["JP-8"]["map"], js_dir / "params.js",
+                 (out_dir / "reference_cases.json") if out_dir else HERE / "test" / "reference_cases.json")
+    if out_dir is None:
+        write_ode3_fit(setup["JP-8"]["map"], out["JP-8"], ode3.SAVED_FIT)
     js = ("// Written by export_dashboard_data.py. Do not edit by hand.\n"
           "(function (root) {\n  const DATA = " + json.dumps(out) + ";\n  root.MCI_DATA = DATA;\n"
           "  if (typeof module !== 'undefined' && module.exports) { module.exports = DATA; }\n"
           "})(typeof window !== 'undefined' ? window : globalThis);\n")
-    (HERE / "js" / "data.js").write_text(js)
-    print(f"wrote js/data.js in {time.time() - started:.0f} s")
+    (js_dir / "data.js").write_text(js)
+    print(f"wrote {js_dir / 'data.js'} in {time.time() - started:.0f} s")
 
 
 if __name__ == "__main__":
-    if "--support-only" in sys.argv:
+    import argparse
+    parser = argparse.ArgumentParser(description = "Write the integrated dashboard's data")
+    parser.add_argument("--support-only", action = "store_true", help = "only recompute the data-support thresholds")
+    parser.add_argument("--exclude-rows", default = None,
+                        help = "comma-separated workbook row_ids to leave out instead of the default list ('' keeps all)")
+    parser.add_argument("--out-dir", type = Path, default = None, help = "folder for params.js, data.js and the parity cases")
+    arguments = parser.parse_args()
+    if arguments.exclude_rows is not None:
+        os.environ[EXCLUDE_ENV] = arguments.exclude_rows
+    if arguments.support_only:
         refresh_support()
     else:
-        main()
+        main(arguments.out_dir)

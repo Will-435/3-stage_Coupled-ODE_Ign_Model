@@ -16,7 +16,7 @@ depend on the data.
 
 Run from this folder with the project venv (about 40 min on 14 cores; --lean, log1p form only and fewer starts,
 about 10 min):
-    ../venv/bin/python parameter_study_floor.py [--lean]
+    ../../venv/bin/python parameter_study_floor.py [--lean]
 Writes parameter_study/floor.json and prints progress.
 """
 

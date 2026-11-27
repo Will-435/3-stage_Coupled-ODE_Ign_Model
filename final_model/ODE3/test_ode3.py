@@ -1,7 +1,7 @@
 """
 Checks for ODE3. Run from this folder with the project venv:
 
-    ../venv/bin/python test_ode3.py
+    ../../venv/bin/python test_ode3.py
 
 Each test_ function also runs under pytest if it is installed.
 """
@@ -15,7 +15,7 @@ from scipy.integrate import solve_ivp
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "old models" / "ODE2"))
+sys.path.insert(0, str(HERE.parent.parent / "old models" / "ODE2"))   # repository root / old models / ODE2
 
 import ode3_model as ode3  # noqa: E402
 import ode2_model as ode2  # noqa: E402
@@ -23,8 +23,11 @@ import ode2_model as ode2  # noqa: E402
 KIN4 = ode3.kinetics("JP-4")
 KIN8 = ode3.kinetics("JP-8")
 PARAMS = ode3.unpack(np.log([41.0, 6.0, 2.0, 25.0]))          # k_s, k_g, u0, sigma, close to ODE2's location-5 fit
-PARAMS_LOG = ode3.unpack(np.r_[np.log([3.72, 0.436, 0.847, 26.5]), 0.188])   # k_s, k_g, t_g0, sigma, b: the default fit
-HYPOT = {"t_g_form": "hypot"}
+PARAMS_LOG = ode3.unpack(np.r_[np.log([3.72, 0.436, 0.847, 26.5]), 0.188])   # k_s, k_g, t_g0, sigma, b: air-only fit
+# k_s, k_g, t_g0, sigma, b, k_a: the default fit (droplet and air cooling, t_g0 prior), JP-4 location 5
+PARAMS_THREE = ode3.unpack(np.r_[np.log([4.320, 0.4166, 1.0624, 26.620]), 0.3043, np.log(0.4633)])
+AIR = {"gas_cooling": "air"}
+HYPOT = {"t_g_form": "hypot", **AIR}
 T_A = (120.0 - 32.0) * 5.0 / 9.0 + ode3.ZERO_C_IN_K           # 120 deg F
 P_KPA = 14.4 * 6.894757
 VELOCITIES = np.array([0.0, 0.3, 0.61, 1.2, 2.4, 3.35])
@@ -78,8 +81,8 @@ def test_film_threshold_is_where_the_gate_closes():
 def test_progress_and_probability_rise_with_surface_temperature():
     """I and P(fire) increase with T_s, so bisection is valid."""
     T_s = np.linspace(700.0, 1200.0, 40)
-    log_I = ode3.log_progress(T_s, T_A, 1.0, P_KPA, PARAMS_LOG, KIN4)
-    prob = ode3.probability(T_s, T_A, 1.0, P_KPA, PARAMS_LOG, KIN4)
+    log_I = ode3.log_progress(T_s, T_A, 1.0, P_KPA, PARAMS_THREE, KIN4)
+    prob = ode3.probability(T_s, T_A, 1.0, P_KPA, PARAMS_THREE, KIN4)
     assert np.all(np.diff(log_I) > 0)
     assert np.all(np.diff(prob) >= 0)
 
@@ -87,7 +90,7 @@ def test_progress_and_probability_rise_with_surface_temperature():
 def test_gate_binds_when_the_drop_is_swept_off_fast():
     """A drop swept off almost at once needs a much hotter duct: MHSIT is the film threshold."""
     scenario = {"mode": "drop", "drop_path_m": 1e-4, "drop_diameter_m": 1e-3}
-    stage = ode3.stages(900.0, T_A, 3.0, P_KPA, PARAMS_LOG, KIN4, scenario)
+    stage = ode3.stages(900.0, T_A, 3.0, P_KPA, PARAMS_THREE, KIN4, scenario)
     assert stage["T_film"][0] > stage["T_chem"][0]
     assert stage["MHSIT"][0] == stage["T_film"][0]
 
@@ -95,7 +98,7 @@ def test_gate_binds_when_the_drop_is_swept_off_fast():
 def test_hot_leak_forms_film_on_landing():
     """Fuel that lands at or above T_L forms its film at once, so there is no film gate."""
     scenario = {"mode": "drop", "fuel_temperature_C": 150.0}
-    stage = ode3.stages(900.0, T_A, 1.0, P_KPA, PARAMS_LOG, KIN4, scenario)
+    stage = ode3.stages(900.0, T_A, 1.0, P_KPA, PARAMS_THREE, KIN4, scenario)
     assert stage["time_to_film"][0] == 0.0
     assert stage["T_film"][0] == -np.inf
 
@@ -103,7 +106,7 @@ def test_hot_leak_forms_film_on_landing():
 def test_film_onset_cannot_exceed_boiling_point():
     """T_L above T_b is rejected: a liquid cannot get hotter than its boiling point."""
     try:
-        ode3.threshold(T_A, 1.0, P_KPA, PARAMS_LOG, KIN4, {"film_onset_C": 150.0})
+        ode3.threshold(T_A, 1.0, P_KPA, PARAMS_THREE, KIN4, {"film_onset_C": 150.0})
     except ValueError:
         return
     raise AssertionError("T_L above T_b was accepted")
@@ -177,13 +180,99 @@ def test_log_form_without_t_g0_is_rejected():
     raise AssertionError("log1p gas time ran without t_g0 and b")
 
 
-def test_default_fit_reproduces_parameter_study_d8():
-    """Fitting JP-4 location 5 with the defaults gives the parameter study's D8 optimum (t_g0 0.847 s, b 0.188)."""
+def test_air_only_fit_reproduces_parameter_study_d8():
+    """Fitting JP-4 location 5 with air-only gas cooling gives the parameter study's D8 optimum (t_g0 0.847 s, b 0.188)."""
     frame = pd.read_csv(ode3.TRIALS_DEFAULT)
-    result = ode3.fit(ode3.as_arrays(frame), KIN4)
+    result = ode3.fit(ode3.as_arrays(frame), KIN4, AIR)
     params = ode3.unpack(result.x)
     assert abs(params["t_g0"] - 0.847) < 0.01 and abs(params["b_g"] - 0.188) < 0.01, params
     assert abs(params["sigma"] - 26.5) < 0.2, params
+
+
+def test_default_fit_has_droplet_and_air_cooling():
+    """The default JP-4 fit has six parameters, with k_a near 0.46 1/s, t_g0 near 1.06 s and sigma near 26.6 K."""
+    frame = pd.read_csv(ode3.TRIALS_DEFAULT)
+    result = ode3.fit(ode3.as_arrays(frame), KIN4)
+    params = ode3.unpack(result.x)
+    assert len(result.x) == 6 and abs(result.fun - 31.635) < 0.01, (result.fun, params)
+    assert abs(params["k_a"] - 0.4633) < 0.01 and abs(params["sigma"] - 26.62) < 0.1, params
+    assert abs(params["t_g0"] - 1.062) < 0.02, params
+
+
+def test_t_g0_prior_is_log_normal_around_one_second():
+    """The default prior on ln t_g0 is N(ln 1 s, 1): it adds (ln t_g0)^2 / 2 to the objective, and nothing at 1 s."""
+    names, bounds, prior_mean, prior_sd, starts = ode3.form_setup(None)
+    index = names.index("log_t_g0")
+    assert np.isclose(prior_mean[index], 0.0) and np.isclose(prior_sd[index], 1.0)
+    frame = pd.read_csv(ode3.TRIALS_DEFAULT)
+    data = ode3.as_arrays(frame)
+    theta = np.r_[np.log([4.3, 0.42, 1.0, 26.6]), 0.3, np.log(0.46)]
+    longer = theta.copy()
+    longer[index] = np.log(30.0)
+    gap_with_prior = ode3.neg_log_posterior(longer, data, KIN4) - ode3.neg_log_posterior(theta, data, KIN4)
+    sd = ode3.PRIOR_SD_THREE.copy()
+    ode3.PRIOR_SD_THREE[index] = np.inf
+    try:
+        gap_without = ode3.neg_log_posterior(longer, data, KIN4) - ode3.neg_log_posterior(theta, data, KIN4)
+    finally:
+        ode3.PRIOR_SD_THREE[:] = sd
+    assert np.isclose(gap_with_prior - gap_without, 0.5 * np.log(30.0) ** 2), (gap_with_prior, gap_without)
+
+
+def test_three_term_gas_matches_numerical_solution():
+    """log I from the closed-form three-term gas stage against solve_ivp on dT/dt and dI/dt."""
+    scenario = ode3.scenario_with_defaults(None)
+    T_s, v = 960.0, 1.2
+    k_s, k_g, k_a = PARAMS_THREE["k_s"], PARAMS_THREE["k_g"], PARAMS_THREE["k_a"]
+    T_L = ode3.film_onset_K(KIN4["liquid"], scenario)
+    t_g = float(ode3.gas_time(np.array([v]), PARAMS_THREE, scenario)[0])
+
+    def rhs(t, y):
+        rate = np.exp(KIN4["n"] * np.log(P_KPA / ode3.P0_KPA) - KIN4["log_f"] - KIN4["E_over_R"] / y[0])
+        return [k_s * (T_s - y[0]) + k_g * (T_L - y[0]) + k_a * (T_A - y[0]), rate]
+    solution = solve_ivp(rhs, (0.0, t_g), [T_L, 0.0], rtol = 1e-11, atol = 1e-14)
+    numerical = np.log(solution.y[1, -1])
+    closed = float(ode3.log_progress(T_s, T_A, v, P_KPA, PARAMS_THREE, KIN4)[0])
+    assert abs(numerical - closed) < 1e-6, (numerical, closed)
+
+
+def test_three_term_without_droplet_cooling_is_the_air_form():
+    """With k_g near zero, droplet-and-air cooling with k_a gives the air-only threshold with k_g = k_a."""
+    theta = np.r_[np.log([3.0, 1e-12, 1.0, 30.0]), 0.3, np.log(0.5)]
+    air_theta = np.r_[np.log([3.0, 0.5, 1.0, 30.0]), 0.3]
+    T_a = np.full_like(VELOCITIES, T_A)
+    p = np.full_like(VELOCITIES, P_KPA)
+    three = ode3.threshold(T_a, VELOCITIES, p, ode3.unpack(theta), KIN4)
+    air = ode3.threshold(T_a, VELOCITIES, p, ode3.unpack(air_theta), KIN4, AIR)
+    assert np.max(np.abs(three - air)) < 1e-6, (three, air)
+
+
+def test_droplet_cooled_gas_ignores_air_temperature():
+    """With k_a near zero the droplet alone cools the gas, so a stream's MHSIT does not depend on the air temperature."""
+    params = ode3.unpack(np.r_[np.log([3.0, 0.5, 1.0, 30.0]), 0.3, np.log(1e-12)])
+    airs = np.array([290.0, 350.0, 450.0])
+    mhsit = ode3.threshold(airs, np.full(3, 1.2), np.full(3, P_KPA), params, KIN4)
+    assert np.ptp(mhsit) < 1e-6, mhsit
+    hotter_air = ode3.threshold(airs, np.full(3, 1.2), np.full(3, P_KPA), PARAMS_THREE, KIN4)
+    assert np.all(np.diff(hotter_air) < 0), hotter_air
+
+
+def test_spray_gas_is_cooled_by_air_only():
+    """After a spray evaporates there is no droplet, so its threshold does not depend on the droplet cooling rate k_g."""
+    spray = {"mode": "spray"}
+    weak = ode3.unpack(np.r_[np.log([3.0, 0.01, 1.0, 30.0]), 0.3, np.log(0.5)])
+    strong = ode3.unpack(np.r_[np.log([3.0, 5.0, 1.0, 30.0]), 0.3, np.log(0.5)])
+    assert abs(ode3.threshold(T_A, 1.2, P_KPA, weak, KIN4, spray)[0]
+               - ode3.threshold(T_A, 1.2, P_KPA, strong, KIN4, spray)[0]) < 1e-9
+
+
+def test_parameters_without_k_a_are_rejected_by_the_default():
+    """Air-only parameters (no k_a) with the default droplet-and-air cooling raise a clear error."""
+    try:
+        ode3.threshold(T_A, 1.0, P_KPA, PARAMS_LOG, KIN4)
+    except ValueError:
+        return
+    raise AssertionError("droplet-and-air cooling ran without k_a")
 
 
 def test_k_d_override_and_k_ad_multiplier():
@@ -197,7 +286,7 @@ def test_k_d_override_and_k_ad_multiplier():
 
 def test_streams_never_hit_the_film_gate():
     """For the report's 10 s streams the film threshold is far below the chemistry threshold."""
-    for params, scenario in ((PARAMS_LOG, None), (PARAMS, HYPOT)):
+    for params, scenario in ((PARAMS_THREE, None), (PARAMS_LOG, AIR), (PARAMS, HYPOT)):
         stage = ode3.stages(900.0, T_A, VELOCITIES, P_KPA, params, KIN4, scenario)
         assert np.all(stage["T_film"] < stage["T_chem"] - 300.0), (stage["T_film"], stage["T_chem"])
 

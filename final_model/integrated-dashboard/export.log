@@ -1,8 +1,5 @@
-JP-4: MAP [ 1.3147 -0.8299 -0.1665  3.2782  0.1881], Hessian eigenvalues [8.800000e-02 3.163000e+00 2.389400e+01 1.552660e+02 5.577941e+03]
 JP-8: MAP [ 0.3212 -0.7999  1.0668  4.1343  0.2373], Hessian eigenvalues [1.02000e-01 2.77500e+00 1.57620e+01 2.64090e+01 8.98776e+02]
-chains and fold fits done in 319 s
-JP-4 acceptance [0.232 0.178 0.236 0.244] R-hat {'log_k_s': 1.012, 'log_k_g': 1.011, 'log_t_g0': 1.018, 'log_sigma': 1.011, 'b_g': 1.035} ESS {'log_k_s': 452, 'log_k_g': 480, 'log_t_g0': 468, 'log_sigma': 831, 'b_g': 296}
-JP-4 screening [{'policy': 'fixed_200c', 'label': '200 °C screen', 'detected': 27, 'missed': 0, 'false_flags': 51}, {'policy': 'ode_50', 'label': 'ODE3 · 50% cutoff', 'detected': 21, 'missed': 6, 'false_flags': 14}, {'policy': 'logistic_50', 'label': 'Logistic · 50% cutoff', 'detected': 18, 'missed': 9, 'false_flags': 6}, {'policy': 'ode_target95', 'label': 'ODE3 · 95% target', 'detected': 25, 'missed': 2, 'false_flags': 35}, {'policy': 'logistic_target95', 'label': 'Logistic · 95% target', 'detected': 26, 'missed': 1, 'false_flags': 37}] {'ode': 0.18522676938146881, 'logistic': 0.14461970410398342, 'fixed_200c': 0.6538461538461539}
-JP-8 acceptance [0.252 0.209 0.121 0.14 ] R-hat {'log_k_s': 1.01, 'log_k_g': 1.016, 'log_t_g0': 1.005, 'log_sigma': 1.016, 'b_g': 1.026} ESS {'log_k_s': 440, 'log_k_g': 627, 'log_t_g0': 475, 'log_sigma': 343, 'b_g': 315}
+chains and fold fits done in 222 s
+JP-8 acceptance [0.159 0.132 0.16  0.172] R-hat {'log_k_s': 1.009, 'log_k_g': 1.015, 'log_t_g0': 1.008, 'log_sigma': 1.008, 'b_g': 1.02} ESS {'log_k_s': 470, 'log_k_g': 586, 'log_t_g0': 380, 'log_sigma': 613, 'b_g': 284}
 JP-8 screening [{'policy': 'fixed_200c', 'label': '200 °C screen', 'detected': 32, 'missed': 0, 'false_flags': 57}, {'policy': 'ode_50', 'label': 'ODE3 · 50% cutoff', 'detected': 17, 'missed': 15, 'false_flags': 9}, {'policy': 'logistic_50', 'label': 'Logistic · 50% cutoff', 'detected': 14, 'missed': 18, 'false_flags': 6}, {'policy': 'ode_target95', 'label': 'ODE3 · 95% target', 'detected': 29, 'missed': 3, 'false_flags': 48}, {'policy': 'logistic_target95', 'label': 'Logistic · 95% target', 'detected': 29, 'missed': 3, 'false_flags': 42}] {'ode': 0.2120409582370518, 'logistic': 0.20449987106237671, 'fixed_200c': 0.6404494382022472}
-wrote js/data.js in 321 s
+wrote js/data.js in 223 s

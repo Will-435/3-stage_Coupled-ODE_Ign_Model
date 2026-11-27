@@ -9,7 +9,7 @@ JP-8 boils at 192 deg C against 99 deg C for JP-4. If the film gate is physical,
 JP-8 a higher floor at low air speed. G4 tests that directly.
 
 Run from this folder with the project venv after parameter_study_check.py (about 5 min on 14 cores):
-    ../venv/bin/python parameter_study_jp8.py
+    ../../venv/bin/python parameter_study_jp8.py
 Writes parameter_study/jp8_transfer.json.
 """
 

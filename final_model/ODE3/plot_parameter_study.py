@@ -2,7 +2,7 @@
 Figures for parameter_study.py. Reads parameter_study/results.json and writes PNGs next to it.
 
 Run from this folder with the project venv:
-    ../venv/bin/python plot_parameter_study.py [path/to/results.json]
+    ../../venv/bin/python plot_parameter_study.py [path/to/results.json]
 """
 
 import json

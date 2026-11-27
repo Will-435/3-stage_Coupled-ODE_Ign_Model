@@ -10,7 +10,7 @@ one held out. Here every fit (all rows and each fold) starts only from a fixed g
     plus the defaults, ODE3's four base starts and 4 random draws
 
 Run from this folder with the project venv (about 10 min on 14 cores):
-    ../venv/bin/python parameter_study_check.py
+    ../../venv/bin/python parameter_study_check.py
 Writes parameter_study/check.json.
 """
 

@@ -12,7 +12,7 @@ Parts
         starts in part D missed a region where the gate binds), with held-out Brier.
 
 Run from this folder with the project venv after parameter_study.py (about 10 min on 14 cores):
-    ../venv/bin/python parameter_study_refine.py
+    ../../venv/bin/python parameter_study_refine.py
 Writes parameter_study/refine.json.
 """
 

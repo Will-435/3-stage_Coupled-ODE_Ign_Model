@@ -131,6 +131,23 @@
     return { velocities, ode, logistic };
   }
 
+  // Surface temperature (deg C) at which ODE3 gives ignition probability P, against air speed, for each P in targets:
+  // T_P = MHSIT + sigma * inverse-Phi(P) for every posterior draw, summarised as the median and 95% band
+  const Z_OF_P = { 0.5: 0, 0.1: -1.2815515655446004, 0.01: -2.3263478740408408 };
+  function ignitionLines(fuel, cond, velocities, targets, drawLimit) {
+    const kins = drawKinetics(fuel, drawLimit || 150);
+    const lines = targets.map(p => ({ p, lo: [], med: [], hi: [] }));
+    for (const U of velocities) {
+      const c = Object.assign({}, cond, { U });
+      const mh = kins.map(kin => ({ T: streamMHSIT(kin, c) - ZERO_C, sigma: kin.fit.sigma }));
+      lines.forEach(line => {
+        const b = band(mh.map(m => m.T + m.sigma * Z_OF_P[line.p]));
+        line.lo.push(b.lo); line.med.push(b.med); line.hi.push(b.hi);
+      });
+    }
+    return { velocities, lines };
+  }
+
   // How well the data constrain ODE3 at the operating point: the width of the 95% credible band on the 50% ignition
   // temperature (MHSIT) here, compared with its width at the trials' conditions (95th percentile)
   function support(fuel, cond) {
@@ -174,6 +191,6 @@
     return { pEvent: band(pEvent), expected: band(expected), draws: pEvent.length, sampled: sample.length };
   }
 
-  const api = { probabilitySweep, boundary, support, rigInterval, band, logisticLogit, logisticPhi };
+  const api = { probabilitySweep, boundary, ignitionLines, support, rigInterval, band, logisticLogit, logisticPhi };
   root.MCIBayes = api;
 })(typeof window !== 'undefined' ? window : globalThis);

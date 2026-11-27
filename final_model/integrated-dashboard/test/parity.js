@@ -1,5 +1,5 @@
 // Parity test: the JavaScript port (js/model.js) against ODE3 itself (test/reference_cases.json, written by
-// export_params.py). Run from the monte-carlo-ignition folder:
+// export_dashboard_data.py). Run from the integrated-dashboard folder:
 //     node test/parity.js
 
 'use strict';
