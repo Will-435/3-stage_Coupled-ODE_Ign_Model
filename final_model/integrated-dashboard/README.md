@@ -101,7 +101,7 @@ This takes about 6 minutes on 14 cores. It reads the workbook and refits everyth
 
 ## Report figures
 
-`make_figures.py` writes 27 matplotlib figures for the report to `../data_outputs/`, as 300 dpi PNG files. They cover:
+`make_figures.py` writes 27 matplotlib figures for the report to `../data_outputs/`, as 200 dpi PNG files with no text smaller than 18 pt (`FONTSIZE`). They cover:
 - the physical model
 - the data and the model comparison
 - Bayesian uncertainty, including scalar maps

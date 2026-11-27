@@ -155,10 +155,7 @@ SURFACE_THICKNESS_M = 0.008
 RIG_X_MARGIN_M = 0.03
 RIG_TOP_MARGIN_M = 0.03
 FLOOR_DEPTH_M = 0.015
-SINGLE_DROPLET_TITLE_SIZE = 17
-SINGLE_DROPLET_AXIS_LABEL_SIZE = 15
-SINGLE_DROPLET_LABEL_SIZE = 13
-SINGLE_DROPLET_TICK_SIZE = 12
+SINGLE_DROPLET_TITLE_SIZE = 24
 SINGLE_DROPLET_TOP_MARGIN_M = 0.05
 STREAM_ALPHA_TAIL = 0.08
 STREAM_ALPHA_HEAD = 0.55
@@ -189,47 +186,52 @@ UNCERTAINTY_MAP = LinearSegmentedColormap.from_list("white_to_blue", [WHITE, "#c
 SUPPORT_MAP = LinearSegmentedColormap.from_list("white_to_green", [WHITE, "#c4ead8", "#5cc394", GREEN, "#0a4a2e"])
 DIFFERENCE_MAP = LinearSegmentedColormap.from_list("blue_grey_red", [BLUE, "#9fb2e8", "#e3e3e3", "#e8a39b", RED])
 
-# Figure style
-DPI = 300
-SIZE_SINGLE = (6.4, 4.2)
-SIZE_WIDE = (10.5, 4.2)
-SIZE_TRIPLE = (11.5, 3.9)
-SIZE_SIX = (12.5, 6.4)
-SIZE_RIG = (9.5, 4.4)
-SIZE_MAP = (6.8, 4.6)
-LINE_MAIN = 1.8
-LINE_SECOND = 1.3
-LINE_THIN = 0.8
-LINE_STREAM = 0.9
-LINE_REFERENCE = 1.0
+# Figure style. FONTSIZE is the smallest text in any figure. Legends use LEGEND_FONTSIZE and axis labels
+# AXIS_LABEL_FONTSIZE. The figures are about 1.8 times larger than at 10 pt text, so the layout still fits, and saved
+# at 200 dpi, which is about 360 dpi when scaled to the same printed width.
+FONTSIZE = 18
+LEGEND_FONTSIZE = 19
+AXIS_LABEL_FONTSIZE = 19
+TITLE_FONTSIZE = 21
+SUPTITLE_FONTSIZE = 23
+DPI = 200
+SIZE_SINGLE = (11.5, 7.6)
+SIZE_WIDE = (19.0, 7.6)
+SIZE_TRIPLE = (21.0, 7.2)
+SIZE_SIX = (22.0, 11.5)
+SIZE_RIG = (17.0, 7.9)
+SIZE_MAP = (12.2, 8.3)
+LINE_MAIN = 2.9
+LINE_SECOND = 2.1
+LINE_THIN = 1.3
+LINE_STREAM = 1.4
+LINE_REFERENCE = 1.6
 BAND_ALPHA = 0.2
 SOFT_ALPHA = 0.12
 HISTOGRAM_ALPHA = 0.75
-MARKER_AREA = 30
-SMALL_MARKER_AREA = 10
-MARKER_SIZE = 6
-PIN_SIZE = 4.5
-LEAK_SIZE = 8
-EDGE_WIDTH = 0.7
+MARKER_AREA = 75
+SMALL_MARKER_AREA = 22
+MARKER_SIZE = 10
+PIN_SIZE = 7.5
+LEAK_SIZE = 14
+EDGE_WIDTH = 1.1
 BAR_HEIGHT = 0.36
 BAR_WIDTH = 0.6
 BAR_GAP_FRACTION = 0.9
 TEXT_TOP = 0.96
 TEXT_MIDDLE = 0.5
 TEXT_LOW = 0.3
+BOILING_LABEL_FRACTION = 0.25       # boiling-point label starts a quarter of the way along the time axis
 GAS_TIME_HEADROOM = 5.0
 SUPPORT_COLOUR_STEP_K = 50.0
 LEGEND_ABOVE_SCREEN = (0.0, 0.08)
+LEGEND_BELOW_AXIS = (0.5, -0.16)          # legend centred under the x-axis label
 LEGEND_ABOVE_PANEL_SCREEN = (0.0, 0.22)
 RUG_HEIGHT = 0.03
-FONT_LABEL = 9
-FONT_NOTE = 8.5
-FONT_SMALL = 8
-FONT_TINY = 7.5
-BAR_LABEL_PADDING = 4
+BAR_LABEL_PADDING = 6
 BAR_AXIS_HEADROOM = 1.15
-CAP_SIZE = 3
-STAR_SIZE = 12
+CAP_SIZE = 5
+STAR_SIZE = 20
 DATE_ROTATION_DEG = 40
 TRIAL_PANEL_RATIOS = [1.15, 1.0]
 SUPTITLE_HEIGHT = 0.99
@@ -239,9 +241,9 @@ PROBABILITY_AXIS_PADDING = 0.04
 DIFFERENCE_MINIMUM_RANGE = 0.1
 LEGEND_BELOW_ARROW = (0.0, 0.88)
 LEGEND_BELOW_LABEL = (0.0, 0.9)
-SURFACE_LABEL_OFFSET = (0, 8)
-LEAK_LABEL_OFFSET = (0, 9)
-DROPLET_LABEL_OFFSET = (-14, -16)
+SURFACE_LABEL_OFFSET = (0, 12)
+LEAK_LABEL_OFFSET = (0, 14)
+DROPLET_LABEL_OFFSET = (-22, -26)
 AIR_ARROW_START = (0.12, 0.92)
 AIR_ARROW_END = (0.30, 0.92)
 AIR_LABEL_POSITION = (0.31, 0.92)
@@ -250,12 +252,17 @@ DASHED = (0, (5, 3))
 DOTTED = (0, (1, 2))
 DASH_DOT = (0, (6, 2, 1, 2))
 REPORT_STYLE = {"font.family": "serif", "font.serif": ["STIXGeneral", "DejaVu Serif"], "mathtext.fontset": "stix",
-                "font.size": 10, "axes.titlesize": 11, "axes.labelsize": 10, "legend.fontsize": 8.5,
-                "xtick.labelsize": 9, "ytick.labelsize": 9, "axes.linewidth": 0.8, "axes.edgecolor": BLACK,
+                "font.size": FONTSIZE, "axes.titlesize": TITLE_FONTSIZE, "axes.labelsize": AXIS_LABEL_FONTSIZE,
+                "legend.fontsize": LEGEND_FONTSIZE, "legend.title_fontsize": LEGEND_FONTSIZE,
+                "figure.titlesize": SUPTITLE_FONTSIZE,
+                "xtick.labelsize": FONTSIZE, "ytick.labelsize": FONTSIZE, "axes.linewidth": 1.2,
+                "axes.edgecolor": BLACK,
+                "xtick.major.size": 6.0, "ytick.major.size": 6.0, "xtick.major.width": 1.2, "ytick.major.width": 1.2,
+                "xtick.minor.size": 3.5, "ytick.minor.size": 3.5, "xtick.minor.width": 1.0, "ytick.minor.width": 1.0,
                 "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True,
                 "axes.grid": False, "legend.frameon": True, "legend.framealpha": 0.92, "legend.edgecolor": "#bdbdbd",
                 "legend.fancybox": False, "figure.facecolor": WHITE, "axes.facecolor": WHITE,
-                "savefig.facecolor": WHITE, "hatch.linewidth": 0.6}
+                "savefig.facecolor": WHITE, "hatch.linewidth": 1.0}
 
 
 def apply_report_style():
@@ -618,7 +625,7 @@ def shade_untested_speeds(axis, fastest_tested, top_speed, label_height = TEXT_T
     if fastest_tested < top_speed:
         axis.axvspan(fastest_tested, top_speed, color = LIGHT_GREY, lw = 0, zorder = 0)
         axis.text(top_speed, label_height, "untested  ", transform = axis.get_xaxis_transform(), ha = "right",
-                  va = "top", fontsize = FONT_SMALL, color = DARK_GREY, style = "italic")
+                  va = "top", fontsize = FONTSIZE, color = DARK_GREY, style = "italic")
 
 
 def overlay_trials(axis, x_values, y_values, fires, with_labels = True):
@@ -705,7 +712,7 @@ def figure_gas_heating(conditions, fit_parameters, kinetic_data, output_director
     axis.axvspan(gas_time, times[-1], color = LIGHT_GREY, lw = 0)
     axis.axvline(gas_time, color = BLACK, lw = LINE_REFERENCE, ls = DASHED)
     axis.text(gas_time, TEXT_LOW, f"gas leaves the hot zone \n$t_g$ = {gas_time:.2f} s ",
-              transform = axis.get_xaxis_transform(), ha = "right", va = "top", fontsize = FONT_NOTE)
+              transform = axis.get_xaxis_transform(), ha = "right", va = "top", fontsize = FONTSIZE)
     # coolest surface
     axis.plot(times, cool_c, color = RED_RAMP[0], lw = LINE_MAIN, label = f"Surface {SURFACE_COOL_C:.0f} °C")
     # second surface
@@ -718,8 +725,9 @@ def figure_gas_heating(conditions, fit_parameters, kinetic_data, output_director
     axis.plot(times, hot_c, color = RED_RAMP[3], lw = LINE_MAIN, label = f"Surface {SURFACE_HOT_C:.0f} °C")
     # starting temperature of the gas
     axis.axhline(boiling_c, color = MID_GREY, lw = LINE_REFERENCE, ls = DOTTED)
-    axis.text(times[-1], boiling_c, f"boiling point {boiling_c:.0f} °C (start)  ", ha = "right", va = "bottom",
-              fontsize = FONT_NOTE, color = DARK_GREY)
+    axis.text(times[-1] * BOILING_LABEL_FRACTION, boiling_c, f"boiling point {boiling_c:.0f} °C (start)",
+              ha = "left", va = "bottom",
+              fontsize = FONTSIZE, color = DARK_GREY)
     axis.set(xlim = (0.0, times[-1]), xlabel = "Time since the fuel film forms (s)", ylabel = "Gas temperature (°C)",
              title = f"Gas heating next to the hot surface ({FUEL}, {conditions['U']:.2f} m/s, "
                      f"{conditions['T_a_C']:.1f} °C air)")
@@ -753,10 +761,10 @@ def figure_ignition_clock(conditions, fit_parameters, kinetic_data, output_direc
     axis.axvspan(gas_time, times[-1], color = LIGHT_GREY, lw = 0)
     axis.axvline(gas_time, color = BLACK, lw = LINE_REFERENCE, ls = DASHED)
     axis.text(gas_time, TEXT_TOP, f"  $t_g$ = {gas_time:.2f} s", transform = axis.get_xaxis_transform(), va = "top",
-              fontsize = FONT_NOTE)
+              fontsize = FONTSIZE)
     # ignition line
     axis.axhline(1.0, color = BLACK, lw = LINE_REFERENCE)
-    axis.text(times[1], 1.0, "ignition, I = 1", va = "bottom", fontsize = FONT_NOTE)
+    axis.text(times[1], 1.0, "ignition, I = 1", va = "bottom", fontsize = FONTSIZE)
     # coolest surface
     axis.plot(times[1:], cool[1:], color = RED_RAMP[0], lw = LINE_MAIN, label = f"Surface {SURFACE_COOL_C:.0f} °C")
     # second surface
@@ -838,7 +846,7 @@ def figure_gas_time(conditions, data, fit_parameters, speeds, fastest_tested, ou
     trial_speeds = np.array(data["trials"]["U"])
 
     figure, axis = plt.subplots(figsize = SIZE_SINGLE)
-    shade_untested_speeds(axis, fastest_tested, speeds[-1])
+    shade_untested_speeds(axis, fastest_tested, speeds[-1], TEXT_LOW)
     # posterior band and median
     axis.fill_between(speeds, low, high, color = BLUE, alpha = BAND_ALPHA, lw = 0, label = "95% credible band")
     axis.plot(speeds, median, color = BLUE, lw = LINE_MAIN, label = "Posterior median")
@@ -898,7 +906,7 @@ def figure_limiting_stage(conditions, data, fit_parameters, kinetic_data, speeds
     axis.axhline(SCREEN_TEMPERATURE_C, color = BLACK, lw = LINE_REFERENCE, ls = DOTTED, label = "Fixed 200 °C screen")
     axis.set(xlim = (0.0, speeds[-1]), xlabel = "Air speed (m/s)", ylabel = "Surface temperature (°C)",
              title = "Which stage sets the ignition temperature of a stream")
-    axis.legend(loc = "center right")
+    axis.legend(loc = "center left")
     save_figure(figure, output_directory / "05_ode3_limiting_stage.png")
 
 
@@ -999,7 +1007,7 @@ def figure_probability(conditions, data, parameter_sets, sigmas, kinetic_data, o
              title = f"Ignition probability at {conditions['U']:.2f} m/s, {conditions['T_a_C']:.1f} °C air, "
                      f"{conditions['p_kPa']:.1f} kPa")
     percent_axis(axis)
-    axis.legend(loc = "lower right")
+    axis.legend(loc = "upper center", bbox_to_anchor = LEGEND_BELOW_AXIS, ncol = 2)
     save_figure(figure, output_directory / "07_ignition_probability.png")
 
 
@@ -1027,15 +1035,15 @@ def figure_screening(data, output_directory):
     # false flags
     flag_bars = axis.barh(positions + BAR_HEIGHT / 2, false_flags, height = BAR_HEIGHT, color = BLUE,
                           edgecolor = WHITE, hatch = "///", label = "False flags")
-    axis.bar_label(missed_bars, padding = BAR_LABEL_PADDING, fontsize = FONT_NOTE)
-    axis.bar_label(flag_bars, padding = BAR_LABEL_PADDING, fontsize = FONT_NOTE)
+    axis.bar_label(missed_bars, padding = BAR_LABEL_PADDING, fontsize = FONTSIZE)
+    axis.bar_label(flag_bars, padding = BAR_LABEL_PADDING, fontsize = FONTSIZE)
     axis.set_yticks(positions, labels)
     axis.invert_yaxis()
     screening = data["screening"]
     axis.set(xlabel = "Held-out trials",
              title = f"Screening on held-out test dates ({screening['trials']} trials, {screening['fires']} fires)")
     axis.set_xlim(0, max(max(missed), max(false_flags)) * BAR_AXIS_HEADROOM)
-    axis.legend(loc = "lower right")
+    axis.legend(loc = "center right")
     save_figure(figure, output_directory / "08_screening_miss_or_flag.png")
 
 
@@ -1060,7 +1068,7 @@ def figure_brier(data, base_rate_brier, output_directory):
 
     figure, axis = plt.subplots(figsize = SIZE_SINGLE)
     bars = axis.bar(labels, values, width = BAR_WIDTH, color = colours, edgecolor = WHITE, hatch = hatches)
-    axis.bar_label(bars, fmt = "%.3f", padding = BAR_LABEL_PADDING, fontsize = FONT_LABEL)
+    axis.bar_label(bars, fmt = "%.3f", padding = BAR_LABEL_PADDING, fontsize = FONTSIZE)
     axis.set(ylabel = "Held-out Brier score (lower is better)", ylim = (0.0, max(values) * BAR_AXIS_HEADROOM),
              title = "Held-out Brier score, each test date left out in turn")
     save_figure(figure, output_directory / "09_held_out_brier.png")
@@ -1118,7 +1126,7 @@ def figure_boundaries(conditions, data, mhsit_matrix, speeds, fastest_tested, we
              ylabel = "Surface temperature (°C)",
              title = f"50% ignition boundary, 95% bands ({conditions['T_a_C']:.1f} °C air, "
                      f"{conditions['p_kPa']:.1f} kPa)")
-    axis.legend(loc = "lower left", bbox_to_anchor = LEGEND_ABOVE_SCREEN, fontsize = FONT_SMALL)
+    axis.legend(loc = "lower left", bbox_to_anchor = LEGEND_ABOVE_SCREEN, fontsize = LEGEND_FONTSIZE)
     save_figure(figure, output_directory / "10_ignition_boundaries.png")
 
 
@@ -1235,7 +1243,7 @@ def figure_posterior_marginals(data, output_directory):
     axes[0, 0].axvline(np.median(wall_rates), color = BLACK, lw = LINE_SECOND, ls = DASHED, label = "Posterior median")
     axes[0, 0].set(xscale = "log", xlabel = "$k_s$, surface heating rate (1/s)", ylabel = "Posterior draws",
                    title = "(a)")
-    axes[0, 0].legend(loc = "upper left", fontsize = FONT_TINY)
+    axes[0, 0].legend(loc = "upper left", fontsize = LEGEND_FONTSIZE)
     # (b) droplet cooling rate
     axes[0, 1].hist(droplet_rates, bins = log_bins(droplet_rates), color = BLUE, alpha = HISTOGRAM_ALPHA,
                     edgecolor = WHITE)
@@ -1326,14 +1334,14 @@ def figure_mcmc_diagnostics(data, output_directory):
     figure, (left, right) = plt.subplots(1, 2, figsize = SIZE_WIDE)
     # (a) split R-hat
     rhat_bars = left.bar(labels, rhat, width = BAR_WIDTH, color = BLUE, edgecolor = WHITE)
-    left.bar_label(rhat_bars, fmt = "%.3f", padding = BAR_LABEL_PADDING, fontsize = FONT_NOTE)
+    left.bar_label(rhat_bars, fmt = "%.3f", padding = BAR_LABEL_PADDING, fontsize = FONTSIZE)
     left.axhline(RHAT_TARGET, color = RED, lw = LINE_SECOND, ls = DASHED, label = f"Target, below {RHAT_TARGET}")
     left.set(ylim = (lowest_rhat, RHAT_TARGET * (1 + (RHAT_TARGET - lowest_rhat) / 2)), ylabel = "Split R-hat",
              title = f"(a) Mixing across {diagnostics['chains']} chains")
     left.legend(loc = "upper right")
     # (b) effective sample size
     ess_bars = right.bar(labels, ess, width = BAR_WIDTH, color = GREEN, edgecolor = WHITE, hatch = "///")
-    right.bar_label(ess_bars, fmt = "%.0f", padding = BAR_LABEL_PADDING, fontsize = FONT_NOTE, bbox = LABEL_BOX)
+    right.bar_label(ess_bars, fmt = "%.0f", padding = BAR_LABEL_PADDING, fontsize = FONTSIZE, bbox = LABEL_BOX)
     right.axhline(ESS_TARGET, color = RED, lw = LINE_SECOND, ls = DASHED, label = f"{ESS_TARGET} (100 per chain)")
     right.set(ylabel = "Effective sample size", ylim = (0, max(max(ess), ESS_TARGET) * BAR_AXIS_HEADROOM),
               title = f"(b) {diagnostics['iterations']:,} iterations per chain, {diagnostics['burn_in']:,} burn-in")
@@ -1437,7 +1445,7 @@ def figure_probability_map(conditions, data, cube, speeds, temperatures, fastest
                            shading = "gouraud", rasterized = True)
     contours = axis.contour(speeds, temperatures, median_map.T, levels = PROBABILITY_CONTOURS, colors = BLACK,
                             linewidths = LINE_THIN)
-    axis.clabel(contours, fmt = lambda level: f"{PERCENT * level:g}%", fontsize = FONT_SMALL)
+    axis.clabel(contours, fmt = lambda level: f"{PERCENT * level:g}%", fontsize = FONTSIZE)
     overlay_trials(axis, np.array(trials["U"]), np.array(trials["T_s_C"]), np.array(trials["fire"]) == 1)
     axis.axvline(fastest_tested, color = BLACK, lw = LINE_REFERENCE, ls = DASHED, label = "Fastest trial")
     colour_bar = figure.colorbar(mesh, ax = axis, label = "Posterior median ignition probability")
@@ -1445,7 +1453,7 @@ def figure_probability_map(conditions, data, cube, speeds, temperatures, fastest
     axis.set(xlim = (0.0, speeds[-1]), ylim = (temperatures[0], temperatures[-1]), xlabel = "Air speed (m/s)",
              ylabel = "Surface temperature (°C)",
              title = f"ODE3 ignition probability ({conditions['T_a_C']:.1f} °C air, {conditions['p_kPa']:.1f} kPa)")
-    axis.legend(loc = "lower right", fontsize = FONT_SMALL)
+    axis.legend(loc = "lower right", fontsize = LEGEND_FONTSIZE)
     save_figure(figure, output_directory / "16_bayesian_probability_map.png")
 
 
@@ -1484,7 +1492,7 @@ def figure_uncertainty_map(conditions, data, cube, speeds, temperatures, fastest
     axis.set(xlim = (0.0, speeds[-1]), ylim = (temperatures[0], temperatures[-1]), xlabel = "Air speed (m/s)",
              ylabel = "Surface temperature (°C)",
              title = f"Uncertainty in ODE3's ignition probability ({conditions['T_a_C']:.1f} °C air)")
-    axis.legend(loc = "lower right", fontsize = FONT_SMALL)
+    axis.legend(loc = "lower right", fontsize = LEGEND_FONTSIZE)
     save_figure(figure, output_directory / "17_bayesian_uncertainty_map.png")
 
 
@@ -1534,7 +1542,7 @@ def figure_support_map(conditions, data, parameter_sets, kinetic_data, fastest_t
     figure.colorbar(mesh, ax = axis, label = "Width of the 95% band on the 50% temperature (K)")
     axis.set(xlim = (0.0, speeds[-1]), ylim = SUPPORT_AIR_RANGE_C, xlabel = "Air speed (m/s)",
              ylabel = "Air temperature (°C)", title = f"Data support for ODE3 ({conditions['p_kPa']:.1f} kPa)")
-    axis.legend(loc = "upper right", fontsize = FONT_SMALL)
+    axis.legend(loc = "upper right", fontsize = LEGEND_FONTSIZE)
     save_figure(figure, output_directory / "18_bayesian_data_support_map.png")
 
 
@@ -1579,7 +1587,7 @@ def figure_difference_map(conditions, data, cube, speeds, temperatures, weight_d
     axis.set(xlim = (0.0, speeds[-1]), ylim = (temperatures[0], temperatures[-1]), xlabel = "Air speed (m/s)",
              ylabel = "Surface temperature (°C)",
              title = f"Where the two models disagree ({conditions['T_a_C']:.1f} °C air)")
-    axis.legend(handles = handles, loc = "lower right", fontsize = FONT_SMALL)
+    axis.legend(handles = handles, loc = "lower right", fontsize = LEGEND_FONTSIZE)
     save_figure(figure, output_directory / "19_model_difference_map.png")
 
 
@@ -1690,7 +1698,7 @@ def rig_limits(conditions, paths, top_margin = RIG_TOP_MARGIN_M):
     return x_limits, y_limits
 
 
-def draw_rig_geometry(axis, conditions, x_limits, y_limits, label_size = FONT_NOTE):
+def draw_rig_geometry(axis, conditions, x_limits, y_limits, label_size = FONTSIZE):
     """
     Draws the rig: the smooth floor, the hot surface as a red rectangle, the leak point and the air-flow arrow.
 
@@ -1760,20 +1768,20 @@ def figure_single_droplet(conditions, rig, output_directory):
     outcome_text = "ignited" if droplet["outcome"] == "ignited" else droplet["outcome"]
 
     figure, axis = plt.subplots(figsize = SIZE_RIG)
-    draw_rig_geometry(axis, conditions, x_limits, y_limits, SINGLE_DROPLET_LABEL_SIZE)
+    draw_rig_geometry(axis, conditions, x_limits, y_limits, FONTSIZE)
     # faded flow line
     axis.add_collection(LineCollection(segments, colors = fade, linewidths = LINE_STREAM, zorder = 4))
     # the droplet leading the flow line
     axis.plot(path[-1, 0], path[-1, 1], "o", color = BLACK, ms = PIN_SIZE, zorder = 10)
     axis.annotate(f"Droplet, D = {diameter_um:.0f} µm\nflight {droplet['t']:.2f} s, {outcome_text}",
                   xy = (path[-1, 0], path[-1, 1]), xytext = DROPLET_LABEL_OFFSET, textcoords = "offset points",
-                  ha = "right", va = "top", fontsize = SINGLE_DROPLET_LABEL_SIZE, bbox = LABEL_BOX,
+                  ha = "right", va = "top", fontsize = FONTSIZE, bbox = LABEL_BOX,
                   arrowprops = dict(arrowstyle = "-", color = BLACK, lw = LINE_THIN), zorder = 10)
     axis.set(xlim = x_limits, ylim = y_limits, aspect = "equal")
-    axis.set_xlabel("Distance from the leak (m)", fontsize = SINGLE_DROPLET_AXIS_LABEL_SIZE)
-    axis.set_ylabel("Height above the floor (m)", fontsize = SINGLE_DROPLET_AXIS_LABEL_SIZE)
+    axis.set_xlabel("Distance from the leak (m)", fontsize = AXIS_LABEL_FONTSIZE)
+    axis.set_ylabel("Height above the floor (m)", fontsize = AXIS_LABEL_FONTSIZE)
     axis.set_title("One droplet from the leak to the hot surface", fontsize = SINGLE_DROPLET_TITLE_SIZE)
-    axis.tick_params(labelsize = SINGLE_DROPLET_TICK_SIZE)
+    axis.tick_params(labelsize = FONTSIZE)
     save_figure(figure, output_directory / "20_monte_carlo_single_droplet.png")
 
 
@@ -1816,7 +1824,7 @@ def figure_flow_lines(conditions, rig, output_directory):
     axis.set(xlim = x_limits, ylim = y_limits, aspect = "equal", xlabel = "Distance from the leak (m)",
              ylabel = "Height above the floor (m)",
              title = f"Droplet flow lines: {len(drawn)} of {conditions['n']:,} droplets (seed {conditions['seed']})")
-    axis.legend(loc = "upper left", bbox_to_anchor = LEGEND_BELOW_ARROW, fontsize = FONT_SMALL)
+    axis.legend(loc = "upper left", bbox_to_anchor = LEGEND_BELOW_ARROW, fontsize = LEGEND_FONTSIZE)
     save_figure(figure, output_directory / "21_monte_carlo_flow_lines.png")
 
 
@@ -1885,7 +1893,7 @@ def figure_droplet_sizes(conditions, rig, output_directory):
              color = RED, edgecolor = WHITE, label = "Hit and ignited")
     axis.axvline(conditions["smd_um"], color = BLACK, lw = LINE_REFERENCE, ls = DASHED)
     axis.text(conditions["smd_um"], TEXT_TOP, f"Sauter mean {conditions['smd_um']:.0f} µm ", ha = "right", va = "top",
-              fontsize = FONT_NOTE, transform = axis.get_xaxis_transform())
+              fontsize = FONTSIZE, transform = axis.get_xaxis_transform())
     axis.set_xscale("log")
     axis.set_xticks(ticks, [f"{tick:g}" for tick in ticks])
     axis.xaxis.set_minor_formatter(NullFormatter())
@@ -1918,7 +1926,7 @@ def figure_outcomes(conditions, rig, output_directory):
     bars = axis.barh(labels, shares, height = BAR_WIDTH, color = colours, edgecolor = WHITE)
     axis.bar_label(bars, labels = [f"{count:,} ({share:.1f}%)" for count, share in zip(counts, shares)],
                    padding = BAR_LABEL_PADDING,
-                   fontsize = FONT_NOTE)
+                   fontsize = FONTSIZE)
     axis.invert_yaxis()
     axis.set(xlim = (0.0, PERCENT), xlabel = "Share of the leaked fuel (%)",
              title = f"Outcomes: leak-event ignition probability {PERCENT * rig['pEvent']:.1f}% "
@@ -1968,7 +1976,7 @@ def figure_droplet_flight(conditions, rig, output_directory):
     left.set_xticks(ticks, [f"{tick:g}" for tick in ticks])
     left.xaxis.set_minor_formatter(NullFormatter())
     left.set(xlabel = "Droplet diameter (µm)", ylabel = "Flight time (s)", title = "(a) Time in flight")
-    left.legend(loc = "upper right", fontsize = FONT_SMALL)
+    left.legend(loc = "lower left", fontsize = LEGEND_FONTSIZE)
     # (b) missed the surface
     right.scatter(diameters[missed], end_heights[missed], s = SMALL_MARKER_AREA, marker = "s", color = GREEN,
                   alpha = HISTOGRAM_ALPHA, linewidths = 0)
@@ -1986,7 +1994,7 @@ def figure_droplet_flight(conditions, rig, output_directory):
     right.xaxis.set_minor_formatter(NullFormatter())
     right.set(xlabel = "Droplet diameter (µm)", ylabel = "Height at the surface plane (m)",
               title = "(b) Where each droplet arrives")
-    right.legend(loc = "upper left", fontsize = FONT_SMALL)
+    right.legend(loc = "upper left", fontsize = LEGEND_FONTSIZE)
     figure.suptitle(f"Droplet flight by size ({conditions['n']:,} droplets, {conditions['U']:.2f} m/s air)",
                     y = SUPTITLE_HEIGHT)
     figure.tight_layout()
@@ -2114,7 +2122,7 @@ def figure_convergence(conditions, rig, output_directory):
     left.set(xscale = "log", xlim = (1, totals[-1]), ylim = (0.0, 1.0), xlabel = "Droplets simulated",
              ylabel = "Running fraction (95% interval)", title = "(a) Droplet fractions")
     percent_axis(left)
-    left.legend(loc = "center right")
+    left.legend(loc = "lower right")
     # (b) standard error of the fraction reaching the surface
     right.plot(totals, reached_error, color = BLUE, lw = LINE_SECOND, label = "Reached the hot surface")
     # (b) standard error of the ignited fraction
