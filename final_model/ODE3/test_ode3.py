@@ -190,20 +190,21 @@ def test_air_only_fit_reproduces_parameter_study_d8():
 
 
 def test_default_fit_has_droplet_and_air_cooling():
-    """The default JP-4 fit has six parameters, with k_a near 0.46 1/s, t_g0 near 1.06 s and sigma near 26.6 K."""
+    """The default JP-4 fit (Samuel's priors, 27 Nov) has six parameters, with k_a near 0.44 1/s, t_g0 near 1.20 s and
+    sigma near 26.8 K."""
     frame = pd.read_csv(ode3.TRIALS_DEFAULT)
     result = ode3.fit(ode3.as_arrays(frame), KIN4)
     params = ode3.unpack(result.x)
-    assert len(result.x) == 6 and abs(result.fun - 31.635) < 0.01, (result.fun, params)
-    assert abs(params["k_a"] - 0.4633) < 0.01 and abs(params["sigma"] - 26.62) < 0.1, params
-    assert abs(params["t_g0"] - 1.062) < 0.02, params
+    assert len(result.x) == 6 and abs(result.fun - 31.884) < 0.01, (result.fun, params)
+    assert abs(params["k_a"] - 0.4360) < 0.01 and abs(params["sigma"] - 26.75) < 0.1, params
+    assert abs(params["t_g0"] - 1.205) < 0.02, params
 
 
 def test_t_g0_prior_is_log_normal_around_one_second():
-    """The default prior on ln t_g0 is N(ln 1 s, 1): it adds (ln t_g0)^2 / 2 to the objective, and nothing at 1 s."""
+    """The default prior on ln t_g0 is N(ln 1 s, 1.5^2): it adds (ln t_g0 / 1.5)^2 / 2 to the objective, nothing at 1 s."""
     names, bounds, prior_mean, prior_sd, starts = ode3.form_setup(None)
     index = names.index("log_t_g0")
-    assert np.isclose(prior_mean[index], 0.0) and np.isclose(prior_sd[index], 1.0)
+    assert np.isclose(prior_mean[index], 0.0) and np.isclose(prior_sd[index], 1.5)
     frame = pd.read_csv(ode3.TRIALS_DEFAULT)
     data = ode3.as_arrays(frame)
     theta = np.r_[np.log([4.3, 0.42, 1.0, 26.6]), 0.3, np.log(0.46)]
@@ -216,7 +217,7 @@ def test_t_g0_prior_is_log_normal_around_one_second():
         gap_without = ode3.neg_log_posterior(longer, data, KIN4) - ode3.neg_log_posterior(theta, data, KIN4)
     finally:
         ode3.PRIOR_SD_THREE[:] = sd
-    assert np.isclose(gap_with_prior - gap_without, 0.5 * np.log(30.0) ** 2), (gap_with_prior, gap_without)
+    assert np.isclose(gap_with_prior - gap_without, 0.5 * (np.log(30.0) / 1.5) ** 2), (gap_with_prior, gap_without)
 
 
 def test_three_term_gas_matches_numerical_solution():

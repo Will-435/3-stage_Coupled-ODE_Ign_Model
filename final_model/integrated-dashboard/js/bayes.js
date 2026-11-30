@@ -9,6 +9,17 @@
 
   const model = root.MCIModel;
   const DATA = root.MCI_DATA;
+  for (const fuel of Object.keys(DATA)) {
+    const posterior = DATA[fuel].posterior;
+    if (!posterior.model || JSON.stringify(posterior.model) !== JSON.stringify(model.PARAMS.bayesian_model)) {
+      throw new Error('Bayesian model files differ. Rebuild the dashboard data with export_dashboard_data.py.');
+    }
+    for (const name of ['k_s', 'k_g', 'k_a', 't_g0', 'b_g', 'sigma']) {
+      if (posterior.map[name] !== model.PARAMS.fits[fuel][name]) {
+        throw new Error('Dashboard fit and posterior differ. Rebuild the dashboard data.');
+      }
+    }
+  }
   const ZERO_C = model.PARAMS.constants.ZERO_C_IN_K;
   const Z975 = 1.959963984540054;
   const kinCache = {};
@@ -115,7 +126,7 @@
 
   // 50% boundaries against air speed: ODE3 (MHSIT) and logistic, median and 95% band
   function boundary(fuel, cond, velocities, drawLimit) {
-    const kins = drawKinetics(fuel, drawLimit || 120);
+    const kins = drawKinetics(fuel, drawLimit);
     const lr = DATA[fuel].logistic;
     const lrDraws = logisticDraws(fuel);
     const ode = { lo: [], med: [], hi: [] };
@@ -135,7 +146,7 @@
   // T_P = MHSIT + sigma * inverse-Phi(P) for every posterior draw, summarised as the median and 95% band
   const Z_OF_P = { 0.5: 0, 0.1: -1.2815515655446004, 0.01: -2.3263478740408408 };
   function ignitionLines(fuel, cond, velocities, targets, drawLimit) {
-    const kins = drawKinetics(fuel, drawLimit || 150);
+    const kins = drawKinetics(fuel, drawLimit);
     const lines = targets.map(p => ({ p, lo: [], med: [], hi: [] }));
     for (const U of velocities) {
       const c = Object.assign({}, cond, { U });
@@ -151,7 +162,7 @@
   // How well the data constrain ODE3 at the operating point: the width of the 95% credible band on the 50% ignition
   // temperature (MHSIT) here, compared with its width at the trials' conditions (95th percentile)
   function support(fuel, cond) {
-    const b = band(drawKinetics(fuel, 150).map(kin => streamMHSIT(kin, cond)));
+    const b = band(drawKinetics(fuel).map(kin => streamMHSIT(kin, cond)));
     const width = b.hi - b.lo;
     const threshold = DATA[fuel].posterior.support_width_threshold_K;
     return { width, threshold, sparse: width > threshold };

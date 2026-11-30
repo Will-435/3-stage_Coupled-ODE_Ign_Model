@@ -1,14 +1,108 @@
 // Written by export_dashboard_data.py from ODE3. Do not edit by hand.
 (function (root) {
   const PARAMS = {
+  "bayesian_model": {
+    "source_pr": "https://github.com/Will-435/GAM-Logistic_Regression_Ignition_Threshold_mapping/pull/54",
+    "source_commit": "8a4aa9a66c4ed96bc6e27e7da36e078fda09cf97",
+    "implementation_sha256": "fb576765dc8ab4e015708152b5683c92de1a1948266a9ecc1643880391ff4ece",
+    "data_sha256": "a4ba7ee885267ea74d2bdf3901881e9dcd5e57ca9832061744c5b9049e9c01e4",
+    "names": [
+      "log_k_s",
+      "log_k_g",
+      "log_t_g0",
+      "log_sigma",
+      "b_g",
+      "log_k_a"
+    ],
+    "bounds": [
+      [
+        -6.907755278982137,
+        6.907755278982137
+      ],
+      [
+        -9.210340371976182,
+        6.907755278982137
+      ],
+      [
+        -4.605170185988091,
+        3.4011973816621555
+      ],
+      [
+        0.6931471805599453,
+        5.991464547107982
+      ],
+      [
+        0.0,
+        50.0
+      ],
+      [
+        -9.210340371976182,
+        6.907755278982137
+      ]
+    ],
+    "prior_mean": [
+      0.0,
+      0.0,
+      0.0,
+      3.4011973816621555,
+      0.0,
+      0.0
+    ],
+    "prior_sd": [
+      2.0,
+      2.0,
+      1.5,
+      1.0,
+      2.0,
+      2.0
+    ],
+    "scenario": {
+      "mode": "stream",
+      "fuel_temperature_C": 20.0,
+      "flight_time_s": 0.0,
+      "film_onset_C": null,
+      "drop_diameter_m": 0.003,
+      "film_coefficient": 440.0,
+      "k_d": null,
+      "k_ad_multiplier": 1.0,
+      "t_res0_s": null,
+      "t_res_log_coef": null,
+      "t_res_U_ref": 0.3048,
+      "drop_path_m": 0.03,
+      "spray_diameter_m": null,
+      "gas_path_m": 0.5715,
+      "t_g_form": "log",
+      "t_g0_s": null,
+      "t_g_log_coef": null,
+      "duct_diameter_m": null,
+      "diameter_exponent": 2.1,
+      "gas_start": "film",
+      "gas_cooling": "droplet_and_air"
+    },
+    "kinetics": {
+      "log_f": -24.809642229519334,
+      "E_over_R": 19021.73913043478,
+      "n": 2.0,
+      "f_ms_atm2": 1.68e-08,
+      "E_kcal_mol": 37.8,
+      "fuel": "JP-8",
+      "liquid": {
+        "T_b_C": 192.0,
+        "rho_l": 810.0,
+        "c_l": 1950.0,
+        "h_fg": 229000.0,
+        "spray_diameter_m": 5.4e-05
+      }
+    }
+  },
   "fits": {
     "JP-8": {
-      "k_s": 4.794376131605449,
-      "k_g": 0.28691763268958576,
-      "k_a": 1.070238465184456,
-      "t_g0": 1.432875055316855,
-      "b_g": 0.22781295434389046,
-      "sigma": 49.34942384727628,
+      "k_s": 3.456863967683821,
+      "k_g": 0.37436639024320834,
+      "k_a": 0.7956769146352306,
+      "t_g0": 2.1061563093667837,
+      "b_g": 0.24009701487257457,
+      "sigma": 47.95789050642046,
       "trials": 77,
       "excluded_row_ids": [
         1556,

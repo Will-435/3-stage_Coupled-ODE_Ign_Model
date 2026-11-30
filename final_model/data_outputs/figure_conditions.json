@@ -12,8 +12,8 @@
     "launch_speed": 32.0,
     "half_angle_deg": 26.6,
     "distribution": "rosin_rammler",
-    "smd_um": 54.0,
-    "rr_a": 0.4,
+    "smd_um": 49.0,
+    "rr_a": 0.3183,
     "rr_b": 2.0,
     "G": 1.85,
     "turbulence_intensity": 0.1,
@@ -21,6 +21,100 @@
     "scatter": "independent",
     "n": 2000,
     "seed": 1
+  },
+  "bayesian_model": {
+    "source_pr": "https://github.com/Will-435/GAM-Logistic_Regression_Ignition_Threshold_mapping/pull/54",
+    "source_commit": "8a4aa9a66c4ed96bc6e27e7da36e078fda09cf97",
+    "implementation_sha256": "fb576765dc8ab4e015708152b5683c92de1a1948266a9ecc1643880391ff4ece",
+    "data_sha256": "a4ba7ee885267ea74d2bdf3901881e9dcd5e57ca9832061744c5b9049e9c01e4",
+    "names": [
+      "log_k_s",
+      "log_k_g",
+      "log_t_g0",
+      "log_sigma",
+      "b_g",
+      "log_k_a"
+    ],
+    "bounds": [
+      [
+        -6.907755278982137,
+        6.907755278982137
+      ],
+      [
+        -9.210340371976182,
+        6.907755278982137
+      ],
+      [
+        -4.605170185988091,
+        3.4011973816621555
+      ],
+      [
+        0.6931471805599453,
+        5.991464547107982
+      ],
+      [
+        0.0,
+        50.0
+      ],
+      [
+        -9.210340371976182,
+        6.907755278982137
+      ]
+    ],
+    "prior_mean": [
+      0.0,
+      0.0,
+      0.0,
+      3.4011973816621555,
+      0.0,
+      0.0
+    ],
+    "prior_sd": [
+      2.0,
+      2.0,
+      1.5,
+      1.0,
+      2.0,
+      2.0
+    ],
+    "scenario": {
+      "mode": "stream",
+      "fuel_temperature_C": 20.0,
+      "flight_time_s": 0.0,
+      "film_onset_C": null,
+      "drop_diameter_m": 0.003,
+      "film_coefficient": 440.0,
+      "k_d": null,
+      "k_ad_multiplier": 1.0,
+      "t_res0_s": null,
+      "t_res_log_coef": null,
+      "t_res_U_ref": 0.3048,
+      "drop_path_m": 0.03,
+      "spray_diameter_m": null,
+      "gas_path_m": 0.5715,
+      "t_g_form": "log",
+      "t_g0_s": null,
+      "t_g_log_coef": null,
+      "duct_diameter_m": null,
+      "diameter_exponent": 2.1,
+      "gas_start": "film",
+      "gas_cooling": "droplet_and_air"
+    },
+    "kinetics": {
+      "log_f": -24.809642229519334,
+      "E_over_R": 19021.73913043478,
+      "n": 2.0,
+      "f_ms_atm2": 1.68e-08,
+      "E_kcal_mol": 37.8,
+      "fuel": "JP-8",
+      "liquid": {
+        "T_b_C": 192.0,
+        "rho_l": 810.0,
+        "c_l": 1950.0,
+        "h_fg": 229000.0,
+        "spray_diameter_m": 5.4e-05
+      }
+    }
   },
   "trials": 77,
   "excluded_row_ids": [
@@ -41,12 +135,12 @@
     1787
   ],
   "ode3_fit": {
-    "k_s": 4.794376131605449,
-    "k_g": 0.28691763268958576,
-    "k_a": 1.070238465184456,
-    "t_g0": 1.432875055316855,
-    "b_g": 0.22781295434389046,
-    "sigma": 49.34942384727628,
+    "k_s": 3.456863967683821,
+    "k_g": 0.37436639024320834,
+    "k_a": 0.7956769146352306,
+    "t_g0": 2.1061563093667837,
+    "b_g": 0.24009701487257457,
+    "sigma": 47.95789050642046,
     "trials": 77,
     "excluded_row_ids": [
       1556,
@@ -68,25 +162,37 @@
     "source": "ODE3 fitted to JP-8 streams at location 5, Appendix A workbook (77 trials, row_ids 1556, 1557, 1558, 1560, 1561, 1562, 1586, 1587, 1588, 1617, 1618, 1619, 1785, 1786, 1787 left out)"
   },
   "held_out_brier": {
-    "ode": 0.2359321085307037,
+    "ode": 0.23674481715705722,
     "logistic": 0.23032128084111692,
     "fixed_200c": 0.5844155844155844,
     "base_rate": 0.24579620422173398
   },
   "monte_carlo": {
-    "p_event": 0.716269472793617,
+    "p_event": 0.8072479835816198,
     "p_event_95": [
-      0.43290264512985915,
-      0.9614957043575868
+      0.4702110474041323,
+      0.9936792857359504
     ],
     "counts": {
-      "ignited": 1304,
-      "hit, no ignition": 506,
-      "missed: passed over the surface": 190,
+      "ignited": 1454,
+      "hit, no ignition": 343,
+      "missed: passed over the surface": 203,
       "missed: stopped on the floor": 0,
       "missed: still airborne": 0,
       "missed: evaporated in flight": 0
     },
-    "hits_via_floor": 349
+    "hits_via_floor": 388
+  },
+  "monte_carlo_exemplar": {
+    "T_s_C": 611.1328125,
+    "counts": {
+      "ignited": 901,
+      "hit, no ignition": 896,
+      "missed: passed over the surface": 203,
+      "missed: stopped on the floor": 0,
+      "missed: still airborne": 0,
+      "missed: evaporated in flight": 0
+    },
+    "ignited_share_of_contacts": 0.5013912075681691
   }
 }

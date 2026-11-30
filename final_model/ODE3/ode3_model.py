@@ -36,8 +36,9 @@ What is fitted
 --------------
 Default (log1p gas time, droplet and air cooling): log k_s, log k_g, log t_g0, log sigma, b and log k_a. With
 gas_cooling = "air": the first five only. With t_g_form = "hypot" (air cooling only): log k_s, log k_g, log u0 and
-log sigma. Maximum a posteriori on fire/no-fire outcomes, with ODE2's weak priors on k_s, k_g (and u0), the same
-N(0, 3^2) prior on log k_a and, by default, ln t_g0 ~ N(ln 1 s, 1^2) (27 Nov 2026, see STARTS_THREE).
+log sigma. Maximum a posteriori on fire/no-fire outcomes. The default uses Samuel's recommended priors (27 Nov 2026,
+see PRIOR_SD_THREE): log k_s, log k_g, log k_a ~ N(0, 2^2), ln t_g0 ~ N(ln 1 s, 1.5^2), log sigma ~ N(ln 30 K, 1^2)
+and b ~ half-normal(2). The other forms keep ODE2's weak priors on k_s, k_g (and u0).
 Why three terms: with the droplet alone as the sink (held at its boiling point), the air temperature drops out of the
 gas stage and the JP-8 held-out Brier rises from 0.212 to 0.226. A 3 mm droplet takes about 5 s to change temperature,
 against about 2 s of gas time, so the air cannot reach the gas through the droplet either. The ventilation air mixing
@@ -77,6 +78,10 @@ import pandas as pd
 from scipy.optimize import minimize
 from scipy.special import logsumexp
 from scipy.stats import norm
+from bayes_uncertainty_ode3 import (
+    B_PRIOR_SCALE, RATE_PRIOR_WIDTH, SIGMA_PRIOR_MEDIAN_K, SIGMA_PRIOR_WIDTH,
+    T_G0_PRIOR_MEDIAN_S, T_G0_PRIOR_WIDTH, implementation_fingerprint, recommended_priors,
+)
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent.parent             # repository root (this file is in final_model/ODE3)
@@ -156,22 +161,20 @@ STARTS_LOG = [np.array([s[0], s[1], np.log(t_g0), s[3], b])
               for s, (t_g0, b) in zip(STARTS + STARTS[:2], [(0.3, 1.0), (0.6, 0.4), (1.0, 0.2), (2.0, 0.05), (1.0, 0.2),
                                                              (0.6, 0.4)])]
 # The default droplet-and-air cooling adds log k_a (the air mixing rate) to the log1p parameters, with the same bounds
-# and prior as log k_g. Each log1p start is tried with a weak and a strong air mixing rate.
-# It also puts a prior on the still-air gas time: ln t_g0 ~ N(ln 1 s, 1^2), so 0.14 to 7 s is the plausible range.
-# Without it the stream data cannot tell a cool gas held for a long time from a hot gas held briefly, and on JP-8 the
-# fit runs to the 30 s bound (a 16 s gas time at 1.22 m/s). The scale comes from the heated length over the air speed
-# (about 0.5 s) and the earlier fits (0.85 s JP-4, 2.9 s JP-8). The prior costs 0.3 in log-likelihood on JP-8 and
-# lowers the held-out Brier from 0.216 to 0.208.
+# as log k_g. Each log1p start is tried with a weak and a strong air mixing rate.
+# Its priors are Samuel's recommended priors (bayes_uncertainty_ode3.py, PR #54), ported on 27 Nov 2026, with log k_a
+# given the same prior as log k_g: log k_s, log k_g, log k_a ~ N(0, 2^2), ln t_g0 ~ N(ln 1 s, 1.5^2),
+# log sigma ~ N(ln 30 K, 1^2) and b ~ half-normal(2), which is a N(0, 2^2) penalty because b >= 0 by its bound.
+# The t_g0 prior matters most. Without it the stream data cannot tell a cool gas held for a long time from a hot gas
+# held briefly, and on JP-8 the fit runs to the 30 s bound (a 16 s gas time at 1.22 m/s). Its scale comes from the
+# heated length over the air speed (about 0.5 s) and the earlier fits (0.85 s JP-4, 2.9 s JP-8).
+# Before 27 Nov the default used log k_s, log k_g, log k_a ~ N(0, 3^2), ln t_g0 ~ N(ln 1 s, 1^2) and flat priors on
+# sigma and b.
 K_A_STARTS = (0.05, 0.5)
-T_G0_PRIOR_MEDIAN_S = 1.0
-T_G0_PRIOR_WIDTH = 1.0                   # standard deviation of ln t_g0
 T_G0_INDEX = NAMES_LOG.index("log_t_g0")
 NAMES_THREE = NAMES_LOG + ["log_k_a"]
 BOUNDS_THREE = BOUNDS_LOG + [BOUNDS[1]]
-PRIOR_MEAN_THREE = np.r_[PRIOR_MEAN_LOG, 0.0]
-PRIOR_SD_THREE = np.r_[PRIOR_SD_LOG, 3.0]
-PRIOR_MEAN_THREE[T_G0_INDEX] = np.log(T_G0_PRIOR_MEDIAN_S)
-PRIOR_SD_THREE[T_G0_INDEX] = T_G0_PRIOR_WIDTH
+PRIOR_MEAN_THREE, PRIOR_SD_THREE = recommended_priors(NAMES_THREE)
 STARTS_THREE = [np.r_[start, np.log(k_a)] for start in STARTS_LOG for k_a in K_A_STARTS]
 
 
@@ -805,7 +808,7 @@ def threshold_rows(data: dict, params: dict, kin: dict, scenario: dict | None = 
 
 def neg_log_posterior(theta, data: dict, kin: dict, scenario: dict | None = None) -> float:
     """
-    Binary negative log-likelihood of the probit threshold model plus the weak priors (as ODE2).
+    Binary negative log-likelihood plus the shared recommended priors (legacy forms keep ODE2 priors).
 
     INPUTS:
         * theta: optimiser vector
@@ -951,7 +954,7 @@ def fingerprint(trials_path: Path, fuel: str, scenario: dict | None = None) -> s
     """
     digest = hashlib.sha256()
     digest.update(Path(trials_path).read_bytes())
-    digest.update(Path(__file__).read_bytes())
+    digest.update(implementation_fingerprint().encode())
     digest.update(f"{fuel}|{CACHE_VERSION}|{json.dumps(scenario_with_defaults(scenario), sort_keys = True)}".encode())
     return digest.hexdigest()
 
@@ -1034,6 +1037,8 @@ def load_saved_fit(path: Path = SAVED_FIT):
         * (params, kin, record): params as from unpack, the fuel's kinetics, and the whole saved record
     """
     record = json.loads(Path(path).read_text())
+    if record.get("bayesian_model", {}).get("implementation_sha256") != implementation_fingerprint():
+        raise ValueError("Saved ODE3 fit uses an older Bayesian model: rerun integrated-dashboard/export_dashboard_data.py")
     return unpack(record["theta"]), kinetics(record["fuel"]), record
 
 

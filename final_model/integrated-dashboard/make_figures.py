@@ -9,7 +9,9 @@ The figures come in four groups:
     * Bayesian uncertainty: posterior marginals, the main parameter trade-off, MCMC checks, ignition temperature at set
       probabilities, and scalar maps of probability, uncertainty, data support and the gap between the two models.
     * The Monte Carlo leak rig: one droplet, all flow lines, flow-line density, droplet sizes, outcomes, droplet
-      flight, leak-event probability and convergence.
+      flight, leak-event probability and convergence, an exemplar run at the surface temperature where half the
+      droplets that reach the surface ignite, and a grid of runs varying air velocity, air pressure and initial fuel
+      temperature one at a time from that exemplar.
 
 Where the numbers come from:
     * ODE3 is the Python model in ../ODE3/ode3_model.py. The dashboard's JavaScript port matches it to 1e-15.
@@ -69,10 +71,11 @@ MICROMETRES_PER_METRE = 1e6
 PERCENT = 100.0
 U_REF_M_S = ode3.DEFAULT_SCENARIO["t_res_U_ref"]
 
-# Default test conditions and rig set-up, the same as the dashboard's inputs (index.html)
+# Default test conditions and rig set-up, the same as the dashboard's inputs (index.html). With rr_b = 2,
+# rr_a = 0.3183 (1 / pi) makes smd_um the true Sauter mean diameter of the sampled spray.
 DEFAULT_CONDITIONS = {"fuel": FUEL, "U": 1.22, "p_kPa": 99.3, "T_a_C": 48.9, "T_f_C": 20.0, "T_s_C": 650.0,
                       "L": 0.305, "h": 0.10, "y_leak": 0.05, "launch_speed": 32.0, "half_angle_deg": 26.6,
-                      "distribution": "rosin_rammler", "smd_um": 54.0, "rr_a": 0.4, "rr_b": 2.0, "G": 1.85,
+                      "distribution": "rosin_rammler", "smd_um": 49.0, "rr_a": 0.3183, "rr_b": 2.0, "G": 1.85,
                       "turbulence_intensity": 0.10, "eddy_length": 0.01, "scatter": "independent", "n": 2000,
                       "seed": 1}
 
@@ -89,6 +92,7 @@ NEARBY_SPEED_WINDOW_M_S = 0.35        # trials this close to the chosen air spee
 CALIBRATION_BIN_COUNT = 5
 RHAT_TARGET = 1.05
 ESS_TARGET = 400                      # 100 per chain for 4 chains
+MCMC_ESS_HEADROOM = 1.3                # leave room for the legend above the largest bar label
 SCREENING_LABELS = {"fixed_200c": "Fixed 200 °C screen", "ode_50": "ODE3, 50% cutoff",
                     "logistic_50": "Logistic, 50% cutoff", "ode_target95": "ODE3, 95% recall target",
                     "logistic_target95": "Logistic, 95% recall target"}
@@ -155,11 +159,24 @@ SURFACE_THICKNESS_M = 0.008
 RIG_X_MARGIN_M = 0.03
 RIG_TOP_MARGIN_M = 0.03
 FLOOR_DEPTH_M = 0.015
-SINGLE_DROPLET_TITLE_SIZE = 24
 SINGLE_DROPLET_TOP_MARGIN_M = 0.05
 STREAM_ALPHA_TAIL = 0.08
 STREAM_ALPHA_HEAD = 0.55
 ALPHA_CHANNEL = 3
+EXEMPLAR_FIGURE_NAME = "28.png"
+EXEMPLAR_IGNITED_SHARE = 0.5           # share of the droplets reaching the surface that should ignite
+EXEMPLAR_SEARCH_TOLERANCE_C = 0.5      # the bisection stops when the surface-temperature bracket is this narrow
+EXEMPLAR_SHUFFLE_SEED = 28             # order in which ignited and non-ignited flow lines are drawn
+EXEMPLAR_RIGHT_MARGIN_M = 0.04         # extra room right of the surface so its label sits inside the axes
+EXEMPLAR_FLOW_LINE_LIMIT = 100         # flow lines drawn in 28.png
+GRID_FIGURE_NAME = "29.png"
+GRID_FLOW_LINE_LIMIT = 100
+GRID_SHUFFLE_SEED = 29
+GRID_VELOCITIES_M_S = (0.3048, 1.22, 3.3528)  # 1, 4 and 11 ft/s, the slowest, base and fastest tested speeds
+GRID_PRESSURES_KPA = (34.5, 99.3, 138.0)       # 5, 14.4 and 20 psia, the lowest, base and highest tested pressures
+GRID_FUEL_TEMPERATURES_C = (20.0, 100.0, 150.0)  # base case first, all below the 192 C boiling point
+GRID_X_TICKS_M = (0.0, 0.1, 0.2, 0.3)
+GRID_Y_TICKS_M = (0.0, 0.05, 0.10, 0.15)
 
 # Mulberry32 generator constants (published algorithm, as in js/sim.js)
 UINT32_MASK = 0xFFFFFFFF
@@ -186,20 +203,23 @@ UNCERTAINTY_MAP = LinearSegmentedColormap.from_list("white_to_blue", [WHITE, "#c
 SUPPORT_MAP = LinearSegmentedColormap.from_list("white_to_green", [WHITE, "#c4ead8", "#5cc394", GREEN, "#0a4a2e"])
 DIFFERENCE_MAP = LinearSegmentedColormap.from_list("blue_grey_red", [BLUE, "#9fb2e8", "#e3e3e3", "#e8a39b", RED])
 
-# Figure style. FONTSIZE is the smallest text in any figure. Legends use LEGEND_FONTSIZE and axis labels
-# AXIS_LABEL_FONTSIZE. The figures are about 1.8 times larger than at 10 pt text, so the layout still fits, and saved
-# at 200 dpi, which is about 360 dpi when scaled to the same printed width.
-FONTSIZE = 18
-LEGEND_FONTSIZE = 19
-AXIS_LABEL_FONTSIZE = 19
-TITLE_FONTSIZE = 21
-SUPTITLE_FONTSIZE = 23
+# Figure style, the same text sizes in every figure: FONTSIZE (22 pt) for tick labels, annotations and bar labels,
+# LEGEND_FONTSIZE for legends, AXIS_LABEL_FONTSIZE for axis labels and TITLE_FONTSIZE for every title, a panel's or a
+# whole figure's. The figures are about 2.2 times larger than at 10 pt text, so the layout still fits, and saved at
+# 200 dpi, which is about 440 dpi when scaled to the same printed width.
+FONTSIZE = 22
+LEGEND_FONTSIZE = 22
+AXIS_LABEL_FONTSIZE = 23
+TITLE_FONTSIZE = 24
+SUPTITLE_FONTSIZE = TITLE_FONTSIZE
 DPI = 200
 SIZE_SINGLE = (11.5, 7.6)
 SIZE_WIDE = (19.0, 7.6)
 SIZE_TRIPLE = (21.0, 7.2)
 SIZE_SIX = (22.0, 11.5)
 SIZE_RIG = (17.0, 7.9)
+SIZE_EXEMPLAR = (13.0, 6.4)
+SIZE_GRID = (21.0, 15.5)
 SIZE_MAP = (12.2, 8.3)
 LINE_MAIN = 2.9
 LINE_SECOND = 2.1
@@ -226,7 +246,8 @@ GAS_TIME_HEADROOM = 5.0
 SUPPORT_COLOUR_STEP_K = 50.0
 LEGEND_ABOVE_SCREEN = (0.0, 0.08)
 LEGEND_BELOW_AXIS = (0.5, -0.16)          # legend centred under the x-axis label
-LEGEND_ABOVE_PANEL_SCREEN = (0.0, 0.22)
+LEGEND_ABOVE_PANEL_SCREEN = (0.0, 0.27)
+CONTOUR_LABEL_FRACTION = 0.45             # contour labels sit this far along the speed axis, between trial columns
 RUG_HEIGHT = 0.03
 BAR_LABEL_PADDING = 6
 BAR_AXIS_HEADROOM = 1.15
@@ -263,7 +284,6 @@ REPORT_STYLE = {"font.family": "serif", "font.serif": ["STIXGeneral", "DejaVu Se
                 "axes.grid": False, "legend.frameon": True, "legend.framealpha": 0.92, "legend.edgecolor": "#bdbdbd",
                 "legend.fancybox": False, "figure.facecolor": WHITE, "axes.facecolor": WHITE,
                 "savefig.facecolor": WHITE, "hatch.linewidth": 1.0}
-
 
 def apply_report_style():
     """
@@ -669,6 +689,49 @@ def percent_axis(axis, which = "y"):
         axis.xaxis.set_major_formatter(formatter)
 
 
+def in_view_tick_labels(axis_object, limits):
+    """
+    The visible major tick labels whose ticks lie inside the axis limits, sorted by tick position.
+
+    INPUTS:
+        * axis_object: axis.xaxis or axis.yaxis
+        * limits: the axis limits (low, high)
+
+    OUTPUTS:
+        * list of matplotlib Text objects
+    """
+    low, high = min(limits), max(limits)
+    span = (high - low) * 1e-9
+    pairs = zip(axis_object.get_majorticklocs(), axis_object.get_major_ticks())
+    labels = [(location, tick.label1) for location, tick in pairs
+              if low - span <= location <= high + span and tick.label1.get_visible() and tick.label1.get_text()]
+    return [pair[1] for pair in sorted(labels, key = lambda pair: pair[0])]
+
+
+def separate_corner_labels(figure):
+    """
+    At large text sizes the lowest y tick label can run into the first x tick label where the axes meet. Where the
+    two overlap, the y label is lifted to sit on top of its tick so both stay readable.
+
+    INPUTS:
+        * figure: matplotlib figure
+
+    OUTPUTS:
+        * none (updates the tick labels)
+    """
+    figure.canvas.draw()
+    renderer = figure.canvas.get_renderer()
+    for axis in figure.axes:
+        x_labels = in_view_tick_labels(axis.xaxis, axis.get_xlim())
+        y_labels = in_view_tick_labels(axis.yaxis, axis.get_ylim())
+        if not x_labels or not y_labels:
+            continue
+        first_x = x_labels[-1] if axis.xaxis_inverted() else x_labels[0]
+        lowest_y = y_labels[-1] if axis.yaxis_inverted() else y_labels[0]
+        if first_x.get_window_extent(renderer).overlaps(lowest_y.get_window_extent(renderer)):
+            lowest_y.set_verticalalignment("bottom")
+
+
 def save_figure(figure, path):
     """
     Writes a figure as a PNG at report resolution and closes it.
@@ -680,6 +743,7 @@ def save_figure(figure, path):
     OUTPUTS:
         * none (writes the file)
     """
+    separate_corner_labels(figure)
     figure.savefig(path, dpi = DPI, bbox_inches = "tight")
     plt.close(figure)
 
@@ -697,7 +761,7 @@ def figure_gas_heating(conditions, fit_parameters, kinetic_data, output_director
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 01_ode3_gas_heating.png
+        * 01.png
     """
     gas_time = float(gas_time_s(conditions["U"], fit_parameters)[0])
     times = np.linspace(0.0, TIME_AXIS_EXTENSION * gas_time, TIME_POINTS)
@@ -732,7 +796,7 @@ def figure_gas_heating(conditions, fit_parameters, kinetic_data, output_director
              title = f"Gas heating next to the hot surface ({FUEL}, {conditions['U']:.2f} m/s, "
                      f"{conditions['T_a_C']:.1f} °C air)")
     axis.legend(loc = "center right")
-    save_figure(figure, output_directory / "01_ode3_gas_heating.png")
+    save_figure(figure, output_directory / "01.png")
 
 
 def figure_ignition_clock(conditions, fit_parameters, kinetic_data, output_directory):
@@ -747,7 +811,7 @@ def figure_ignition_clock(conditions, fit_parameters, kinetic_data, output_direc
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 02_ode3_ignition_clock.png
+        * 02.png
     """
     gas_time = float(gas_time_s(conditions["U"], fit_parameters)[0])
     times = np.linspace(0.0, TIME_AXIS_EXTENSION * gas_time, TIME_POINTS)
@@ -780,7 +844,7 @@ def figure_ignition_clock(conditions, fit_parameters, kinetic_data, output_direc
              xlabel = "Time since the fuel film forms (s)", ylabel = "Ignition integral $I(t) = \\int dt / \\tau$",
              title = f"Ignition clock (Livengood-Wu): stream MHSIT here is {mhsit_c:.0f} °C")
     axis.legend(loc = "lower right")
-    save_figure(figure, output_directory / "02_ode3_ignition_clock.png")
+    save_figure(figure, output_directory / "02.png")
 
 
 def figure_ignition_delay(conditions, fit_parameters, kinetic_data, fastest_tested, output_directory):
@@ -796,7 +860,7 @@ def figure_ignition_delay(conditions, fit_parameters, kinetic_data, fastest_test
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 03_ode3_ignition_delay.png
+        * 03.png
     """
     gas_c = np.linspace(*DELAY_TEMPERATURE_RANGE_C, DELAY_POINTS)
     delay_s = 1.0 / inverse_ignition_delay(gas_c + ZERO_C_IN_K, conditions["p_kPa"], kinetic_data)
@@ -820,7 +884,7 @@ def figure_ignition_delay(conditions, fit_parameters, kinetic_data, fastest_test
     axis.set(xlim = DELAY_TEMPERATURE_RANGE_C, xlabel = "Gas temperature (°C)", ylabel = "Time (s)",
              title = f"Ignition delay of {FUEL} against the gas time $t_g$")
     axis.legend(loc = "upper right")
-    save_figure(figure, output_directory / "03_ode3_ignition_delay.png")
+    save_figure(figure, output_directory / "03.png")
 
 
 def figure_gas_time(conditions, data, fit_parameters, speeds, fastest_tested, output_directory):
@@ -837,7 +901,7 @@ def figure_gas_time(conditions, data, fit_parameters, speeds, fastest_tested, ou
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 04_ode3_gas_time.png
+        * 04.png
     """
     draws = data["posterior"]["draws"]
     draw_times = np.array([draw["t_g0"] / (1.0 + draw["b_g"] * np.log1p(speeds / U_REF_M_S)) for draw in draws])
@@ -862,7 +926,7 @@ def figure_gas_time(conditions, data, fit_parameters, speeds, fastest_tested, ou
     axis.set(xlim = (0.0, speeds[-1]), xlabel = "Air speed (m/s)", ylabel = "Gas time next to the wall, $t_g$ (s)",
              title = "Gas time: $t_g = t_{g,0} \\, / \\, (1 + b \\ln(1 + U / U_{ref}))$")
     axis.legend(loc = "upper center", ncol = 2)
-    save_figure(figure, output_directory / "04_ode3_gas_time.png")
+    save_figure(figure, output_directory / "04.png")
 
 
 def figure_limiting_stage(conditions, data, fit_parameters, kinetic_data, speeds, fastest_tested, output_directory):
@@ -880,7 +944,7 @@ def figure_limiting_stage(conditions, data, fit_parameters, kinetic_data, speeds
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 05_ode3_limiting_stage.png
+        * 05.png
     """
     air_k = np.full_like(speeds, conditions["T_a_C"] + ZERO_C_IN_K)
     pressures = np.full_like(speeds, conditions["p_kPa"])
@@ -907,7 +971,7 @@ def figure_limiting_stage(conditions, data, fit_parameters, kinetic_data, speeds
     axis.set(xlim = (0.0, speeds[-1]), xlabel = "Air speed (m/s)", ylabel = "Surface temperature (°C)",
              title = "Which stage sets the ignition temperature of a stream")
     axis.legend(loc = "center left")
-    save_figure(figure, output_directory / "05_ode3_limiting_stage.png")
+    save_figure(figure, output_directory / "05.png")
 
 
 def figure_trials(data, trial_dates, trial_fires, output_directory):
@@ -922,7 +986,7 @@ def figure_trials(data, trial_dates, trial_fires, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 06_trials.png
+        * 06.png
     """
     trials = data["trials"]
     speeds = np.array(trials["U"])
@@ -938,7 +1002,7 @@ def figure_trials(data, trial_dates, trial_fires, output_directory):
     overlay_trials(left, speeds, surfaces, fires)
     left.set(xlabel = "Air speed (m/s)", ylabel = "Surface temperature (°C)",
              title = f"(a) {len(fires)} {FUEL} stream trials, location 5")
-    left.legend(loc = "upper right")
+    left.legend(loc = "lower right")
     # (b) non-fires per test date
     right.bar(positions, no_fire_counts, width = BAR_WIDTH, color = WHITE, edgecolor = BLACK, lw = EDGE_WIDTH,
               label = "No fire")
@@ -949,7 +1013,7 @@ def figure_trials(data, trial_dates, trial_fires, output_directory):
     right.set(ylabel = "Trials", title = "(b) Trials on each test date")
     right.legend(loc = "upper left")
     figure.tight_layout()
-    save_figure(figure, output_directory / "06_trials.png")
+    save_figure(figure, output_directory / "06.png")
 
 
 def figure_probability(conditions, data, parameter_sets, sigmas, kinetic_data, output_directory):
@@ -967,7 +1031,7 @@ def figure_probability(conditions, data, parameter_sets, sigmas, kinetic_data, o
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 07_ignition_probability.png
+        * 07.png
     """
     lowest_c = min(PROBABILITY_TEMPERATURE_RANGE_C[0], conditions["T_s_C"] - PROBABILITY_TEMPERATURE_MARGIN_C)
     highest_c = max(PROBABILITY_TEMPERATURE_RANGE_C[1], conditions["T_s_C"] + PROBABILITY_TEMPERATURE_MARGIN_C)
@@ -1008,7 +1072,7 @@ def figure_probability(conditions, data, parameter_sets, sigmas, kinetic_data, o
                      f"{conditions['p_kPa']:.1f} kPa")
     percent_axis(axis)
     axis.legend(loc = "upper center", bbox_to_anchor = LEGEND_BELOW_AXIS, ncol = 2)
-    save_figure(figure, output_directory / "07_ignition_probability.png")
+    save_figure(figure, output_directory / "07.png")
 
 
 def figure_screening(data, output_directory):
@@ -1020,7 +1084,7 @@ def figure_screening(data, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 08_screening_miss_or_flag.png
+        * 08.png
     """
     rows = data["screening"]["rows"]
     labels = [SCREENING_LABELS[row["policy"]] for row in rows]
@@ -1044,7 +1108,7 @@ def figure_screening(data, output_directory):
              title = f"Screening on held-out test dates ({screening['trials']} trials, {screening['fires']} fires)")
     axis.set_xlim(0, max(max(missed), max(false_flags)) * BAR_AXIS_HEADROOM)
     axis.legend(loc = "center right")
-    save_figure(figure, output_directory / "08_screening_miss_or_flag.png")
+    save_figure(figure, output_directory / "08.png")
 
 
 def figure_brier(data, base_rate_brier, output_directory):
@@ -1058,7 +1122,7 @@ def figure_brier(data, base_rate_brier, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 09_held_out_brier.png
+        * 09.png
     """
     scores = data["screening"]["held_out_brier"]
     labels = ["ODE3", "Logistic\nregression", "Fire rate of the\ntraining dates", "Fixed 200 °C\nscreen"]
@@ -1071,7 +1135,7 @@ def figure_brier(data, base_rate_brier, output_directory):
     axis.bar_label(bars, fmt = "%.3f", padding = BAR_LABEL_PADDING, fontsize = FONTSIZE)
     axis.set(ylabel = "Held-out Brier score (lower is better)", ylim = (0.0, max(values) * BAR_AXIS_HEADROOM),
              title = "Held-out Brier score, each test date left out in turn")
-    save_figure(figure, output_directory / "09_held_out_brier.png")
+    save_figure(figure, output_directory / "09.png")
 
 
 def figure_boundaries(conditions, data, mhsit_matrix, speeds, fastest_tested, weight_draws, output_directory):
@@ -1089,7 +1153,7 @@ def figure_boundaries(conditions, data, mhsit_matrix, speeds, fastest_tested, we
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 10_ignition_boundaries.png
+        * 10.png
     """
     ode_low, ode_median, ode_high = credible_band(mhsit_matrix)
     logistic = data["logistic"]
@@ -1127,7 +1191,7 @@ def figure_boundaries(conditions, data, mhsit_matrix, speeds, fastest_tested, we
              title = f"50% ignition boundary, 95% bands ({conditions['T_a_C']:.1f} °C air, "
                      f"{conditions['p_kPa']:.1f} kPa)")
     axis.legend(loc = "lower left", bbox_to_anchor = LEGEND_ABOVE_SCREEN, fontsize = LEGEND_FONTSIZE)
-    save_figure(figure, output_directory / "10_ignition_boundaries.png")
+    save_figure(figure, output_directory / "10.png")
 
 
 def calibration_points(predicted, observed):
@@ -1168,7 +1232,7 @@ def figure_calibration(conditions, data, parameter_sets, kinetic_data, weight_dr
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 11_calibration.png
+        * 11.png
     """
     trials = data["trials"]
     surfaces = np.array(trials["T_s_C"])
@@ -1193,13 +1257,14 @@ def figure_calibration(conditions, data, parameter_sets, kinetic_data, weight_dr
     axis.errorbar(logistic_x, logistic_y, yerr = [logistic_below, logistic_above], fmt = "s--", color = GREEN,
                   lw = LINE_SECOND, ms = MARKER_SIZE, capsize = CAP_SIZE,
                   label = "Logistic regression (posterior mean)")
-    axis.set(xlim = (0, 1), ylim = (0, 1), xlabel = "Predicted ignition probability",
+    padded = (-PROBABILITY_AXIS_PADDING, 1 + PROBABILITY_AXIS_PADDING)
+    axis.set(xlim = padded, ylim = padded, xlabel = "Predicted ignition probability",
              ylabel = "Observed fire fraction (95% interval)",
              title = f"Calibration on the {len(observed)} trials, {CALIBRATION_BIN_COUNT} bins of equal size")
     percent_axis(axis, "x")
     percent_axis(axis, "y")
-    axis.legend(loc = "upper left")
-    save_figure(figure, output_directory / "11_calibration.png")
+    axis.legend(loc = "upper center", bbox_to_anchor = LEGEND_BELOW_AXIS, ncol = 2)
+    save_figure(figure, output_directory / "11.png")
 
 
 def log_bins(values):
@@ -1225,7 +1290,7 @@ def figure_posterior_marginals(data, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 12_posterior_marginals.png
+        * 12.png
     """
     draws = data["posterior"]["draws"]
     fit = data["posterior"]["map"]
@@ -1243,7 +1308,8 @@ def figure_posterior_marginals(data, output_directory):
     axes[0, 0].axvline(np.median(wall_rates), color = BLACK, lw = LINE_SECOND, ls = DASHED, label = "Posterior median")
     axes[0, 0].set(xscale = "log", xlabel = "$k_s$, surface heating rate (1/s)", ylabel = "Posterior draws",
                    title = "(a)")
-    axes[0, 0].legend(loc = "upper left", fontsize = LEGEND_FONTSIZE)
+    # one legend for all six panels, in the empty upper right of (e) so it covers no lines
+    axes[1, 1].legend(*axes[0, 0].get_legend_handles_labels(), loc = "upper right", fontsize = LEGEND_FONTSIZE)
     # (b) droplet cooling rate
     axes[0, 1].hist(droplet_rates, bins = log_bins(droplet_rates), color = BLUE, alpha = HISTOGRAM_ALPHA,
                     edgecolor = WHITE)
@@ -1274,7 +1340,7 @@ def figure_posterior_marginals(data, output_directory):
     diagnostics = data["posterior"]["diagnostics"]
     figure.suptitle(f"ODE3 posterior, {len(draws)} draws from {diagnostics['chains']} MCMC chains", y = SUPTITLE_HEIGHT)
     figure.tight_layout()
-    save_figure(figure, output_directory / "12_posterior_marginals.png")
+    save_figure(figure, output_directory / "12.png")
 
 
 def figure_posterior_correlation(data, output_directory):
@@ -1287,7 +1353,7 @@ def figure_posterior_correlation(data, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 13_posterior_correlation.png
+        * 13.png
     """
     draws = data["posterior"]["draws"]
     fit = data["posterior"]["map"]
@@ -1309,7 +1375,7 @@ def figure_posterior_correlation(data, output_directory):
              ylabel = "$k_a$, air cooling rate (1/s)",
              title = f"Posterior trade-off: correlation of ln $k_s$ and ln $k_a$ = {correlation:.2f}")
     axis.legend(loc = "upper left")
-    save_figure(figure, output_directory / "13_posterior_correlation.png")
+    save_figure(figure, output_directory / "13.png")
 
 
 def figure_mcmc_diagnostics(data, output_directory):
@@ -1322,7 +1388,7 @@ def figure_mcmc_diagnostics(data, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 14_mcmc_diagnostics.png
+        * 14.png
     """
     diagnostics = data["posterior"]["diagnostics"]
     names = ["log_k_s", "log_k_g", "log_k_a", "log_t_g0", "log_sigma", "b_g"]
@@ -1343,11 +1409,11 @@ def figure_mcmc_diagnostics(data, output_directory):
     ess_bars = right.bar(labels, ess, width = BAR_WIDTH, color = GREEN, edgecolor = WHITE, hatch = "///")
     right.bar_label(ess_bars, fmt = "%.0f", padding = BAR_LABEL_PADDING, fontsize = FONTSIZE, bbox = LABEL_BOX)
     right.axhline(ESS_TARGET, color = RED, lw = LINE_SECOND, ls = DASHED, label = f"{ESS_TARGET} (100 per chain)")
-    right.set(ylabel = "Effective sample size", ylim = (0, max(max(ess), ESS_TARGET) * BAR_AXIS_HEADROOM),
+    right.set(ylabel = "Effective sample size", ylim = (0, max(max(ess), ESS_TARGET) * MCMC_ESS_HEADROOM),
               title = f"(b) {diagnostics['iterations']:,} iterations per chain, {diagnostics['burn_in']:,} burn-in")
     right.legend(loc = "upper right")
     figure.tight_layout()
-    save_figure(figure, output_directory / "14_mcmc_diagnostics.png")
+    save_figure(figure, output_directory / "14.png")
 
 
 def figure_ignition_lines(conditions, data, mhsit_matrix, sigmas, speeds, fastest_tested, output_directory):
@@ -1366,7 +1432,7 @@ def figure_ignition_lines(conditions, data, mhsit_matrix, sigmas, speeds, fastes
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 15_bayesian_ignition_temperature_by_probability.png
+        * 15.png
     """
     high_low, high_median, high_top = credible_band(mhsit_matrix + sigmas[:, None] * norm.ppf(PROBABILITY_HIGH))
     mid_low, mid_median, mid_top = credible_band(mhsit_matrix + sigmas[:, None] * norm.ppf(PROBABILITY_MID))
@@ -1402,7 +1468,7 @@ def figure_ignition_lines(conditions, data, mhsit_matrix, sigmas, speeds, fastes
                     f"R-hat {max(diagnostics['rhat'].values()):.3f}, {conditions['T_a_C']:.1f} °C air)",
                     y = SUPTITLE_HEIGHT)
     figure.tight_layout()
-    save_figure(figure, output_directory / "15_bayesian_ignition_temperature_by_probability.png")
+    save_figure(figure, output_directory / "15.png")
 
 
 def posterior_probability_cube(mhsit_matrix, sigmas, temperatures):
@@ -1435,7 +1501,7 @@ def figure_probability_map(conditions, data, cube, speeds, temperatures, fastest
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 16_bayesian_probability_map.png
+        * 16.png
     """
     median_map = np.median(cube, axis = 0)
     trials = data["trials"]
@@ -1445,7 +1511,11 @@ def figure_probability_map(conditions, data, cube, speeds, temperatures, fastest
                            shading = "gouraud", rasterized = True)
     contours = axis.contour(speeds, temperatures, median_map.T, levels = PROBABILITY_CONTOURS, colors = BLACK,
                             linewidths = LINE_THIN)
-    axis.clabel(contours, fmt = lambda level: f"{PERCENT * level:g}%", fontsize = FONTSIZE)
+    # labels placed on each contour at one speed, away from the y-axis and the trials
+    label_index = int(round(CONTOUR_LABEL_FRACTION * (len(speeds) - 1)))
+    label_positions = [(speeds[label_index], np.interp(level, median_map[label_index], temperatures))
+                       for level in PROBABILITY_CONTOURS]
+    axis.clabel(contours, fmt = lambda level: f"{PERCENT * level:g}%", fontsize = FONTSIZE, manual = label_positions)
     overlay_trials(axis, np.array(trials["U"]), np.array(trials["T_s_C"]), np.array(trials["fire"]) == 1)
     axis.axvline(fastest_tested, color = BLACK, lw = LINE_REFERENCE, ls = DASHED, label = "Fastest trial")
     colour_bar = figure.colorbar(mesh, ax = axis, label = "Posterior median ignition probability")
@@ -1454,7 +1524,7 @@ def figure_probability_map(conditions, data, cube, speeds, temperatures, fastest
              ylabel = "Surface temperature (°C)",
              title = f"ODE3 ignition probability ({conditions['T_a_C']:.1f} °C air, {conditions['p_kPa']:.1f} kPa)")
     axis.legend(loc = "lower right", fontsize = LEGEND_FONTSIZE)
-    save_figure(figure, output_directory / "16_bayesian_probability_map.png")
+    save_figure(figure, output_directory / "16.png")
 
 
 def figure_uncertainty_map(conditions, data, cube, speeds, temperatures, fastest_tested, output_directory):
@@ -1472,7 +1542,7 @@ def figure_uncertainty_map(conditions, data, cube, speeds, temperatures, fastest
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 17_bayesian_uncertainty_map.png
+        * 17.png
     """
     low_map, median_map, high_map = credible_band(cube)
     width_map = high_map - low_map
@@ -1493,7 +1563,7 @@ def figure_uncertainty_map(conditions, data, cube, speeds, temperatures, fastest
              ylabel = "Surface temperature (°C)",
              title = f"Uncertainty in ODE3's ignition probability ({conditions['T_a_C']:.1f} °C air)")
     axis.legend(loc = "lower right", fontsize = LEGEND_FONTSIZE)
-    save_figure(figure, output_directory / "17_bayesian_uncertainty_map.png")
+    save_figure(figure, output_directory / "17.png")
 
 
 def figure_support_map(conditions, data, parameter_sets, kinetic_data, fastest_tested, output_directory):
@@ -1511,7 +1581,7 @@ def figure_support_map(conditions, data, parameter_sets, kinetic_data, fastest_t
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 18_bayesian_data_support_map.png
+        * 18.png
     """
     top_speed = max(SPEED_HEADROOM * fastest_tested, OPERATING_SPEED_HEADROOM * conditions["U"])
     speeds = np.linspace(0.0, top_speed, SUPPORT_SPEED_POINTS)
@@ -1542,8 +1612,8 @@ def figure_support_map(conditions, data, parameter_sets, kinetic_data, fastest_t
     figure.colorbar(mesh, ax = axis, label = "Width of the 95% band on the 50% temperature (K)")
     axis.set(xlim = (0.0, speeds[-1]), ylim = SUPPORT_AIR_RANGE_C, xlabel = "Air speed (m/s)",
              ylabel = "Air temperature (°C)", title = f"Data support for ODE3 ({conditions['p_kPa']:.1f} kPa)")
-    axis.legend(loc = "upper right", fontsize = LEGEND_FONTSIZE)
-    save_figure(figure, output_directory / "18_bayesian_data_support_map.png")
+    axis.legend(loc = "upper center", bbox_to_anchor = LEGEND_BELOW_AXIS, ncol = 2, fontsize = LEGEND_FONTSIZE)
+    save_figure(figure, output_directory / "18.png")
 
 
 def figure_difference_map(conditions, data, cube, speeds, temperatures, weight_draws, output_directory):
@@ -1561,7 +1631,7 @@ def figure_difference_map(conditions, data, cube, speeds, temperatures, weight_d
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 19_model_difference_map.png
+        * 19.png
     """
     ode_map = np.median(cube, axis = 0)
     speed_grid, temperature_grid = np.meshgrid(speeds, temperatures, indexing = "ij")
@@ -1588,7 +1658,7 @@ def figure_difference_map(conditions, data, cube, speeds, temperatures, weight_d
              ylabel = "Surface temperature (°C)",
              title = f"Where the two models disagree ({conditions['T_a_C']:.1f} °C air)")
     axis.legend(handles = handles, loc = "lower right", fontsize = LEGEND_FONTSIZE)
-    save_figure(figure, output_directory / "19_model_difference_map.png")
+    save_figure(figure, output_directory / "19.png")
 
 
 def run_rig(conditions, data_directory, summary_only = False):
@@ -1751,7 +1821,7 @@ def figure_single_droplet(conditions, rig, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 20_monte_carlo_single_droplet.png
+        * 20.png
     """
     candidates = [parcel for parcel in rig["parcels"] if parcel["outcome"] == "ignited" and not parcel["viaFloor"]]
     if not candidates:
@@ -1780,9 +1850,9 @@ def figure_single_droplet(conditions, rig, output_directory):
     axis.set(xlim = x_limits, ylim = y_limits, aspect = "equal")
     axis.set_xlabel("Distance from the leak (m)", fontsize = AXIS_LABEL_FONTSIZE)
     axis.set_ylabel("Height above the floor (m)", fontsize = AXIS_LABEL_FONTSIZE)
-    axis.set_title("One droplet from the leak to the hot surface", fontsize = SINGLE_DROPLET_TITLE_SIZE)
+    axis.set_title("One droplet from the leak to the hot surface", fontsize = TITLE_FONTSIZE)
     axis.tick_params(labelsize = FONTSIZE)
-    save_figure(figure, output_directory / "20_monte_carlo_single_droplet.png")
+    save_figure(figure, output_directory / "20.png")
 
 
 def figure_flow_lines(conditions, rig, output_directory):
@@ -1796,7 +1866,7 @@ def figure_flow_lines(conditions, rig, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 21_monte_carlo_flow_lines.png
+        * 21.png
     """
     drawn = pick_drawn_parcels(rig["parcels"], FLOW_LINE_LIMIT)
     ignited = [parcel_path(parcel) for parcel in drawn if outcome_group(parcel["outcome"]) == "ignited"]
@@ -1825,7 +1895,7 @@ def figure_flow_lines(conditions, rig, output_directory):
              ylabel = "Height above the floor (m)",
              title = f"Droplet flow lines: {len(drawn)} of {conditions['n']:,} droplets (seed {conditions['seed']})")
     axis.legend(loc = "upper left", bbox_to_anchor = LEGEND_BELOW_ARROW, fontsize = LEGEND_FONTSIZE)
-    save_figure(figure, output_directory / "21_monte_carlo_flow_lines.png")
+    save_figure(figure, output_directory / "21.png")
 
 
 def figure_flow_density(conditions, rig, output_directory):
@@ -1839,7 +1909,7 @@ def figure_flow_density(conditions, rig, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 22_monte_carlo_flow_density.png
+        * 22.png
     """
     paths = [parcel_path(parcel) for parcel in rig["parcels"]]
     samples = np.vstack([resample_path(path, DENSITY_SPACING_M) for path in paths])
@@ -1856,7 +1926,7 @@ def figure_flow_density(conditions, rig, output_directory):
                     shrink = COLOUR_BAR_SHRINK)
     axis.set(xlim = x_limits, ylim = y_limits, aspect = "equal", xlabel = "Distance from the leak (m)",
              ylabel = "Height above the floor (m)", title = f"Where the {conditions['n']:,} droplets travel")
-    save_figure(figure, output_directory / "22_monte_carlo_flow_density.png")
+    save_figure(figure, output_directory / "22.png")
 
 
 def figure_droplet_sizes(conditions, rig, output_directory):
@@ -1870,7 +1940,7 @@ def figure_droplet_sizes(conditions, rig, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 23_monte_carlo_droplet_sizes.png
+        * 23.png
     """
     diameters = np.array([parcel["D"] * MICROMETRES_PER_METRE for parcel in rig["parcels"]])
     groups = np.array([outcome_group(parcel["outcome"]) for parcel in rig["parcels"]])
@@ -1900,7 +1970,7 @@ def figure_droplet_sizes(conditions, rig, output_directory):
     axis.set(xlabel = "Droplet diameter (µm)", ylabel = "Droplets (equal shares of the fuel)",
              title = f"Droplet sizes by outcome (Rosin-Rammler, a = {conditions['rr_a']}, b = {conditions['rr_b']})")
     axis.legend(loc = "upper left", bbox_to_anchor = LEGEND_BELOW_LABEL)
-    save_figure(figure, output_directory / "23_monte_carlo_droplet_sizes.png")
+    save_figure(figure, output_directory / "23.png")
 
 
 def figure_outcomes(conditions, rig, output_directory):
@@ -1913,7 +1983,7 @@ def figure_outcomes(conditions, rig, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 24_monte_carlo_outcomes.png
+        * 24.png
     """
     total = conditions["n"]
     labels = [label for label, key in OUTCOME_ROWS] + ["Of the hits: slid along the floor"]
@@ -1928,10 +1998,11 @@ def figure_outcomes(conditions, rig, output_directory):
                    padding = BAR_LABEL_PADDING,
                    fontsize = FONTSIZE)
     axis.invert_yaxis()
+    axis.tick_params(axis = "y", which = "both", length = 0)     # category axis: ticks would cut into the bar labels
     axis.set(xlim = (0.0, PERCENT), xlabel = "Share of the leaked fuel (%)",
-             title = f"Outcomes: leak-event ignition probability {PERCENT * rig['pEvent']:.1f}% "
+             title = f"Outcomes: leak-event ignition probability {PERCENT * rig['pEvent']:.1f}%\n"
                      f"(95% credible {PERCENT * interval['lo']:.1f} to {PERCENT * interval['hi']:.1f}%)")
-    save_figure(figure, output_directory / "24_monte_carlo_outcomes.png")
+    save_figure(figure, output_directory / "24.png")
 
 
 def figure_droplet_flight(conditions, rig, output_directory):
@@ -1948,7 +2019,7 @@ def figure_droplet_flight(conditions, rig, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 25_monte_carlo_droplet_flight.png
+        * 25.png
     """
     parcels = rig["parcels"]
     diameters = np.array([parcel["D"] * MICROMETRES_PER_METRE for parcel in parcels])
@@ -1976,7 +2047,6 @@ def figure_droplet_flight(conditions, rig, output_directory):
     left.set_xticks(ticks, [f"{tick:g}" for tick in ticks])
     left.xaxis.set_minor_formatter(NullFormatter())
     left.set(xlabel = "Droplet diameter (µm)", ylabel = "Flight time (s)", title = "(a) Time in flight")
-    left.legend(loc = "lower left", fontsize = LEGEND_FONTSIZE)
     # (b) missed the surface
     right.scatter(diameters[missed], end_heights[missed], s = SMALL_MARKER_AREA, marker = "s", color = GREEN,
                   alpha = HISTOGRAM_ALPHA, linewidths = 0)
@@ -1998,7 +2068,10 @@ def figure_droplet_flight(conditions, rig, output_directory):
     figure.suptitle(f"Droplet flight by size ({conditions['n']:,} droplets, {conditions['U']:.2f} m/s air)",
                     y = SUPTITLE_HEIGHT)
     figure.tight_layout()
-    save_figure(figure, output_directory / "25_monte_carlo_droplet_flight.png")
+    # (a)'s legend goes under both panels: inside (a) it would cover the droplets
+    figure.legend(*left.get_legend_handles_labels(), loc = "upper center", bbox_to_anchor = (0.5, 0.0), ncol = 2,
+                  fontsize = LEGEND_FONTSIZE)
+    save_figure(figure, output_directory / "25.png")
 
 
 def rig_sweep(conditions, speed, temperatures, data_directory):
@@ -2036,7 +2109,7 @@ def figure_event_probability(conditions, data_directory, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 26_monte_carlo_event_probability.png
+        * 26.png
     """
     temperatures = np.arange(SWEEP_TEMPERATURE_RANGE_C[0], SWEEP_TEMPERATURE_RANGE_C[1] + SWEEP_TEMPERATURE_STEP_C / 2,
                              SWEEP_TEMPERATURE_STEP_C)
@@ -2057,12 +2130,12 @@ def figure_event_probability(conditions, data_directory, output_directory):
     axis.fill_between(temperatures, fast_low, fast_high, color = RED, alpha = SOFT_ALPHA, lw = 0)
     axis.plot(temperatures, fast, "^:", color = RED, lw = LINE_MAIN, ms = MARKER_SIZE / 2,
               label = f"{SWEEP_SPEED_FAST_M_S:.2f} m/s")
-    axis.set(xlim = SWEEP_TEMPERATURE_RANGE_C, ylim = (0.0, 1.0), xlabel = "Surface temperature (°C)",
-             ylabel = "Leak-event ignition probability",
+    axis.set(xlim = SWEEP_TEMPERATURE_RANGE_C, ylim = (-PROBABILITY_AXIS_PADDING, 1 + PROBABILITY_AXIS_PADDING),
+             xlabel = "Surface temperature (°C)", ylabel = "Leak-event ignition probability",
              title = f"Monte Carlo leak event, {conditions['n']:,} droplets per run, 95% credible bands")
     percent_axis(axis)
-    axis.legend(loc = "upper left", title = "Air speed")
-    save_figure(figure, output_directory / "26_monte_carlo_event_probability.png")
+    axis.legend(loc = "lower right", title = "Air speed")
+    save_figure(figure, output_directory / "26.png")
 
 
 def wilson_band(successes, totals):
@@ -2095,7 +2168,7 @@ def figure_convergence(conditions, rig, output_directory):
         * output_directory: folder for the PNG
 
     OUTPUTS:
-        * 27_monte_carlo_convergence.png
+        * 27.png
     """
     groups = [outcome_group(parcel["outcome"]) for parcel in rig["parcels"]]
     totals = np.arange(1, len(groups) + 1, dtype = float)
@@ -2135,7 +2208,231 @@ def figure_convergence(conditions, rig, output_directory):
     figure.suptitle(f"Monte Carlo convergence at {conditions['U']:.2f} m/s and {conditions['T_s_C']:.0f} °C "
                     f"(seed {conditions['seed']})", y = SUPTITLE_HEIGHT)
     figure.tight_layout()
-    save_figure(figure, output_directory / "27_monte_carlo_convergence.png")
+    save_figure(figure, output_directory / "27.png")
+
+
+def contact_ignition_share(counts):
+    """
+    The share of the droplets reaching the hot surface that ignite.
+
+    INPUTS:
+        * counts: outcome counts from the Monte Carlo engine
+
+    OUTPUTS:
+        * ignited droplets divided by all droplets that reached the surface
+    """
+    ignited_count = counts["ignited"]
+    return ignited_count / (ignited_count + counts["hit, no ignition"])
+
+
+def find_even_split_temperature(conditions, data_directory):
+    """
+    Finds the hot-surface temperature at which half the droplets that reach the surface ignite, so the exemplar run
+    shows both outcomes in equal measure.
+
+    Bisection on summary runs of the engine. The flights do not depend on the surface temperature and the seed is
+    fixed, so each run draws the same random numbers and the ignited share only rises with temperature.
+
+    INPUTS:
+        * conditions: test conditions and rig set-up dict
+        * data_directory: folder holding the params.js and data.js to run with
+
+    OUTPUTS:
+        * surface temperature (deg C) at which the ignited share crosses one half
+    """
+    low_c, high_c = SWEEP_TEMPERATURE_RANGE_C
+    while high_c - low_c > EXEMPLAR_SEARCH_TOLERANCE_C:
+        middle_c = (low_c + high_c) / 2
+        summary = run_rig(dict(conditions, T_s_C = middle_c), data_directory, summary_only = True)
+        if contact_ignition_share(summary["counts"]) < EXEMPLAR_IGNITED_SHARE:
+            low_c = middle_c
+        else:
+            high_c = middle_c
+    return (low_c + high_c) / 2
+
+
+def figure_exemplar_monte_carlo(conditions, rig, output_directory):
+    """
+    Plots an exemplar Monte Carlo leak at the surface temperature where about half the droplets that reach the hot
+    surface ignite, so ignited and non-ignited flow lines show in equal measure.
+
+    100 flow lines (EXEMPLAR_FLOW_LINE_LIMIT) are drawn in the run's outcome shares. Ignited and non-ignited droplets follow the same
+    paths, so drawing one set last would hide the other. They are drawn as one collection in a shuffled order
+    instead, and both colours stay visible.
+
+    INPUTS:
+        * conditions: test conditions and rig set-up dict, with T_s_C at the even-split temperature
+        * rig: Monte Carlo results for those conditions
+        * output_directory: folder for the PNG
+
+    OUTPUTS:
+        * 28.png
+    """
+    drawn = pick_drawn_parcels(rig["parcels"], EXEMPLAR_FLOW_LINE_LIMIT)
+    reached = [parcel for parcel in drawn if outcome_group(parcel["outcome"]) != "missed"]
+    missed = [parcel_path(parcel) for parcel in drawn if outcome_group(parcel["outcome"]) == "missed"]
+    draw_order = np.random.default_rng(EXEMPLAR_SHUFFLE_SEED).permutation(len(reached))
+    reached_paths = [parcel_path(reached[index]) for index in draw_order]
+    reached_colours = [RED if reached[index]["outcome"] == "ignited" else BLUE for index in draw_order]
+    ignition_points = np.array([parcel_path(parcel)[-1] for parcel in reached if parcel["outcome"] == "ignited"])
+    counts = rig["counts"]
+    ignited_count = counts["ignited"]
+    not_ignited_count = counts["hit, no ignition"]
+    missed_count = sum(counts.values()) - ignited_count - not_ignited_count
+    x_limits, y_limits = rig_limits(conditions, reached_paths + missed)
+    x_limits = (x_limits[0], x_limits[1] + EXEMPLAR_RIGHT_MARGIN_M)
+
+    figure, axis = plt.subplots(figsize = SIZE_EXEMPLAR)
+    draw_rig_geometry(axis, conditions, x_limits, y_limits)
+    # droplets that missed the surface
+    axis.add_collection(LineCollection(missed, colors = GREEN, linewidths = LINE_THIN, linestyles = "dashed",
+                                       alpha = HISTOGRAM_ALPHA, zorder = 3))
+    # droplets that reached the surface, ignited (red) and not ignited (blue), in shuffled order
+    axis.add_collection(LineCollection(reached_paths, colors = reached_colours, linewidths = LINE_THIN,
+                                       alpha = LINE_ALPHA, zorder = 4))
+    # where the ignited droplets met the surface
+    axis.scatter(ignition_points[:, 0], ignition_points[:, 1], s = SMALL_MARKER_AREA, color = RED,
+                 edgecolors = BLACK, linewidths = EDGE_WIDTH / 2, zorder = 7)
+    legend_handles = [
+        Line2D([], [], color = RED, lw = LINE_MAIN, label = f"Ignited ({ignited_count:,})"),
+        Line2D([], [], color = BLUE, lw = LINE_MAIN, label = f"Did not ignite ({not_ignited_count:,})"),
+        Line2D([], [], color = GREEN, lw = LINE_MAIN, ls = DASHED, label = f"Missed the surface ({missed_count:,})"),
+        Line2D([], [], color = RED, marker = "o", ls = "none", markersize = MARKER_SIZE, markeredgecolor = BLACK,
+               label = "Ignition at contact"),
+    ]
+    axis.set(xlim = x_limits, ylim = y_limits, aspect = "equal")
+    axis.set_xlabel("Distance from the leak (m)", fontsize = AXIS_LABEL_FONTSIZE)
+    axis.set_ylabel("Height (m)", fontsize = AXIS_LABEL_FONTSIZE)
+    axis.legend(handles = legend_handles, loc = "upper center", bbox_to_anchor = LEGEND_BELOW_AXIS, ncol = 2,
+                fontsize = LEGEND_FONTSIZE)
+    save_figure(figure, output_directory / EXEMPLAR_FIGURE_NAME)
+
+
+def draw_grid_panel(axis, conditions, rig, x_limits, setting_label):
+    """
+    Draws one panel of the Monte Carlo grid: the floor, hot surface and leak, and about 100 flow lines coloured by
+    outcome, with the panel's setting and the share of surface contacts that ignite in its title.
+
+    Ignited and non-ignited lines are drawn as one collection in a shuffled order, so neither colour hides the other.
+
+    INPUTS:
+        * axis: matplotlib axes in metres
+        * conditions: test conditions and rig set-up dict for this panel
+        * rig: Monte Carlo results for those conditions
+        * x_limits: shared horizontal axis limits (m)
+        * setting_label: text naming the varied setting, for example "$U$ = 0.30 m/s"
+
+    OUTPUTS:
+        * highest point of the drawn flow lines (m), for the shared vertical limit
+    """
+    drawn = pick_drawn_parcels(rig["parcels"], GRID_FLOW_LINE_LIMIT)
+    reached = [parcel for parcel in drawn if outcome_group(parcel["outcome"]) != "missed"]
+    missed = [parcel_path(parcel) for parcel in drawn if outcome_group(parcel["outcome"]) == "missed"]
+    draw_order = np.random.default_rng(GRID_SHUFFLE_SEED).permutation(len(reached))
+    reached_paths = [parcel_path(reached[index]) for index in draw_order]
+    reached_colours = [RED if reached[index]["outcome"] == "ignited" else BLUE for index in draw_order]
+    ignition_points = np.array([parcel_path(parcel)[-1] for parcel in reached if parcel["outcome"] == "ignited"])
+
+    # smooth floor and its surface line
+    axis.add_patch(Rectangle((x_limits[0], -FLOOR_DEPTH_M), x_limits[1] - x_limits[0], FLOOR_DEPTH_M,
+                             facecolor = LIGHT_GREY, edgecolor = MID_GREY, hatch = "////", lw = 0, zorder = 1))
+    axis.plot(x_limits, [0.0, 0.0], color = BLACK, lw = LINE_SECOND, zorder = 2)
+    # hot surface
+    axis.add_patch(Rectangle((conditions["L"], 0.0), SURFACE_THICKNESS_M, conditions["h"], facecolor = RED,
+                             edgecolor = DARK_RED, lw = EDGE_WIDTH, zorder = 6))
+    # leak point
+    axis.plot(0.0, conditions["y_leak"], marker = "o", ms = MARKER_SIZE, mfc = WHITE, mec = BLACK, mew = LINE_SECOND,
+              zorder = 8)
+    # droplets that missed the surface
+    axis.add_collection(LineCollection(missed, colors = GREEN, linewidths = LINE_THIN, linestyles = "dashed",
+                                       alpha = HISTOGRAM_ALPHA, zorder = 3))
+    # droplets that reached the surface, ignited (red) and not ignited (blue), in shuffled order
+    axis.add_collection(LineCollection(reached_paths, colors = reached_colours, linewidths = LINE_THIN,
+                                       alpha = LINE_ALPHA, zorder = 4))
+    # where the ignited droplets met the surface
+    if len(ignition_points):
+        axis.scatter(ignition_points[:, 0], ignition_points[:, 1], s = SMALL_MARKER_AREA, color = RED,
+                     edgecolors = BLACK, linewidths = EDGE_WIDTH / 2, zorder = 7)
+    axis.set_title(f"{setting_label}: {contact_ignition_share(rig['counts']):.0%} ignite", fontsize = TITLE_FONTSIZE)
+    return max(path[:, 1].max() for path in reached_paths + missed)
+
+
+def figure_monte_carlo_grid(conditions, data_directory, output_directory):
+    """
+    Plots a 3 x 3 grid of Monte Carlo leaks that shows how each test condition changes ignition. The rows vary air
+    velocity, air pressure and initial fuel temperature, one at a time from the exemplar case, at the exemplar's
+    surface temperature, where half the droplets reaching the surface ignite. Each row includes the exemplar setting
+    for comparison.
+
+    Every panel uses the same seed, so differences between panels come from the physics, not from the random draws.
+
+    INPUTS:
+        * conditions: exemplar test conditions and rig set-up dict, with T_s_C at the even-split temperature
+        * data_directory: folder holding the params.js and data.js to run with
+        * output_directory: folder for the PNG
+
+    OUTPUTS:
+        * 29.png
+    """
+    slowest_speed, base_speed, fastest_speed = GRID_VELOCITIES_M_S
+    lowest_pressure, base_pressure, highest_pressure = GRID_PRESSURES_KPA
+    base_fuel, hot_fuel, hottest_fuel = GRID_FUEL_TEMPERATURES_C
+    x_limits = (-RIG_X_MARGIN_M, conditions["L"] + SURFACE_THICKNESS_M + RIG_X_MARGIN_M)
+
+    figure, axes = plt.subplots(3, 3, figsize = SIZE_GRID, sharex = True, sharey = True, layout = "constrained",
+                                subplot_kw = {"aspect": "equal"})
+    heights = []
+    # row 1: air velocity
+    heights.append(draw_grid_panel(axes[0, 0], dict(conditions, U = slowest_speed),
+                                   run_rig(dict(conditions, U = slowest_speed), data_directory), x_limits,
+                                   f"$U$ = {slowest_speed:.2f} m/s"))
+    heights.append(draw_grid_panel(axes[0, 1], dict(conditions, U = base_speed),
+                                   run_rig(dict(conditions, U = base_speed), data_directory), x_limits,
+                                   f"$U$ = {base_speed:.2f} m/s"))
+    heights.append(draw_grid_panel(axes[0, 2], dict(conditions, U = fastest_speed),
+                                   run_rig(dict(conditions, U = fastest_speed), data_directory), x_limits,
+                                   f"$U$ = {fastest_speed:.2f} m/s"))
+    # row 2: air pressure
+    heights.append(draw_grid_panel(axes[1, 0], dict(conditions, p_kPa = lowest_pressure),
+                                   run_rig(dict(conditions, p_kPa = lowest_pressure), data_directory), x_limits,
+                                   f"$p$ = {lowest_pressure:.1f} kPa"))
+    heights.append(draw_grid_panel(axes[1, 1], dict(conditions, p_kPa = base_pressure),
+                                   run_rig(dict(conditions, p_kPa = base_pressure), data_directory), x_limits,
+                                   f"$p$ = {base_pressure:.1f} kPa"))
+    heights.append(draw_grid_panel(axes[1, 2], dict(conditions, p_kPa = highest_pressure),
+                                   run_rig(dict(conditions, p_kPa = highest_pressure), data_directory), x_limits,
+                                   f"$p$ = {highest_pressure:.1f} kPa"))
+    # row 3: initial fuel temperature
+    heights.append(draw_grid_panel(axes[2, 0], dict(conditions, T_f_C = base_fuel),
+                                   run_rig(dict(conditions, T_f_C = base_fuel), data_directory), x_limits,
+                                   f"$T_f$ = {base_fuel:.0f} °C"))
+    heights.append(draw_grid_panel(axes[2, 1], dict(conditions, T_f_C = hot_fuel),
+                                   run_rig(dict(conditions, T_f_C = hot_fuel), data_directory), x_limits,
+                                   f"$T_f$ = {hot_fuel:.0f} °C"))
+    heights.append(draw_grid_panel(axes[2, 2], dict(conditions, T_f_C = hottest_fuel),
+                                   run_rig(dict(conditions, T_f_C = hottest_fuel), data_directory), x_limits,
+                                   f"$T_f$ = {hottest_fuel:.0f} °C"))
+
+    axes[0, 0].set(xlim = x_limits, ylim = (-FLOOR_DEPTH_M, max(heights) + RIG_TOP_MARGIN_M),
+                   xticks = GRID_X_TICKS_M, yticks = GRID_Y_TICKS_M)
+    figure.supxlabel("Distance from the leak (m)", fontsize = AXIS_LABEL_FONTSIZE)
+    figure.supylabel("Height (m)", fontsize = AXIS_LABEL_FONTSIZE)
+    figure.suptitle(f"Rows vary air velocity $U$, air pressure $p$ and initial fuel temperature $T_f$ from "
+                    f"$U$ = {conditions['U']:.2f} m/s, $p$ = {conditions['p_kPa']:.1f} kPa, $T_f$ = "
+                    f"{conditions['T_f_C']:.0f} °C. Surface at {conditions['T_s_C']:.0f} °C.",
+                    fontsize = SUPTITLE_FONTSIZE)
+    legend_handles = [
+        Line2D([], [], color = RED, lw = LINE_MAIN, label = "Ignited"),
+        Line2D([], [], color = BLUE, lw = LINE_MAIN, label = "Did not ignite"),
+        Line2D([], [], color = GREEN, lw = LINE_MAIN, ls = DASHED, label = "Missed the surface"),
+        Line2D([], [], color = RED, marker = "o", ls = "none", markersize = MARKER_SIZE, markeredgecolor = BLACK,
+               label = "Ignition at contact"),
+    ]
+    # legend hung below the figure, under the shared x-axis label
+    figure.legend(handles = legend_handles, loc = "upper center", bbox_to_anchor = (0.5, 0.0),
+                  ncol = len(legend_handles), fontsize = LEGEND_FONTSIZE)
+    save_figure(figure, output_directory / GRID_FIGURE_NAME)
+
 
 
 def held_out_base_rate_brier():
@@ -2154,7 +2451,7 @@ def held_out_base_rate_brier():
     return float(np.mean((outcomes - forecast) ** 2)), np.asarray(dates), outcomes
 
 
-def write_conditions(conditions, params, data, rig, base_rate_brier, output_directory):
+def write_conditions(conditions, params, data, rig, base_rate_brier, output_directory, exemplar = None):
     """
     Records the inputs and headline numbers behind the figures.
 
@@ -2165,16 +2462,20 @@ def write_conditions(conditions, params, data, rig, base_rate_brier, output_dire
         * rig: Monte Carlo results
         * base_rate_brier: held-out Brier of the fire-rate forecast
         * output_directory: folder for the file
+        * exemplar: surface temperature and counts of the exemplar Monte Carlo run (28.png), or None
 
     OUTPUTS:
         * figure_conditions.json
     """
     interval = rig["interval"]["pEvent"]
-    summary = {"inputs": conditions, "trials": len(data["trials"]["fire"]),
+    summary = {"inputs": conditions, "bayesian_model": data["posterior"]["model"],
+               "trials": len(data["trials"]["fire"]),
                "excluded_row_ids": sorted(exporter.excluded_row_ids()), "ode3_fit": params["fits"][FUEL],
                "held_out_brier": dict(data["screening"]["held_out_brier"], base_rate = base_rate_brier),
                "monte_carlo": {"p_event": rig["pEvent"], "p_event_95": [interval["lo"], interval["hi"]],
                                "counts": rig["counts"], "hits_via_floor": rig["hitsViaFloor"]}}
+    if exemplar is not None:
+        summary["monte_carlo_exemplar"] = exemplar
     (output_directory / "figure_conditions.json").write_text(json.dumps(summary, indent = 2))
 
 
@@ -2218,6 +2519,7 @@ def main():
     data_directory = arguments.data_dir
     data = read_js_object(data_directory / "data.js", "DATA")[FUEL]
     params = read_js_object(data_directory / "params.js", "PARAMS")
+    exporter.validate_export(data, params)
     # the export and these figures must leave out the same rows
     workbook_trials = len(exporter.load(FUEL)[0]["y"])
     if len(data["trials"]["fire"]) != workbook_trials:
@@ -2269,8 +2571,16 @@ def main():
     figure_droplet_flight(conditions, rig, output_directory)
     figure_event_probability(conditions, data_directory, output_directory)
     figure_convergence(conditions, rig, output_directory)
+    # the exemplar run, at the surface temperature where half the droplets reaching the surface ignite
+    exemplar_conditions = dict(conditions, T_s_C = find_even_split_temperature(conditions, data_directory))
+    exemplar_rig = run_rig(exemplar_conditions, data_directory)
+    figure_exemplar_monte_carlo(exemplar_conditions, exemplar_rig, output_directory)
+    # the same exemplar, varying one test condition at a time
+    figure_monte_carlo_grid(exemplar_conditions, data_directory, output_directory)
+    exemplar = {"T_s_C": exemplar_conditions["T_s_C"], "counts": exemplar_rig["counts"],
+                "ignited_share_of_contacts": contact_ignition_share(exemplar_rig["counts"])}
 
-    write_conditions(conditions, params, data, rig, base_rate_brier, output_directory)
+    write_conditions(conditions, params, data, rig, base_rate_brier, output_directory, exemplar)
     print("wrote", len(list(output_directory.glob("*.png"))), "figures to", output_directory)
 
 

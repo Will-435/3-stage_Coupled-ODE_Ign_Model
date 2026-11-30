@@ -1,0 +1,790 @@
+{
+ "by_location": {
+  "1": {
+   "trials": 51,
+   "fires": 25,
+   "fire_rate": 0.49019607843137253,
+   "mean_predicted_ode": 0.06593692755970082,
+   "brier_ode": 0.3925577687066893,
+   "brier_ode_ci95": [
+    0.2771358725253581,
+    0.5122203581168356
+   ],
+   "brier_skill_vs_constant": -0.493736007144691,
+   "log_loss_ode": 2.243115769344749,
+   "accuracy_ode_50": 0.5294117647058824,
+   "auc_ode": 0.7338461538461538,
+   "missed_fires_ode_5pct": 13,
+   "missed_fires_ode_50pct": 24,
+   "false_alarms_ode_50pct": 0,
+   "brier_logistic": 0.3830100917791787,
+   "auc_logistic": 0.7538461538461538,
+   "missed_fires_logistic_5pct": 13,
+   "brier_constant": 0.2628026417178441,
+   "brier_fixed_200c": 0.5098039215686274,
+   "brier_fixed_200c_ci95": [
+    0.37254901960784315,
+    0.6470588235294118
+   ],
+   "lowest_fire_T_s_C": 417.7777777777777,
+   "highest_no_fire_T_s_C": 591.6666666666666,
+   "median_mhsit_C": 635.6167520611374,
+   "offset": {
+    "delta_K": -124.12076097284638,
+    "ci95_K": [
+     -143.0,
+     -105.0
+    ],
+    "nll_at_zero": 114.39890423658223,
+    "nll_at_best": 35.29874037123058,
+    "likelihood_ratio_p": 0.0,
+    "brier_after_offset_in_sample": 0.23130356481952377
+   },
+   "brier_ode_saved_fit": 0.3778287265926179,
+   "missed_fires_ode_5pct_saved_fit": 11,
+   "test_dates": [
+    "1988-02-29",
+    "1988-03-02",
+    "1988-03-03"
+   ],
+   "conditions": {
+    "v_m_s": [
+     0.0,
+     2.5085040000000003
+    ],
+    "T_a_C": [
+     30.0,
+     80.0
+    ],
+    "p_kPa": [
+     98.80186781,
+     99.62923865
+    ],
+    "T_s_C": [
+     380.0,
+     634.4444444444445
+    ]
+   }
+  },
+  "2": {
+   "trials": 23,
+   "fires": 8,
+   "fire_rate": 0.34782608695652173,
+   "mean_predicted_ode": 0.12242666356241039,
+   "brier_ode": 0.20112020251078122,
+   "brier_ode_ci95": [
+    0.08252170900547376,
+    0.33927116112366495
+   ],
+   "brier_skill_vs_constant": 0.11662451586988465,
+   "log_loss_ode": 0.6184255016734346,
+   "accuracy_ode_50": 0.7391304347826086,
+   "auc_ode": 0.9500000000000001,
+   "missed_fires_ode_5pct": 1,
+   "missed_fires_ode_50pct": 6,
+   "false_alarms_ode_50pct": 0,
+   "brier_logistic": 0.1478700314615625,
+   "auc_logistic": 0.9333333333333333,
+   "missed_fires_logistic_5pct": 0,
+   "brier_constant": 0.22767238408119275,
+   "brier_fixed_200c": 0.6521739130434783,
+   "brier_fixed_200c_ci95": [
+    0.43478260869565216,
+    0.8260869565217391
+   ],
+   "lowest_fire_T_s_C": 526.1111111111111,
+   "highest_no_fire_T_s_C": 581.1111111111111,
+   "median_mhsit_C": 618.4101288934932,
+   "offset": {
+    "delta_K": -55.050058256869,
+    "ci95_K": [
+     -85.0,
+     -24.5
+    ],
+    "nll_at_zero": 14.223786538488996,
+    "nll_at_best": 8.324985762890876,
+    "likelihood_ratio_p": 0.0005930707732810792,
+    "brier_after_offset_in_sample": 0.11727351516013018
+   },
+   "brier_ode_saved_fit": 0.20146689270245996,
+   "missed_fires_ode_5pct_saved_fit": 1,
+   "test_dates": [
+    "1988-02-29",
+    "1988-03-01"
+   ],
+   "conditions": {
+    "v_m_s": [
+     0.298704,
+     0.31699200000000005
+    ],
+    "T_a_C": [
+     46.111111111111086,
+     85.55555555555554
+    ],
+    "p_kPa": [
+     99.35344837000001,
+     99.9739765
+    ],
+    "T_s_C": [
+     390.0,
+     633.8888888888889
+    ]
+   }
+  },
+  "4": {
+   "trials": 17,
+   "fires": 8,
+   "fire_rate": 0.47058823529411764,
+   "mean_predicted_ode": 0.4131309603861358,
+   "brier_ode": 0.21952069460732052,
+   "brier_ode_ci95": [
+    0.11461298246854351,
+    0.3359290180919296
+   ],
+   "brier_skill_vs_constant": 0.14902698467152586,
+   "log_loss_ode": 0.628047689628753,
+   "accuracy_ode_50": 0.6470588235294118,
+   "auc_ode": 0.7222222222222223,
+   "missed_fires_ode_5pct": 0,
+   "missed_fires_ode_50pct": 4,
+   "false_alarms_ode_50pct": 2,
+   "brier_logistic": 0.24201565756661989,
+   "auc_logistic": 0.6944444444444444,
+   "missed_fires_logistic_5pct": 0,
+   "brier_constant": 0.25796434276189817,
+   "brier_fixed_200c": 0.5294117647058824,
+   "brier_fixed_200c_ci95": [
+    0.29411764705882354,
+    0.7647058823529411
+   ],
+   "lowest_fire_T_s_C": 566.6666666666666,
+   "highest_no_fire_T_s_C": 653.8888888888889,
+   "median_mhsit_C": 617.2050803982935,
+   "offset": {
+    "delta_K": -9.125767187555265,
+    "ci95_K": [
+     -39.5,
+     21.5
+    ],
+    "nll_at_zero": 10.676810723688801,
+    "nll_at_best": 10.508247657232323,
+    "likelihood_ratio_p": 0.5614927883738294,
+    "brier_after_offset_in_sample": 0.21643474260924234
+   },
+   "brier_ode_saved_fit": 0.21934336764187493,
+   "missed_fires_ode_5pct_saved_fit": 0,
+   "test_dates": [
+    "1988-02-29",
+    "1988-03-01"
+   ],
+   "conditions": {
+    "v_m_s": [
+     0.301752,
+     0.310896
+    ],
+    "T_a_C": [
+     51.666666666666686,
+     92.77777777777777
+    ],
+    "p_kPa": [
+     99.2845008,
+     99.69818622000001
+    ],
+    "T_s_C": [
+     533.3333333333334,
+     678.8888888888889
+    ]
+   }
+  },
+  "5": {
+   "trials": 77,
+   "fires": 29,
+   "fire_rate": 0.37662337662337664,
+   "mean_predicted_ode": 0.47075940645311487,
+   "brier_ode": 0.21987915987705545,
+   "brier_ode_ci95": [
+    0.16293977303323426,
+    0.28017969597795506
+   ],
+   "brier_skill_vs_constant": 0.0672191954170005,
+   "log_loss_ode": 0.9165478176970028,
+   "accuracy_ode_50": 0.6363636363636364,
+   "auc_ode": 0.7514367816091954,
+   "missed_fires_ode_5pct": 3,
+   "missed_fires_ode_50pct": 9,
+   "false_alarms_ode_50pct": 19,
+   "brier_logistic": 0.22715551263643446,
+   "auc_logistic": 0.7543103448275862,
+   "missed_fires_logistic_5pct": 3,
+   "brier_constant": 0.23572436181869397,
+   "brier_fixed_200c": 0.6233766233766234,
+   "brier_fixed_200c_ci95": [
+    0.5194805194805194,
+    0.7272727272727273
+   ],
+   "lowest_fire_T_s_C": 506.66666666666663,
+   "highest_no_fire_T_s_C": 655.5555555555555,
+   "median_mhsit_C": 609.9333162962672,
+   "offset": {
+    "delta_K": -10.113023154990083,
+    "ci95_K": [
+     -22.0,
+     2.0
+    ],
+    "nll_at_zero": 70.57418196266921,
+    "nll_at_best": 69.26365846781249,
+    "likelihood_ratio_p": 0.10545483922829224,
+    "brier_after_offset_in_sample": 0.24056377842014035
+   },
+   "test_dates": [
+    "1988-03-01",
+    "1988-03-31",
+    "1988-04-05",
+    "1988-04-07",
+    "1988-04-08",
+    "1988-04-26",
+    "1988-04-29"
+   ],
+   "conditions": {
+    "v_m_s": [
+     0.0,
+     3.770376
+    ],
+    "T_a_C": [
+     22.77777777777777,
+     301.66666666666663
+    ],
+    "p_kPa": [
+     98.11239211,
+     99.9739765
+    ],
+    "T_s_C": [
+     476.66666666666663,
+     708.3333333333334
+    ]
+   }
+  },
+  "6": {
+   "trials": 19,
+   "fires": 7,
+   "fire_rate": 0.3684210526315789,
+   "mean_predicted_ode": 0.6700226928389821,
+   "brier_ode": 0.27768752743100295,
+   "brier_ode_ci95": [
+    0.1758635283574092,
+    0.3903521969620022
+   ],
+   "brier_skill_vs_constant": -0.19305025372348994,
+   "log_loss_ode": 0.7682842676262227,
+   "accuracy_ode_50": 0.5263157894736842,
+   "auc_ode": 0.7619047619047619,
+   "missed_fires_ode_5pct": 0,
+   "missed_fires_ode_50pct": 0,
+   "false_alarms_ode_50pct": 9,
+   "brier_logistic": 0.31018241702114463,
+   "auc_logistic": 0.7261904761904762,
+   "missed_fires_logistic_5pct": 0,
+   "brier_constant": 0.23275425872828473,
+   "brier_fixed_200c": 0.631578947368421,
+   "brier_fixed_200c_ci95": [
+    0.42105263157894735,
+    0.8421052631578947
+   ],
+   "lowest_fire_T_s_C": 623.3333333333334,
+   "highest_no_fire_T_s_C": 681.6666666666666,
+   "median_mhsit_C": 618.7482781819812,
+   "offset": {
+    "delta_K": 43.18314949415978,
+    "ci95_K": [
+     14.5,
+     72.5
+    ],
+    "nll_at_zero": 14.597401084898232,
+    "nll_at_best": 10.22104155761368,
+    "likelihood_ratio_p": 0.0030914078342090257,
+    "brier_after_offset_in_sample": 0.18174330271418068
+   },
+   "brier_ode_saved_fit": 0.27405028428688644,
+   "missed_fires_ode_5pct_saved_fit": 0,
+   "test_dates": [
+    "1988-03-01",
+    "1988-03-02"
+   ],
+   "conditions": {
+    "v_m_s": [
+     0.29565600000000003,
+     0.313944
+    ],
+    "T_a_C": [
+     47.77777777777777,
+     84.44444444444446
+    ],
+    "p_kPa": [
+     98.87081538,
+     99.56029108
+    ],
+    "T_s_C": [
+     598.8888888888889,
+     707.2222222222222
+    ]
+   }
+  }
+ },
+ "pooled_other_locations": {
+  "trials": 110,
+  "fires": 48,
+  "fire_rate": 0.43636363636363634,
+  "mean_predicted_ode": 0.23574776416350135,
+  "brier_ode": 0.3059465971936603,
+  "brier_ode_ci95": [
+   0.238712152255606,
+   0.37440767434410677
+  ],
+  "brier_skill_vs_constant": -0.22614396022793826,
+  "log_loss_ode": 1.3990627507605295,
+  "accuracy_ode_50": 0.5909090909090909,
+  "auc_ode": 0.6565860215053764,
+  "missed_fires_ode_5pct": 14,
+  "missed_fires_ode_50pct": 34,
+  "false_alarms_ode_50pct": 11,
+  "brier_logistic": 0.29947506823989395,
+  "auc_logistic": 0.6525537634408602,
+  "missed_fires_logistic_5pct": 13,
+  "brier_constant": 0.2495193118569742,
+  "brier_fixed_200c": 0.5636363636363636,
+  "brier_fixed_200c_ci95": [
+   0.4727272727272727,
+   0.6545454545454545
+  ],
+  "lowest_fire_T_s_C": 417.7777777777777,
+  "highest_no_fire_T_s_C": 681.6666666666666,
+  "median_mhsit_C": 619.9252654252662,
+  "offset": {
+   "delta_K": -56.97248190474185,
+   "ci95_K": [
+    -69.5,
+    -44.5
+   ],
+   "nll_at_zero": 153.89690258365826,
+   "nll_at_best": 116.51260938913894,
+   "likelihood_ratio_p": 0.0,
+   "brier_after_offset_in_sample": 0.287248939075265
+  },
+  "locations": [
+   1,
+   2,
+   4,
+   6
+  ],
+  "brier_ode_saved_fit": 0.2985345112703892
+ },
+ "offsets_by_location_and_date": [
+  {
+   "location": 1,
+   "test_date": "1988-02-29",
+   "trials": 14,
+   "fires": 9,
+   "delta_K": -170.1896979602385,
+   "ci95_K": [
+    -212.0,
+    -128.5
+   ]
+  },
+  {
+   "location": 1,
+   "test_date": "1988-03-02",
+   "trials": 24,
+   "fires": 9,
+   "delta_K": -123.30060775226248,
+   "ci95_K": [
+    -149.0,
+    -97.0
+   ]
+  },
+  {
+   "location": 1,
+   "test_date": "1988-03-03",
+   "trials": 13,
+   "fires": 7,
+   "delta_K": -89.02026502230973,
+   "ci95_K": [
+    -126.0,
+    -52.5
+   ]
+  },
+  {
+   "location": 2,
+   "test_date": "1988-02-29",
+   "trials": 9,
+   "fires": 3,
+   "delta_K": -43.48534960772402,
+   "ci95_K": [
+    -88.0,
+    4.5
+   ]
+  },
+  {
+   "location": 2,
+   "test_date": "1988-03-01",
+   "trials": 14,
+   "fires": 5,
+   "delta_K": -64.59678207648125,
+   "ci95_K": [
+    -105.0,
+    -23.0
+   ]
+  },
+  {
+   "location": 4,
+   "test_date": "1988-02-29",
+   "trials": 6,
+   "fires": 4,
+   "delta_K": -53.29282353834994,
+   "ci95_K": [
+    -110.5,
+    0.0
+   ]
+  },
+  {
+   "location": 4,
+   "test_date": "1988-03-01",
+   "trials": 11,
+   "fires": 4,
+   "delta_K": 14.924166026538272,
+   "ci95_K": [
+    -24.0,
+    55.5
+   ]
+  },
+  {
+   "location": 5,
+   "test_date": "1988-03-01",
+   "trials": 6,
+   "fires": 3,
+   "delta_K": -35.8589762772803,
+   "ci95_K": [
+    -91.0,
+    19.5
+   ]
+  },
+  {
+   "location": 5,
+   "test_date": "1988-03-31",
+   "trials": 15,
+   "fires": 6,
+   "delta_K": -85.24310448792055,
+   "ci95_K": [
+    -105.0,
+    -63.5
+   ]
+  },
+  {
+   "location": 5,
+   "test_date": "1988-04-05",
+   "trials": 7,
+   "fires": 2,
+   "delta_K": 6.5406697604869946,
+   "ci95_K": [
+    -45.5,
+    64.5
+   ]
+  },
+  {
+   "location": 5,
+   "test_date": "1988-04-07",
+   "trials": 7,
+   "fires": 2,
+   "delta_K": 2.1273637341270684,
+   "ci95_K": [
+    -48.0,
+    57.5
+   ]
+  },
+  {
+   "location": 5,
+   "test_date": "1988-04-08",
+   "trials": 4,
+   "fires": 1,
+   "delta_K": 41.914123369016785,
+   "ci95_K": [
+    -20.0,
+    115.0
+   ]
+  },
+  {
+   "location": 5,
+   "test_date": "1988-04-26",
+   "trials": 5,
+   "fires": 2,
+   "delta_K": 5.475329035768274,
+   "ci95_K": [
+    -53.5,
+    68.0
+   ]
+  },
+  {
+   "location": 5,
+   "test_date": "1988-04-29",
+   "trials": 33,
+   "fires": 13,
+   "delta_K": 47.06831384578906,
+   "ci95_K": [
+    26.5,
+    68.0
+   ]
+  },
+  {
+   "location": 6,
+   "test_date": "1988-03-01",
+   "trials": 8,
+   "fires": 3,
+   "delta_K": 37.38757140418409,
+   "ci95_K": [
+    -5.5,
+    82.5
+   ]
+  },
+  {
+   "location": 6,
+   "test_date": "1988-03-02",
+   "trials": 11,
+   "fires": 4,
+   "delta_K": 47.71531494839143,
+   "ci95_K": [
+    9.5,
+    87.5
+   ]
+  }
+ ],
+ "location1_by_speed": [
+  {
+   "speed_ft_s": 0,
+   "trials": 5,
+   "fires": 2,
+   "median_mhsit_C": 604.1564389525767,
+   "lowest_fire_T_s_C": 460.0,
+   "missed_fires_ode_5pct": 2,
+   "brier_ode": 0.3980671480765229,
+   "test_dates": [
+    "1988-03-02"
+   ]
+  },
+  {
+   "speed_ft_s": 1,
+   "trials": 14,
+   "fires": 9,
+   "median_mhsit_C": 620.7175469060334,
+   "lowest_fire_T_s_C": 426.1111111111111,
+   "missed_fires_ode_5pct": 4,
+   "brier_ode": 0.47856713426545155,
+   "test_dates": [
+    "1988-02-29"
+   ]
+  },
+  {
+   "speed_ft_s": 2,
+   "trials": 8,
+   "fires": 4,
+   "median_mhsit_C": 634.1317916988663,
+   "lowest_fire_T_s_C": 417.7777777777777,
+   "missed_fires_ode_5pct": 4,
+   "brier_ode": 0.4996128339359396,
+   "test_dates": [
+    "1988-03-02"
+   ]
+  },
+  {
+   "speed_ft_s": 4,
+   "trials": 6,
+   "fires": 1,
+   "median_mhsit_C": 640.5366188701829,
+   "lowest_fire_T_s_C": 512.7777777777778,
+   "missed_fires_ode_5pct": 1,
+   "brier_ode": 0.16555497875570577,
+   "test_dates": [
+    "1988-03-02"
+   ]
+  },
+  {
+   "speed_ft_s": 6,
+   "trials": 11,
+   "fires": 5,
+   "median_mhsit_C": 648.0435502552469,
+   "lowest_fire_T_s_C": 570.0,
+   "missed_fires_ode_5pct": 1,
+   "brier_ode": 0.30934544791382396,
+   "test_dates": [
+    "1988-03-02",
+    "1988-03-03"
+   ]
+  },
+  {
+   "speed_ft_s": 8,
+   "trials": 7,
+   "fires": 4,
+   "median_mhsit_C": 653.4915963532286,
+   "lowest_fire_T_s_C": 567.7777777777778,
+   "missed_fires_ode_5pct": 1,
+   "brier_ode": 0.41959115898120036,
+   "test_dates": [
+    "1988-03-03"
+   ]
+  }
+ ],
+ "location5_in_sample": {
+  "brier_ode": 0.15595606556494696,
+  "log_loss_ode": 0.5056012402175238
+ },
+ "data_rule": {
+  "special_condition": "rows with any note left out",
+  "left_out_row_ids": [
+   1556,
+   1557,
+   1558,
+   1560,
+   1561,
+   1562,
+   1586,
+   1587,
+   1588,
+   1785,
+   1786,
+   1787
+  ],
+  "not_scored": {
+   "3": "8 trials on a single test date"
+  },
+  "location5_row_ids": [
+   1050,
+   1051,
+   1052,
+   1053,
+   1054,
+   1055,
+   1256,
+   1257,
+   1258,
+   1259,
+   1260,
+   1261,
+   1262,
+   1263,
+   1264,
+   1265,
+   1266,
+   1267,
+   1268,
+   1269,
+   1270,
+   1386,
+   1387,
+   1388,
+   1389,
+   1390,
+   1391,
+   1392,
+   1444,
+   1445,
+   1446,
+   1447,
+   1448,
+   1449,
+   1450,
+   1479,
+   1480,
+   1481,
+   1482,
+   1615,
+   1616,
+   1617,
+   1618,
+   1619,
+   1792,
+   1793,
+   1794,
+   1795,
+   1796,
+   1797,
+   1798,
+   1799,
+   1800,
+   1801,
+   1802,
+   1803,
+   1804,
+   1805,
+   1806,
+   1807,
+   1808,
+   1809,
+   1810,
+   1811,
+   1812,
+   1813,
+   1814,
+   1815,
+   1816,
+   1817,
+   1818,
+   1819,
+   1820,
+   1821,
+   1822,
+   1823,
+   1824
+  ]
+ },
+ "model": {
+  "fit": "refitted here (MAP, default ODE3 model and priors) on the clean location-5 trials",
+  "theta": [
+   1.094595406636255,
+   -1.3593790239235277,
+   0.8401622959420099,
+   3.853719897983687,
+   0.38884602831137105,
+   -0.3452433523481259
+  ],
+  "neg_log_posterior": 39.60509998709998,
+  "converged": true,
+  "params": {
+   "k_s": 2.9879735245419594,
+   "k_g": 0.2568202066517039,
+   "k_a": 0.7080480273506261,
+   "t_g0": 2.316742944249801,
+   "b_g": 0.38884602831137105,
+   "sigma": 47.168198172844654
+  },
+  "saved_fit_params": {
+   "k_s": 3.456863967683821,
+   "k_g": 0.37436639024320834,
+   "k_a": 0.7956769146352306,
+   "t_g0": 2.1061563093667837,
+   "b_g": 0.24009701487257457,
+   "sigma": 47.95789050642046
+  },
+  "constant_rate": 0.37662337662337664,
+  "scenario": {
+   "mode": "stream",
+   "fuel_temperature_C": 20.0,
+   "flight_time_s": 0.0,
+   "film_onset_C": null,
+   "drop_diameter_m": 0.003,
+   "film_coefficient": 440.0,
+   "k_d": null,
+   "k_ad_multiplier": 1.0,
+   "t_res0_s": null,
+   "t_res_log_coef": null,
+   "t_res_U_ref": 0.3048,
+   "drop_path_m": 0.03,
+   "spray_diameter_m": null,
+   "gas_path_m": 0.5715,
+   "t_g_form": "log",
+   "t_g0_s": null,
+   "t_g_log_coef": null,
+   "duct_diameter_m": null,
+   "diameter_exponent": 2.1,
+   "gas_start": "film",
+   "gas_cooling": "droplet_and_air"
+  }
+ }
+}

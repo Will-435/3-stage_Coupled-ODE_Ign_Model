@@ -9,11 +9,12 @@
 // Each simulated droplet is a "parcel" that carries an equal volume of fuel. Its diameter is drawn from the
 // volume-weighted size distribution (Rosin-Rammler or log-normal, README.md), so the counts are fractions of the fuel.
 //
-// Flight, per time step dt (exact for constant drag over the step):
+// Flight, per time step dt (implicit Euler for the drag, Euler-Maruyama for the random walk):
 //   relaxation time tau = rho_l D^2 / (18 mu_a) / (1 + 0.15 Re^0.687)        Stokes with Schiller-Naumann
 //   drift velocity v_inf = (U, 0) + g tau                                     air speed plus settling
-//   v <- v_inf + (v - v_inf) exp(-dt / tau)
-//   x <- x + v_inf dt + (v - v_inf) tau (1 - exp(-dt / tau)) + sqrt(2 K dt) * N(0, 1)    (both directions)
+//   v <- (v + (dt / tau) v_inf) / (1 + dt / tau)      implicit Euler, tau taken at the start of the step
+//   x <- x + v dt + sqrt(2 K dt) * N(0, 1)              with the new v, in both directions
+// Implicit Euler stays stable however small tau is compared with dt, so the smallest droplets need no extra steps.
 // The last term is the Brownian (Wiener) step. K = K_turb / (1 + St) + D_Brownian, with K_turb = I U_eff l the eddy
 // diffusivity of the air and St = tau U_eff / l the droplet's Stokes number. Molecular Brownian motion alone
 // (k_B T / (3 pi mu D)) is about 1e-11 m^2/s for a 50 micron droplet, far too small to matter, so the random walk
@@ -71,7 +72,8 @@
 
   // ------------------------------------------------------------------ droplet sizes
 
-  // Volume-weighted diameter (m). Rosin-Rammler: v(D) = 1 - exp(-a (D / SMD)^b). Log-normal: ln(D / D_v50) ~ N(0,
+  // Volume-weighted diameter (m). Rosin-Rammler: v(D) = 1 - exp(-a (D / SMD)^b). SMD is the true Sauter mean only when
+  // a = Gamma(1 - 1/b)^(-b), which is 1/pi for b = 2 (the default a = 0.3183). Log-normal: ln(D / D_v50) ~ N(0,
   // ln G), with D_v50 = SMD exp(sigma^2 / 2) so that its Sauter mean equals SMD.
   function sampleDiameter(cfg, uniform, gaussian) {
     const smd = cfg.smd_um * 1e-6;
@@ -113,27 +115,24 @@
       const relSpeed = Math.hypot(relX, relY);
       const reynolds = env.rho_a * relSpeed * diameter / env.mu_a;
       const tau = rho_l * diameter * diameter / (18.0 * env.mu_a) / (1.0 + 0.15 * Math.pow(reynolds, 0.687));
-      const decay = Math.exp(-dt / tau);
+      const ratio = dt / tau;
       let xNew, yNew;
       if (onFloor) {
         // sliding on the smooth floor: air drag only, the floor carries the weight, eddies are damped at the wall
-        const dx = env.U * dt + (vx - env.U) * tau * (1.0 - decay);
-        vx = env.U + (vx - env.U) * decay;
-        xNew = x + dx;
+        vx = (vx + ratio * env.U) / (1.0 + ratio);
+        xNew = x + vx * dt;
         yNew = FLOOR_Y;
         floorTime += dt;
       } else {
         const driftX = env.U, driftY = -GRAVITY * tau;
-        const dx = driftX * dt + (vx - driftX) * tau * (1.0 - decay);
-        const dy = driftY * dt + (vy - driftY) * tau * (1.0 - decay);
-        vx = driftX + (vx - driftX) * decay;
-        vy = driftY + (vy - driftY) * decay;
+        vx = (vx + ratio * driftX) / (1.0 + ratio);
+        vy = (vy + ratio * driftY) / (1.0 + ratio);
         const stokes = tau * env.U_eff / cfg.eddy_length;
         const brownian = model.K_BOLTZMANN * env.T_a / (3.0 * Math.PI * env.mu_a * diameter);
         const K = env.K_turb / (1.0 + stokes) + brownian;
         const spread = Math.sqrt(2.0 * K * dt);
-        xNew = x + dx + spread * gaussian();
-        yNew = y + dy + spread * gaussian();
+        xNew = x + vx * dt + spread * gaussian();
+        yNew = y + vy * dt + spread * gaussian();
       }
       // heating or cooling by the air (the floor is at air temperature), capped at the boiling point
       const rates = model.dropRates(env.T_a, relSpeed, env.p, kin, diameter);

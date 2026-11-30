@@ -3,7 +3,7 @@
 One dashboard for JP-8. It brings together:
 - **the physical model, ODE3**, with the Monte Carlo leak rig built on it (`../../old models/monte-carlo-ignition`)
 - **the final-optimisation comparison charts** (`../../old models/mdm3_final_optimisation`), with ODE3 in place of its coupled ODE
-- **Bayesian uncertainty for ODE3**, using the method of `bayes_uncertainty.py`
+- **Bayesian uncertainty for ODE3**, using the shared `../ODE3/bayes_uncertainty_ode3.py` implementation from [Samuel Bennett's PR #54](https://github.com/Will-435/GAM-Logistic_Regression_Ignition_Threshold_mapping/pull/54)
 
 ## Data
 
@@ -15,7 +15,7 @@ It uses **JP-8 streams at location 5, with the baffle tests excluded, and 15 uni
 - 32 fires and 45 non-fires
 - 8 test dates
 
-The rows left out (`UNINFORMATIVE_ROW_IDS` in `export_dashboard_data.py`) are:
+The rows left out (`UNINFORMATIVE_ROW_IDS` in `../ODE3/bayes_uncertainty_ode3.py`, also exposed by the exporter) are:
 - the ventilation-air-pressure tests 1556–1558, 1560–1562 and 1586–1588
 - the high-speed trials 1617–1619 of 26 Apr 1988
 - the baffle tests 1785–1787, already excluded
@@ -45,15 +45,17 @@ Everything runs locally, offline. The inputs on the left drive every section.
 
 ## The Bayesian model
 
+`../ODE3/bayes_uncertainty_ode3.py` owns the recommended priors, workbook selection, adaptive Metropolis sampler and diagnostics. `ode3_model.py` imports those priors, and the exporter calls that sampler against `ode3_model.py` directly. Sam's original PR used five parameters and air-only cooling; the shared implementation uses the current six-parameter droplet-and-air ODE3, with the same prior on the additional air cooling rate. It also retains the current 77-trial selection instead of the PR's hard-coded 89 trials.
+
 **ODE3.** The gas next to the wall is heated by the surface and cooled by the droplet and the ventilation air, $dT/dt = k_s(T_s - T) + k_g(T_L - T) + k_a(T_a - T)$. For sprays, only the air cools it. So the model has six parameters: $\log k_s$, $\log k_g$, $\log k_a$, $\log t_{g,0}$, $\log\sigma$ and $b$. The posterior combines:
-- ODE3's priors: $\log k_s, \log k_g, \log k_a \sim N(0, 3^2)$, and $\ln t_{g,0} \sim N(\ln 1\ \mathrm{s}, 1^2)$, so 0.14 to 7 s is the plausible range for the still-air gas time. The rest are flat inside ODE3's bounds. Without the $t_{g,0}$ prior, the JP-8 fit ran to its 30 s bound. That gave a 16 s gas time and spray predictions at the edge of the posterior
+- ODE3's priors, which are Samuel's recommended priors from `ODE3/bayes_uncertainty_ode3.py` (ported 27 Nov, with $\log k_a$ given the same prior as $\log k_g$): $\log k_s, \log k_g, \log k_a \sim N(0, 2^2)$, $\ln t_{g,0} \sim N(\ln 1\ \mathrm{s}, 1.5^2)$, so 0.05 to 19 s is the plausible range for the still-air gas time, $\log\sigma \sim N(\ln 30\ \mathrm{K}, 1^2)$ and $b \sim$ half-normal(2). All sit inside ODE3's bounds. Before 27 Nov the rates had $N(0, 3^2)$, $t_{g,0}$ had width 1, and $\sigma$ and $b$ were flat. Without the $t_{g,0}$ prior, the JP-8 fit ran to its 30 s bound. That gave a 16 s gas time and spray predictions at the edge of the posterior
 - the probit likelihood of all 77 trials
 
 It is sampled by adaptive random-walk Metropolis:
 - four chains of 60,000 iterations, with the first 20,000 as burn-in
 - the Laplace covariance as the first proposal shape, re-estimated from the chain and tuned to about 23% acceptance
 
-The checks are split R-hat (below 1.05 wanted) and the effective sample size. 300 draws go to the browser.
+The checks are split R-hat (below 1.05 wanted) and the effective sample size. The dashboard's probability, boundary, ignition-temperature and data-support plots and `make_figures.py` all use the same 300 exported draws. The Monte Carlo interval uses the same first 150 draws in the dashboard and figure runner.
 
 **Where the bands come from.**
 - **Ignition-temperature panels:** for each draw, $T_P = \mathrm{MHSIT} + \sigma\,\Phi^{-1}(P)$, with ODE3 in its stream form at your air temperature and pressure. The median and the 2.5% and 97.5% points across draws give each band.
@@ -97,7 +99,7 @@ This takes about 6 minutes on 14 cores. It reads the workbook and refits everyth
 ../../venv/bin/python make_figures.py --data-dir ../data_outputs/without_tests/dashboard_data --exclude-rows 1556,1557 --out ../data_outputs/without_tests
 ```
 
-`make_figures.py` stops if the folder's trial count doesn't match the workbook with those rows left out.
+`make_figures.py` stops if the model implementation, priors, training observations or fitted parameters differ from the export. `params.js`, `data.js`, the saved ODE3 fit and `figure_conditions.json` record the shared model's provenance. The dashboard also rejects mixed parameter and posterior files.
 
 ## Report figures
 
@@ -111,7 +113,7 @@ How they are made:
 - **Charts from ODE3.** These are computed in Python with ODE3 and all 300 posterior draws.
 - **The Monte Carlo figures.** These run the page's own engine through Node (`tools/run_rig.js`), so the droplets match the page.
 
-The inputs are the page's defaults, and can be changed with command-line options. See `../data_outputs/README.md`.
+The inputs are the page's defaults, and can be changed with command-line options (`--help`). The inputs and model provenance are saved in `../data_outputs/figure_conditions.json`.
 
 ```bash
 ../../venv/bin/python make_figures.py
@@ -124,6 +126,12 @@ node test/parity.js
 ```
 
 This compares the JavaScript ODE3 with the Python ODE3 on drops, sprays and streams at random conditions.
+
+```bash
+../../venv/bin/python test/test_bayesian_integration.py
+```
+
+This checks the six recommended priors, standalone/export trial selection, saved-fit consistency, stale-export rejection and Python/JavaScript parity for Bayesian probability, boundary, ignition-temperature and support calculations, including the logistic boundary bands.
 
 ## Limits
 
