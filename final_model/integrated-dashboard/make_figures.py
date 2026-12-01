@@ -48,6 +48,7 @@ from matplotlib.collections import LineCollection  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, LogNorm, TwoSlopeNorm, to_rgba  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
 from matplotlib.ticker import FuncFormatter, NullFormatter  # noqa: E402
 from scipy.integrate import cumulative_trapezoid  # noqa: E402
 from scipy.special import expit  # noqa: E402
@@ -203,7 +204,7 @@ UNCERTAINTY_MAP = LinearSegmentedColormap.from_list("white_to_blue", [WHITE, "#c
 SUPPORT_MAP = LinearSegmentedColormap.from_list("white_to_green", [WHITE, "#c4ead8", "#5cc394", GREEN, "#0a4a2e"])
 DIFFERENCE_MAP = LinearSegmentedColormap.from_list("blue_grey_red", [BLUE, "#9fb2e8", "#e3e3e3", "#e8a39b", RED])
 
-# Figure style, the same text sizes in every figure: FONTSIZE (22 pt) for tick labels, annotations and bar labels,
+# Figure style, base text sizes: FONTSIZE (22 pt) for tick labels, annotations and bar labels,
 # LEGEND_FONTSIZE for legends, AXIS_LABEL_FONTSIZE for axis labels and TITLE_FONTSIZE for every title, a panel's or a
 # whole figure's. The figures are about 2.2 times larger than at 10 pt text, so the layout still fits, and saved at
 # 200 dpi, which is about 440 dpi when scaled to the same printed width.
@@ -212,6 +213,9 @@ LEGEND_FONTSIZE = 22
 AXIS_LABEL_FONTSIZE = 23
 TITLE_FONTSIZE = 24
 SUPTITLE_FONTSIZE = TITLE_FONTSIZE
+# Enlarge every text element in these report figures, including colour-bar text, when saving.
+LARGER_FONT_FIGURES = {"01.png", "05.png", "06.png", "08.png", "10.png", "17.png", "23.png", "27.png", "29.png"}
+LARGER_FONT_SCALE = 1.25
 DPI = 200
 SIZE_SINGLE = (11.5, 7.6)
 SIZE_WIDE = (19.0, 7.6)
@@ -734,7 +738,7 @@ def separate_corner_labels(figure):
 
 def save_figure(figure, path):
     """
-    Writes a figure as a PNG at report resolution and closes it.
+    Applies any figure-specific font increase, writes a PNG at report resolution and closes it.
 
     INPUTS:
         * figure: matplotlib figure
@@ -743,6 +747,9 @@ def save_figure(figure, path):
     OUTPUTS:
         * none (writes the file)
     """
+    if path.name in LARGER_FONT_FIGURES:
+        for text in figure.findobj(match = Text):
+            text.set_fontsize(text.get_fontsize() * LARGER_FONT_SCALE)
     separate_corner_labels(figure)
     figure.savefig(path, dpi = DPI, bbox_inches = "tight")
     plt.close(figure)
@@ -955,7 +962,7 @@ def figure_limiting_stage(conditions, data, fit_parameters, kinetic_data, speeds
     film_c = stage_values["T_film"] - ZERO_C_IN_K
 
     figure, axis = plt.subplots(figsize = SIZE_SINGLE)
-    shade_untested_speeds(axis, fastest_tested, speeds[-1], TEXT_MIDDLE)
+    shade_untested_speeds(axis, fastest_tested, speeds[-1])
     # chemistry limit
     axis.plot(speeds, chemistry_c, color = BLUE, lw = LINE_MAIN,
               label = "Chemistry limit (clock reaches 1 within $t_g$)")
@@ -1012,7 +1019,7 @@ def figure_trials(data, trial_dates, trial_fires, output_directory):
     right.set_xticks(positions, dates, rotation = DATE_ROTATION_DEG, ha = "right")
     right.set(ylabel = "Trials", title = "(b) Trials on each test date")
     right.legend(loc = "upper left")
-    figure.tight_layout()
+    figure.set_layout_engine("tight")
     save_figure(figure, output_directory / "06.png")
 
 
@@ -2207,7 +2214,7 @@ def figure_convergence(conditions, rig, output_directory):
     right.legend(loc = "upper right")
     figure.suptitle(f"Monte Carlo convergence at {conditions['U']:.2f} m/s and {conditions['T_s_C']:.0f} °C "
                     f"(seed {conditions['seed']})", y = SUPTITLE_HEIGHT)
-    figure.tight_layout()
+    figure.set_layout_engine("tight")
     save_figure(figure, output_directory / "27.png")
 
 
